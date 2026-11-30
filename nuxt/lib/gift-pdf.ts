@@ -156,7 +156,7 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
   const fy = H - 42
   doc.setFillColor(INDIGO); doc.roundedRect(M, fy, W - 2 * M, 24, 3, 3, 'F')
   doc.setFont('times', 'bolditalic'); doc.setFontSize(15); doc.setTextColor('#FFFFFF')
-  doc.text('Unwrap it for real.', M + 8, fy + 9)
+  doc.text('Talk to us.', M + 8, fy + 9)
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor('#E0E7FF')
   doc.text('Book 30 minutes and we will build this model against your own lines and sites.', M + 8, fy + 15)
   doc.setTextColor('#FDE68A'); doc.setFont('helvetica', 'bold')
