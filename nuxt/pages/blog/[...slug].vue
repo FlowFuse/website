@@ -188,8 +188,7 @@ useKatexStyles()
   <BlogListing v-if="routeInfo.kind === 'listing'" :tag="routeInfo.tag" :page="routeInfo.page" />
 
   <div v-else-if="page" class="w-full page post">
-    <!-- One layer above the article container (every .container is z-index 2), so the
-         preferred-source tooltip in the byline isn't painted over by what follows. -->
+    <!-- z-index 3: above the article container (every .container is 2), so the byline tooltip isn't covered -->
     <div class="post-title container m-auto text-center max-lg:px-6 flex mt-6 mb-6 md:max-w-screen-lg md:mt-12" style="z-index: 3">
       <div class="text-left md:pr-32">
         <label>Article</label>
@@ -237,8 +236,6 @@ useKatexStyles()
               class="hover:underline"
               title="Every FlowFuse article is reviewed by a subject-matter expert before publishing."
           >Expert Reviewed</NuxtLink>
-          <!-- A pill at the end of the byline on wider screens; on small screens a soft
-               full-width bar under it, where a lone pill would look stranded. -->
           <div class="ml-2 max-sm:hidden">
             <PreferredSourceButton position="byline" tooltip="side" />
           </div>

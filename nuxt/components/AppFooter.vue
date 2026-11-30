@@ -39,8 +39,6 @@ const onCaptureClick = (item) => {
                     </ul>
                 </section>
             </div>
-            <!-- Small screens: the preferred-source button gets its own clean row, the same
-                 bar as the mobile blog byline. Wider screens show it beside the social icons. -->
             <div class="mt-10 md:hidden">
                 <PreferredSourceButton position="footer" variant="bar" tooltip="up" :highlight="false" :hover-tip="false" />
             </div>
@@ -55,8 +53,6 @@ const onCaptureClick = (item) => {
                     </template>
                     <a class="cursor-pointer" type="button" data-cc="show-preferencesModal">Cookie preferences</a>
                 </div>
-                <!-- Wider screens: the preferred-source button beside the other follow links,
-                     as Google suggests for it. -->
                 <div class="flex items-center md:justify-end gap-x-6">
                     <div class="max-md:hidden">
                         <PreferredSourceButton position="footer" tooltip="up" :highlight="false" :hover-tip="false" />
