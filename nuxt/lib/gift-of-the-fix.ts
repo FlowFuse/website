@@ -233,7 +233,7 @@ export function computeGift (input: GiftInput): GiftResult {
   const result: GiftLine[] = [
     { key: 'downtime', label: 'Downtime you get back', sub: `${Math.round(uc.downtimeCut * 100)}% fewer unplanned stop hours across ${lines} ${ind.lineNoun.toLowerCase()}`, value: downtime },
     { key: 'engineering', label: 'Engineering hours handed back', sub: `${Math.round(engHours).toLocaleString('en-US')} hours a year your team stops spending hunting for information`, value: engineering },
-    { key: 'rollout', label: 'Build once, deploy everywhere', sub: sites > 1 ? `${uc.appsPerSite} applications reused across ${sites - 1} more ${ind.siteNoun.toLowerCase()}` : 'Grows with every site you add', value: rollout },
+    { key: 'rollout', label: 'Reuse at every site', sub: sites > 1 ? `${uc.appsPerSite} applications reused across ${sites - 1} more ${ind.siteNoun.toLowerCase()}` : 'Grows with every site you add', value: rollout },
     { key: 'visits', label: 'Site visits you skip', sub: `${Math.round(sites * uc.visitsPerSite * uc.visitCut)} trips a year replaced by a remote deploy`, value: visits },
   ]
   const total = result.reduce((s, l) => s + l.value, 0)
