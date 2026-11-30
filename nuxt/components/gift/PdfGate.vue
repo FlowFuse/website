@@ -85,7 +85,7 @@ async function submit () {
 
       <p class="gate-eyebrow">Your PDF</p>
       <h3 id="gift-gate-title" class="gate-title">Take your present home as a PDF.</h3>
-      <p class="gate-lede">Your numbers, what’s in the box and how we worked it out, ready to take to your next budget meeting.</p>
+      <p class="gate-lede">Your estimate, what’s included and how we worked it out.</p>
 
       <label class="block mt-5">
         <span class="gate-label">Work email</span>
