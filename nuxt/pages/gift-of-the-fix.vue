@@ -73,7 +73,7 @@ const tagText = computed(() => company.value.trim() || name.value.trim() || null
 // ── Steps ──
 const STEPS = [
   { n: 1, title: 'Choose your wrapping paper', hint: 'Pick your industry.' },
-  { n: 2, title: 'Choose what goes inside', hint: 'Pick the problem you want fixed.' },
+  { n: 2, title: 'Choose what goes inside', hint: 'Pick a solution.' },
   { n: 3, title: 'Size up the present', hint: 'Tell us how big your operation is.' },
   { n: 4, title: 'Write the gift tag', hint: 'Optional, and it stays in your browser and your PDF.' },
 ]
@@ -280,8 +280,8 @@ useSeoMeta({
             <!-- Steps -->
             <div class="steps-col order-2 lg:order-1 flex flex-col min-w-0">
               <p class="card-eyebrow">The Gift of the Fix</p>
-              <h1 class="card-title">Wrap up the fix your plant has been waiting for.</h1>
-              <p class="card-lede text-[#6B5A4A] mt-3 mb-6 max-w-lg">Pick your industry, the problem you want gone and the size of your operation, and we’ll unwrap what fixing it is worth to you each year.</p>
+              <h1 class="card-title">Build your present in four steps.</h1>
+              <p class="card-lede text-[#6B5A4A] mt-3 mb-6 max-w-lg">Pick your industry, a solution and the size of your operation, and we’ll show what it’s worth to you each year.</p>
 
               <!-- Bauble step indicator -->
               <ol class="baubles" aria-label="Steps">
@@ -425,7 +425,7 @@ useSeoMeta({
                 <span v-for="n in 7" :key="'b' + n" class="berry" :style="{ transform: `rotate(${n * 360 / 7 + 12}deg) translateY(-56px)` }" />
                 <span class="wreath-bow" />
               </div>
-              <p class="cover-sub">A present wrapped around your plant, with the numbers inside.</p>
+              <p class="cover-sub">A present wrapped with your own numbers.</p>
               <button type="button" class="btn-gold" @click="openCard">
                 Open your card <UIcon name="i-lucide-arrow-right" class="size-4" />
               </button>
@@ -524,9 +524,9 @@ useSeoMeta({
     <section v-if="opened" class="gift-book px-4 sm:px-6 pb-20">
       <div class="max-w-screen-lg mx-auto grid lg:grid-cols-2 gap-10 items-center">
         <div>
-          <p class="card-eyebrow" style="color: #E8C46A">Unwrap it for real</p>
+          <p class="card-eyebrow" style="color: #E8C46A">Talk to us</p>
           <h2 class="text-white text-3xl sm:text-4xl leading-tight font-serif italic">Book 30 minutes and we’ll build this against your own lines.</h2>
-          <p class="text-indigo-100 mt-4 max-w-md">Bring your PDF. We’ll swap our assumptions for your numbers and show you the fix running on a plant like yours.</p>
+          <p class="text-indigo-100 mt-4 max-w-md">Bring your PDF and we’ll check the numbers against your real lines and sites.</p>
           <div class="mt-6">
             <CtaBookDemo variant="highlight" position="gift-of-the-fix" />
           </div>
@@ -635,6 +635,9 @@ useSeoMeta({
   font-weight: 700;
   font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: 1;
+  /* background-clip: text only paints inside the box, and the italic f's hook and tail
+     reach past it, so give the glyphs room on every side */
+  padding: .18em .22em .22em;
   background: linear-gradient(100deg, #B8892A 0%, #F6E3A2 35%, #C9A13B 55%, #FFF1C2 75%, #B8892A 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
