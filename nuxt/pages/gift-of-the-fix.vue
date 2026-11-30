@@ -32,6 +32,14 @@ const name = ref('')
 const company = ref('')
 
 const cardOpen = ref(false)
+// On desktop the cover swings over and comes to rest flat as the left page. Once it has
+// landed, the left page with the steps takes its place (they look identical).
+const cardLanded = ref(false)
+watch(cardOpen, (o) => {
+  if (!o) { cardLanded.value = false; return }
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  setTimeout(() => { cardLanded.value = true }, reduced ? 0 : 1350)
+})
 const step = ref(1)
 const pulse = ref(0)
 const opening = ref(false)
@@ -47,7 +55,7 @@ watch(industry, (k) => {
 
 const input = computed<GiftInput>(() => ({
   industry: industry.value ?? 'industrial-machinery',
-  useCase: useCase.value ?? 'production-line-monitoring',
+  useCase: useCase.value ?? 'packaging',
   engineers: engineers.value,
   lines: lines.value,
   sites: sites.value,
@@ -226,7 +234,8 @@ onMounted(async () => {
   if (q.industry && q.useCase) {
     cardOpen.value = true
     step.value = 4
-    if (q.open) setTimeout(unwrap, 900)
+    // Wait for the cover to land before the present unwraps.
+    if (q.open) setTimeout(unwrap, 1700)
   }
 })
 
@@ -261,7 +270,7 @@ useSeoMeta({
       <!-- Sparkles sit above the card so the burst shows over the present -->
       <GiftSnow ref="snow" :density="0" class="z-20" />
 
-      <div class="relative max-w-screen-xl mx-auto card-shell" :class="{ 'card-is-open': cardOpen }">
+      <div class="relative max-w-screen-xl mx-auto card-shell" :class="{ 'card-is-open': cardOpen, 'card-landed': cardLanded }">
         <!-- Inside of the card -->
         <div class="card-inside">
           <img :src="holly" alt="" class="holly holly-tl" aria-hidden="true">
@@ -852,10 +861,57 @@ useSeoMeta({
     min-height: 620px;
     padding: 24px 32px;
   }
-  .card-shell { flex: 1; width: 100%; max-width: 1760px; }
-  .card-inside { height: 100%; display: flex; flex-direction: column; padding: 40px 64px 34px; }
-  .card-grid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
-  .steps-col { min-height: 0; }
+  /* Closed, the card is centred: only its right half (the cover) is showing. Open, it
+     slides over so the two-page spread is centred. */
+  .card-shell {
+    flex: 1;
+    width: 100%;
+    max-width: 1760px;
+    transform: translateX(-25%);
+    transition: transform 1300ms cubic-bezier(.45, .05, .2, 1);
+  }
+  .card-shell.card-is-open { transform: none; }
+
+  /* The inside is two pages: the steps on the left, the present on the right */
+  .card-inside { height: 100%; display: flex; flex-direction: column; padding: 0; background: none; box-shadow: none; outline: none; }
+  .card-inside::before { display: none; }
+  .card-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0; }
+  .steps-col, .present-col, .cover-back {
+    position: relative;
+    padding: 40px 56px 34px;
+    background: radial-gradient(circle at 20% 10%, rgb(255 255 255 / .7), transparent 40%), var(--cream);
+    outline: 2px solid var(--gold);
+    outline-offset: -12px;
+  }
+  /* A hairline inside the gold border, and a soft shadow where each page meets the spine */
+  .steps-col, .cover-back {
+    border-radius: 10px 0 0 10px;
+    box-shadow: inset 0 0 0 16px transparent, inset -44px 0 40px -40px rgb(60 30 10 / .28), 0 30px 80px rgb(0 0 0 / .45);
+  }
+  .present-col {
+    border-radius: 0 10px 10px 0;
+    box-shadow: inset 44px 0 40px -40px rgb(60 30 10 / .28), 0 30px 80px rgb(0 0 0 / .45);
+  }
+  .steps-col::after, .present-col::after, .cover-back::after {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .steps-col { min-height: 0; visibility: hidden; opacity: 0; }
+  .card-landed .steps-col { visibility: visible; opacity: 1; transition: opacity 300ms ease; }
+  .card-shell:not(.card-landed) .holly-tl { opacity: 0; }
+  .holly-tl { left: 6px; top: 6px; }
+  .holly-br { right: 6px; bottom: 6px; }
+
+  /* The cover is hinged on the spine and comes to rest flat over the left page */
+  .card-cover { left: 50%; }
+  .cover-front { border-radius: 0 10px 10px 0; }
+  .card-is-open .card-cover { transform: rotateY(-180deg); visibility: visible; transition: transform 1300ms cubic-bezier(.45, .05, .2, 1); }
+  .card-landed .card-cover { visibility: hidden; }
+  .cover-back { position: absolute; background-image: radial-gradient(circle at 80% 10%, rgb(255 255 255 / .7), transparent 40%); background-color: var(--cream); }
   /* A tall step scrolls inside the card rather than pushing it off screen */
   .step-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 8px 4px 4px; margin: -4px -8px -4px -4px; }
   .step-actions { margin-top: 18px; }
@@ -864,7 +920,7 @@ useSeoMeta({
 }
 /* Shorter desktop windows: tighten the type so the steps keep their room */
 @media (min-width: 1024px) and (max-height: 900px) {
-  .card-inside { padding: 30px 48px 26px; }
+  .steps-col, .present-col { padding: 30px 48px 26px; }
   .card-title { font-size: clamp(1.7rem, 2.4vw, 2.1rem); }
   /* The step titles carry the instructions, so the intro can go */
   .card-lede { display: none; }
@@ -875,7 +931,7 @@ useSeoMeta({
   .size-fields { gap: 12px; }
 }
 @media (min-width: 1024px) and (max-height: 800px) {
-  .card-inside { padding: 24px 40px 20px; }
+  .steps-col, .present-col { padding: 24px 40px 20px; }
   .card-title { font-size: 1.55rem; margin-top: 2px; }
   .gift-night { padding: 16px 24px; }
 }
