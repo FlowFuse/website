@@ -197,6 +197,20 @@ async function downloadPdf () {
   } finally { pdfBusy.value = false }
 }
 
+// On desktop the card fills the window below the site header. The header's height
+// varies (utility bar, banners), so measure where this section starts instead of
+// hardcoding it. 110px is the utility bar plus the header, used until measured.
+const giftTop = ref('110px')
+function measureTop () {
+  const el = sceneEl.value
+  if (el) giftTop.value = `${Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY))}px`
+}
+onMounted(() => {
+  measureTop()
+  window.addEventListener('resize', measureTop)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', measureTop))
+
 onMounted(async () => {
   await router.isReady()
   const q = fromQuery(route.query)
@@ -242,7 +256,7 @@ useSeoMeta({
 <template>
   <div class="w-full gift-page">
     <!-- ============================ THE CARD ============================ -->
-    <section ref="sceneEl" class="gift-night relative overflow-hidden px-4 sm:px-6 pt-10 pb-16">
+    <section ref="sceneEl" class="gift-night relative overflow-hidden px-4 sm:px-6 pt-10 pb-16" :style="{ '--gift-top': giftTop }">
       <GiftSnow />
       <!-- Sparkles sit above the card so the burst shows over the present -->
       <GiftSnow ref="snow" :density="0" class="z-20" />
@@ -253,12 +267,12 @@ useSeoMeta({
           <img :src="holly" alt="" class="holly holly-tl" aria-hidden="true">
           <img :src="holly" alt="" class="holly holly-br" aria-hidden="true">
 
-          <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-6 lg:gap-10 items-stretch">
+          <div class="card-grid grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-6 lg:gap-12 items-stretch">
             <!-- Steps -->
-            <div class="order-2 lg:order-1 flex flex-col min-w-0">
+            <div class="steps-col order-2 lg:order-1 flex flex-col min-w-0">
               <p class="card-eyebrow">The Gift of the Fix</p>
               <h1 class="card-title">Wrap up the fix your plant has been waiting for.</h1>
-              <p class="text-[#6B5A4A] mt-3 mb-6 max-w-lg">Pick your industry, the problem you want gone and the size of your operation, and we’ll unwrap what fixing it is worth to you each year.</p>
+              <p class="card-lede text-[#6B5A4A] mt-3 mb-6 max-w-lg">Pick your industry, the problem you want gone and the size of your operation, and we’ll unwrap what fixing it is worth to you each year.</p>
 
               <!-- Bauble step indicator -->
               <ol class="baubles" aria-label="Steps">
@@ -279,7 +293,7 @@ useSeoMeta({
 
               <div class="step-panel">
                 <h2 class="step-title">{{ STEPS[step - 1]!.title }}</h2>
-                <p class="text-sm text-[#6B5A4A] mb-4">{{ STEPS[step - 1]!.hint }}</p>
+                <p class="step-hint text-sm text-[#6B5A4A] mb-4">{{ STEPS[step - 1]!.hint }}</p>
 
                 <Transition name="step" mode="out-in">
                   <!-- 1: Industry = wrapping paper -->
@@ -317,7 +331,7 @@ useSeoMeta({
                   </div>
 
                   <!-- 3: Size -->
-                  <div v-else-if="step === 3" key="s3" class="flex flex-col gap-5">
+                  <div v-else-if="step === 3" key="s3" class="size-fields flex flex-col gap-5">
                     <label v-for="f in fields" :key="f.key" class="block">
                       <span class="flex justify-between items-baseline gap-3 mb-1.5">
                         <span class="text-sm font-semibold text-[#2A1A10]">{{ f.label }}</span>
@@ -352,7 +366,7 @@ useSeoMeta({
                 </Transition>
               </div>
 
-              <div class="mt-6 flex flex-wrap items-center gap-3">
+              <div class="step-actions mt-6 flex flex-wrap items-center gap-3">
                 <button v-if="step > 1" type="button" class="btn-ghost" :disabled="opening" @click="go(step - 1)">Back</button>
                 <button v-if="step < 4" type="button" class="btn-red" :disabled="!canNext" @click="go(step + 1)">
                   Next <UIcon name="i-lucide-arrow-right" class="size-4" />
@@ -364,7 +378,7 @@ useSeoMeta({
             </div>
 
             <!-- Present -->
-            <div class="order-1 lg:order-2 relative min-w-0">
+            <div class="present-col order-1 lg:order-2 relative min-w-0">
               <div ref="stageEl" class="present-stage">
                 <GiftPresent
                   :wrap="ind?.wrap ?? null"
@@ -785,7 +799,6 @@ useSeoMeta({
 /* Present stage and the note that pops out of the box */
 .present-stage { position: relative; height: 380px; }
 @media (max-width: 640px) { .present-stage { height: 320px; } }
-@media (min-width: 1024px) { .present-stage { height: 100%; min-height: 520px; } }
 .pop-note {
   position: absolute;
   left: 50%;
@@ -830,6 +843,42 @@ useSeoMeta({
 .bar-fill { height: 100%; border-radius: 999px; transition: width 900ms cubic-bezier(.2, .9, .25, 1); }
 
 .gift-book { background: #1A2E52; }
+
+/* ── Desktop: the card fills the window below the site header ── */
+@media (min-width: 1024px) {
+  .gift-night {
+    display: flex;
+    height: calc(100svh - var(--gift-top, 110px));
+    min-height: 620px;
+    padding: 24px 32px;
+  }
+  .card-shell { flex: 1; width: 100%; max-width: 1760px; }
+  .card-inside { height: 100%; display: flex; flex-direction: column; padding: 40px 64px 34px; }
+  .card-grid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .steps-col { min-height: 0; }
+  /* A tall step scrolls inside the card rather than pushing it off screen */
+  .step-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 8px 4px 4px; margin: -4px -8px -4px -4px; }
+  .step-actions { margin-top: 18px; }
+  .present-col { display: flex; flex-direction: column; min-height: 0; }
+  .present-stage { flex: 1; height: auto; min-height: 0; }
+}
+/* Shorter desktop windows: tighten the type so the steps keep their room */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .card-inside { padding: 30px 48px 26px; }
+  .card-title { font-size: clamp(1.7rem, 2.4vw, 2.1rem); }
+  /* The step titles carry the instructions, so the intro can go */
+  .card-lede { display: none; }
+  .card-title { margin-bottom: 14px; }
+  .baubles { margin-bottom: 10px; }
+  .step-title { font-size: 1.2rem; }
+  .step-hint { margin-bottom: 10px; }
+  .size-fields { gap: 12px; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .card-inside { padding: 24px 40px 20px; }
+  .card-title { font-size: 1.55rem; margin-top: 2px; }
+  .gift-night { padding: 16px 24px; }
+}
 
 /* Transitions */
 .step-enter-active, .step-leave-active { transition: opacity 220ms ease, transform 220ms ease; }
