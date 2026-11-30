@@ -188,7 +188,8 @@ useKatexStyles()
   <BlogListing v-if="routeInfo.kind === 'listing'" :tag="routeInfo.tag" :page="routeInfo.page" />
 
   <div v-else-if="page" class="w-full page post">
-    <div class="post-title container m-auto text-center max-lg:px-6 flex mt-6 mb-6 md:max-w-screen-lg md:mt-12">
+    <!-- z-index 3: above the article container (every .container is 2), so the byline tooltip isn't covered -->
+    <div class="post-title container m-auto text-center max-lg:px-6 flex mt-6 mb-6 md:max-w-screen-lg md:mt-12" style="z-index: 3">
       <div class="text-left md:pr-32">
         <label>Article</label>
         <h1>{{ page.title }}</h1>
@@ -235,6 +236,12 @@ useKatexStyles()
               class="hover:underline"
               title="Every FlowFuse article is reviewed by a subject-matter expert before publishing."
           >Expert Reviewed</NuxtLink>
+          <div class="ml-2 max-sm:hidden">
+            <PreferredSourceButton position="byline" tooltip="side" />
+          </div>
+          <div class="basis-full mt-3 sm:hidden">
+            <PreferredSourceButton position="byline" variant="bar" />
+          </div>
         </div>
       </div>
     </div>
@@ -280,16 +287,6 @@ useKatexStyles()
         <div class="w-72 max-w-full flex-shrink-0">
           <div class="mt-6 flex flex-col">
             <HandbookToc :links="page?.body?.toc?.links" :ui="{ root: 'static' }" />
-            <div class="mb-6 pt-6 border-t-2">
-              <h3 class="mb-3">Like what you're reading?</h3>
-              <a
-                  class="text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline"
-                  href="https://www.google.com/preferences/source?q=flowfuse.com"
-                  target="_blank"
-                  rel="noopener"
-              >Add FlowFuse as a preferred source</a>
-              <p class="text-xs text-gray-500 mt-1 mb-0">On the page that opens, check the box next to flowfuse.com to see more of our articles in your Google Search results.</p>
-            </div>
           </div>
           <div class="sticky top-20">
             <h3 class="mb-3 pt-6 border-t-2">{{ relatedHeading }}</h3>
