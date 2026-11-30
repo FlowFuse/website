@@ -341,6 +341,11 @@ function rewriteIntegrationLinks (html: string, node: Integration): string {
                         return `${attr}="#${existing}"`
                     }
                 }
+                // The heading isn't on this page. npm cuts READMEs off at 64 KB, so a long README
+                // can link to a section past the cut. Point at the full README instead of leaving
+                // an anchor that doesn't exist (the build's anchor check fails on those).
+                const fullReadme = repoUrl || `https://www.npmjs.com/package/${node._id}`
+                return `${attr}="${fullReadme}#${target}"`
             }
             return fullMatch
         }
