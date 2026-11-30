@@ -3,7 +3,7 @@ title: "The Hidden Factory: 5 Losses Every Plant Leader Should Check"
 metaTitle: "The Hidden Factory: 5 Losses Your OEE Reports Don't Show"
 subtitle: "Where your reports make the plant look better than it is, and how to check each one"
 description: "Discover the hidden factory in your manufacturing plant. Explore five common mistakes that hide production capacity and learn how to uncover each one with a 15-minute check."
-date: 2026-11-27
+date: 2026-11-30
 authors: ["sumit-shinde"]
 image: /blog/2026/11/images/hidden-losses-plant-leaders.png
 tags:
