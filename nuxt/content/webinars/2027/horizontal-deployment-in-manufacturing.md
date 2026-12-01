@@ -13,19 +13,15 @@ hubspot:
     formId:
     downloadFormId:
 ---
-Most plants can build the application their line needs, like live OEE or an early warning before a pump fails. Then the next plant builds it again from scratch. Five plants later, your engineers have built it five times, you're maintaining five versions, and no two plants agree on a number.
+Most plants can build the application their line needs, creating a live OEE dashboard or an early warning system for pump failure. But after that, it gets tricky - scaling one solution to other factories gets complicated, and the next plant typically ends up building it again from scratch. Five plants later, your engineers have rebuilt the same application five times - and you're maintaining five different versions, meaning no two plants agree on the facts, the version, or the numbers.
 
-Lean teams call the answer horizontal deployment: spreading what works at one plant to the rest. This session shows how to do it with the applications your engineers build, so each plant goes live faster than the last and reports the same numbers.
+Lean teams call the answer to this problem horizontal deployment - spreading what works at one plant to the rest using reusable components and streamlined development. This session will show you how to implement horizontal deployment with the applications your engineers build so each plant goes live faster than the last - and, importantly, reports the same numbers.
 
 <!--more-->
 
-## How Walter Tools stopped rebuilding
-
-[Walter Tools](/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/) had the same problem. Seven people in IT supported five different systems for machine data, and some production units had none. They replaced them with one standard and now copy what works from one unit to the next. A new unit is connected in hours instead of months, and the same small team supports sites around the world.
-
 ## Horizontal deployment in four steps
 
-Kristopher walks through the approach FlowFuse uses in the [Foundation Partnership](/build-with-us/): we define the problem with you, design a scope and a value case you can defend, and deliver the first solution alongside your team.
+In this session, Kristopher will walk through the approach FlowFuse uses in the [Foundation Partnership](/build-with-us/) to deliver horizontal deployment at scale. In this process, we define the problem with you, design a scope and a value case you can defend, and deliver the first solution alongside your team - a modality that can be implemented in your own teams effectively:
 
 1. **Choose the first problem.** One line, a loss you can put a number on, and a cost agreed before you start.
 2. **Build on what you already have.** Connect the PLCs, SCADA, historians, MES, ERP and CMMS already in the plant. Control stays in the PLC, and operators get no extra work.
@@ -34,13 +30,12 @@ Kristopher walks through the approach FlowFuse uses in the [Foundation Partnersh
 
 ## Live demo
 
-Kristopher will show two applications live. The first is an OEE board for a packaging line. It shows short stops as they happen, so the shift can recover before the target is missed. The second watches a critical pump. When a reading starts trending the wrong way, it raises a maintenance request for a planner to approve. The session ends with open Q&A.
+To show how this all works, Kristopher will demo two applications live. The first is an OEE board for a packaging line, designed to show short stops as they happen so the shift can recover before the target is missed. The second watches a critical pump, triggering a maintenance request for a planner to approve when a reading starts trending the wrong way. At the end of the presentation and the demo, we will end with an open Q&A to help attendees understand the value proposition of this approach and how to implement it in their own processes.
 
 ## Who should attend
 
-Manufacturing operations leaders, controls and automation engineers, and digital transformation teams who have an application working at one site and want it running at every site.
+This session is perfect for manufacturing operations leaders, controls and automation engineers, and digital transformation teams who have an application working at one site and want it running at every site.
 
 ### Have a problem in mind already?
 
-Our team builds the first solution with you, then helps you take it to every site.
-[Talk to us about your first fix](/build-with-us/)
+If you already have a problem that you'd like to develop a solution for - and scale using horizontal deployment - then reach out to our team! We help build the first solution with you - and then you can take it to every site, deploying solutions at scale with each fix faster than the first! [Talk to us about your first fix](/build-with-us/)
