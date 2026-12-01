@@ -10,8 +10,8 @@ time: 18:00 CET (12:00pm ET / 9:00am PT)
 duration: 60
 hosts: ["kristopher-sandoval"]
 hubspot:
-    formId:
-    downloadFormId:
+    formId: 6761fd68-0a52-4d41-8a10-051393ba1a46
+    downloadFormId: 
 ---
 Most plants can build the application their line needs, creating a live OEE dashboard or an early warning system for pump failure. But after that, it gets tricky - scaling one solution to other factories gets complicated, and the next plant typically ends up building it again from scratch. Five plants later, your engineers have rebuilt the same application five times - and you're maintaining five different versions, meaning no two plants agree on the facts, the version, or the numbers.
 
