@@ -38,12 +38,40 @@ const ribbonColor = computed(() => props.ribbon ?? '#F4EBDC')
 const showRibbon = computed(() => !!props.ribbon || !props.wrap)
 
 // Twine on kraft paper before anything is chosen; satin once a use case is picked.
-function faceBg (opts: { vertical?: boolean, horizontal?: boolean }) {
+// The lid shows the paper's colour with a light snowfall rather than its pictures: the
+// sides are too short to hold a whole picture, and the top is only ever seen at a steep
+// angle, under the ribbon cross. The sides also get a gold trim. The pictures stay on the
+// box's sides, where they're seen straight on.
+const band = computed(() => {
+  if (!props.wrap) return null
+  const { base, accent } = props.wrap
+  const snow = (x: number, y: number) => `radial-gradient(circle at ${x}px ${y}px, rgb(255 255 255 / .7) 0 1.4px, transparent 2px)`
+  return {
+    image: [
+      `linear-gradient(180deg, ${accent} 0 3px, transparent 3px calc(100% - 4px), ${accent} calc(100% - 4px))`,
+      snow(10, 14), snow(30, 26), snow(48, 12), snow(64, 30),
+      `linear-gradient(180deg, color-mix(in srgb, ${base} 88%, #fff), ${base})`,
+    ],
+    sizes: ['100% 100%', '72px 42px', '72px 42px', '72px 42px', '72px 42px', '100% 100%'],
+    repeats: ['no-repeat', 'repeat', 'repeat', 'repeat', 'repeat', 'no-repeat'],
+  }
+})
+
+function faceBg (opts: { vertical?: boolean, horizontal?: boolean, band?: 'side' | 'top' }) {
   const layers: string[] = []
   if (showRibbon.value) {
     const c = props.ribbon ? ribbonColor.value : '#E9DCC4'
     if (opts.vertical) layers.push(props.ribbon ? satin(c, '90deg') : `linear-gradient(90deg, transparent calc(50% - 3px), ${c} calc(50% - 3px), ${c} calc(50% + 3px), transparent calc(50% + 3px))`)
     if (opts.horizontal) layers.push(props.ribbon ? satin(c, '0deg') : `linear-gradient(0deg, transparent calc(50% - 3px), ${c} calc(50% - 3px), ${c} calc(50% + 3px), transparent calc(50% + 3px))`)
+  }
+  if (opts.band && band.value) {
+    const b = band.value
+    const skip = opts.band === 'top' ? 1 : 0   // the top has no trim
+    return {
+      backgroundImage: [...layers, ...b.image.slice(skip)].join(','),
+      backgroundSize: [...layers.map(() => '100% 100%'), ...b.sizes.slice(skip)].join(','),
+      backgroundRepeat: [...layers.map(() => 'no-repeat'), ...b.repeats.slice(skip)].join(','),
+    }
   }
   layers.push(paper.value.image)
   const sizes = layers.map((_, i) => i === layers.length - 1 ? paper.value.size : '100% 100%')
@@ -104,11 +132,11 @@ const coins = (() => {
 
 const LW = W + LIP, LD = D + LIP
 const lidFaces = computed<Face[]>(() => [
-  { key: 'top', w: LW, h: LD, t: `rotateX(90deg) translateZ(${LID / 2}px)`, shade: -0.06, bg: faceBg({ vertical: true, horizontal: true }) },
-  { key: 'front', w: LW, h: LID, t: `rotateY(0deg) translateZ(${LD / 2}px)`, shade: 0.04, bg: faceBg({ vertical: true }) },
-  { key: 'back', w: LW, h: LID, t: `rotateY(180deg) translateZ(${LD / 2}px)`, shade: 0.24, bg: faceBg({ vertical: true }) },
-  { key: 'right', w: LD, h: LID, t: `rotateY(90deg) translateZ(${LW / 2}px)`, shade: 0.18, bg: faceBg({ vertical: true }) },
-  { key: 'left', w: LD, h: LID, t: `rotateY(-90deg) translateZ(${LW / 2}px)`, shade: 0.3, bg: faceBg({ vertical: true }) },
+  { key: 'top', w: LW, h: LD, t: `rotateX(90deg) translateZ(${LID / 2}px)`, shade: -0.06, bg: faceBg({ vertical: true, horizontal: true, band: 'top' }) },
+  { key: 'front', w: LW, h: LID, t: `rotateY(0deg) translateZ(${LD / 2}px)`, shade: 0.04, bg: faceBg({ vertical: true, band: 'side' }) },
+  { key: 'back', w: LW, h: LID, t: `rotateY(180deg) translateZ(${LD / 2}px)`, shade: 0.24, bg: faceBg({ vertical: true, band: 'side' }) },
+  { key: 'right', w: LD, h: LID, t: `rotateY(90deg) translateZ(${LW / 2}px)`, shade: 0.18, bg: faceBg({ vertical: true, band: 'side' }) },
+  { key: 'left', w: LD, h: LID, t: `rotateY(-90deg) translateZ(${LW / 2}px)`, shade: 0.3, bg: faceBg({ vertical: true, band: 'side' }) },
 ])
 
 // ── Rotation: a slow turn, plus drag to spin ──
