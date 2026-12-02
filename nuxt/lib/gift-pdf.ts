@@ -56,7 +56,7 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
   y += 8
   const who = [input.name, input.company].filter(Boolean).join(', ')
   doc.setFont('times', 'italic'); doc.setFontSize(12); doc.setTextColor(MUTED)
-  doc.text(clean(who ? `Wrapped for ${who}` : `Wrapped for your ${ind.label.toLowerCase()} team`), W / 2, y, { align: 'center' })
+  doc.text(clean(who ? `Wrapped for ${who}` : `Wrapped for your ${ind.label} team`), W / 2, y, { align: 'center' })
   y += 5
   doc.setFontSize(9)
   doc.text(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, y, { align: 'center' })
@@ -79,7 +79,7 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
   doc.text(fmtMoney(result.total), tx, y + 21)
   doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(MUTED)
   doc.text('a year', tx, y + 28)
-  y += 44
+  y += 40
 
   // Three stats
   const stats: [string, string][] = [
@@ -96,7 +96,7 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(INK)
     doc.text(value, sx + sw / 2, y + 13.5, { align: 'center' })
   })
-  y += 28
+  y += 25
 
   const heading = (t: string) => {
     doc.setFont('times', 'bolditalic'); doc.setFontSize(14); doc.setTextColor(GREEN)
@@ -115,14 +115,31 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
     [ind.siteNoun, String(input.sites)],
     ['Cost of one hour of unplanned stop', fmtMoney(input.costPerHour)],
   ]
+  // Two columns of label + value. A value too long to sit beside its label (a long
+  // solution name, say) drops to its own line under the label, and that row grows.
   doc.setFontSize(10)
-  picks.forEach(([k, v], i) => {
-    const col = i % 2, row = Math.floor(i / 2)
-    const px = M + col * ((W - 2 * M) / 2), py = y + row * 6.5
-    doc.setFont('helvetica', 'normal'); doc.setTextColor(MUTED); doc.text(clean(k), px, py)
-    doc.setFont('helvetica', 'bold'); doc.setTextColor(INK); doc.text(clean(v), px + (W - 2 * M) / 2 - 6, py, { align: 'right' })
-  })
-  y += 6.5 * 3 + 5
+  const colW = (W - 2 * M) / 2 - 6
+  const fitsBeside = (k: string, v: string) => {
+    doc.setFont('helvetica', 'normal'); const kw = doc.getTextWidth(clean(k))
+    doc.setFont('helvetica', 'bold'); const vw = doc.getTextWidth(clean(v))
+    return kw + vw + 4 <= colW
+  }
+  for (let r = 0; r < picks.length; r += 2) {
+    let rowH = 6.5
+    picks.slice(r, r + 2).forEach(([k, v], col) => {
+      const px = M + col * ((W - 2 * M) / 2)
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(MUTED); doc.text(clean(k), px, y)
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(INK)
+      if (fitsBeside(k, v)) {
+        doc.text(clean(v), px + colW, y, { align: 'right' })
+      } else {
+        doc.text(clean(v), px, y + 5, { maxWidth: colW })
+        rowH = 11.5
+      }
+    })
+    y += rowH
+  }
+  y += 5
 
   // Breakdown
   heading('Where the value comes from')
@@ -138,7 +155,7 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
     doc.roundedRect(barX, y - 3.5, Math.max(1.5, (l.value / max) * barW), 4.5, 1.5, 1.5, 'F')
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(INK)
     doc.text(fmtMoney(l.value), W - M, y, { align: 'right' })
-    y += 9 + sub.length * 3
+    y += 7.5 + sub.length * 3
   })
   y += 1
 
@@ -154,6 +171,7 @@ export async function downloadGiftPdf (input: GiftInput, result: GiftResult, sha
 
   // Footer: the booking ask
   const fy = H - 42
+  if (y - 5.5 - 3 > fy - 4) console.warn('gift-pdf: page 1 content runs into the footer', y)
   doc.setFillColor(INDIGO); doc.roundedRect(M, fy, W - 2 * M, 24, 3, 3, 'F')
   doc.setFont('times', 'bolditalic'); doc.setFontSize(15); doc.setTextColor('#FFFFFF')
   doc.text('Talk to us.', M + 8, fy + 9)
