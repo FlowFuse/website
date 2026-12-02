@@ -4,6 +4,7 @@ import { parse as parseYaml } from 'yaml'
 import remarkHandbookLinks from './utils/remark-handbook-links'
 import remarkDocsLinks from './utils/remark-docs-links'
 import remarkSiteLinks from './utils/remark-site-links'
+import remarkInternalLinks from './utils/remark-internal-links'
 import { BLOG_TAGS } from './composables/useBlogList'
 import { redirects } from './redirects'
 import { sitemapProblems } from './lib/sitemap-coverage.mjs'
@@ -212,7 +213,8 @@ export default defineNuxtConfig({
     llms: {
         domain: site.baseURL,
         title: 'FlowFuse',
-        description: `${site.messaging.tagLine} - ${site.messaging.subtitle}`,
+        // The subtitle alone: the tagline still carries the old platform category.
+        description: site.messaging.subtitle,
         full: {
             title: 'FlowFuse - Full Documentation',
             description: 'Complete FlowFuse documentation, blog, changelog, and resources in a single markdown document.',
@@ -367,18 +369,20 @@ export default defineNuxtConfig({
         head: {
             // nuxt-seo-utils' default title template is `%s %separator %siteName`; the
             // separator defaults to '|' if unset. This makes every page's <title>/og:title
-            // "{page title} • FlowFuse" without each page having to append the brand itself.
-            templateParams: { separator: '•' },
+            // "{page title} | FlowFuse" without each page having to append the brand itself.
+            templateParams: { separator: '|' },
             link: [
                 { rel: 'stylesheet', href: '/css/style.css' },
                 { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
                 { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-                { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap' },
-                { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css', integrity: 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+', crossorigin: 'anonymous' },
+                { rel: 'preload', as: 'style', href: 'https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap' },
                 { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
                 { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
                 { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
                 { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#aa4444' },
+            ],
+            noscript: [
+                { innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap">' },
             ],
             meta: [
                 { name: 'msapplication-TileColor', content: '#00aba9' },
@@ -386,6 +390,11 @@ export default defineNuxtConfig({
                 { name: 'google-site-verification', content: 'KQ654UVVaVEEdt8WzyAWmMFW5CwTW9gNp6LdZOiYiAc' },
             ],
             script: [
+                // Script-inserted so these stylesheets don't block first paint.
+                {
+                    textContent: "(function(){var s=document.currentScript;function add(h,i){var l=document.createElement('link');l.rel='stylesheet';l.href=h;if(i){l.integrity=i;l.crossOrigin='anonymous'}s.parentNode.insertBefore(l,s)}add('https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap');add('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css','sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+')})()",
+                    tagPriority: 'critical',
+                },
                 // Studio's GitHub sign-in comes back to /__nuxt_studio/auth/github with
                 // ?code=&iss=&state=, and that handler finishes by redirecting to the page you
                 // asked to edit. This host appends the request's own query string to every
@@ -609,6 +618,10 @@ export default defineNuxtConfig({
     },
 
     hooks: {
+        // Don't prefetch other pages' chunks on load.
+        'build:manifest' (manifest) {
+            for (const chunk of Object.values(manifest)) chunk.prefetch = false
+        },
         // `meta` is reserved by @nuxt/content - it holds the <!--more--> excerpt - so a
         // collection that declares its own `meta` schema field silently loses everything
         // under it. These collections' frontmatter still writes "meta:", so rewrite the key
@@ -670,6 +683,7 @@ export default defineNuxtConfig({
                     searchDepth: 4,
                 },
                 remarkPlugins: {
+                    'internal-links': { instance: remarkInternalLinks },
                     'site-links': { instance: remarkSiteLinks },
                     'handbook-links': { instance: remarkHandbookLinks },
                     'docs-links': { instance: remarkDocsLinks },

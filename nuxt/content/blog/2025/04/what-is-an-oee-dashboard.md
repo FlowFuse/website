@@ -77,7 +77,7 @@ The concept of OEE was introduced by Seiichi Nakajima in the 1960s as part of th
 
 Measuring and improving OEE allows you to improve the utilization of existing machinery and improves operational efficiency. In many cases, improving OEE is the most strategic and cost-effective approach to increasing output.
 
-Two caveats worth knowing before you build a dashboard around this number. First, OEE is easy to calculate in a way that flatters the plant - [OEE is misleading your factory: here's how to fix it](/blog/2026/05/fixing-oee-measurement-in-manufacturing/) covers the common measurement mistakes. Second, OEE only judges equipment during *scheduled* production time; [TEEP](/blog/2025/12/what-is-teep/) is the companion metric that accounts for the hours your assets sit idle by choice.
+Two caveats worth knowing before you build a dashboard around this number. First, OEE is easy to calculate in a way that flatters the plant - [OEE is misleading your factory: here's how to fix it](/blog/2026/05/fixing-oee-measurement-in-manufacturing/) covers the common measurement mistakes, and [5 hidden losses every plant leader should check for](/blog/2026/11/hidden-factory/) shows how to test your own numbers. Second, OEE only judges equipment during *scheduled* production time; [TEEP](/blog/2025/12/what-is-teep/) is the companion metric that accounts for the hours your assets sit idle by choice.
 
 For a launch or capacity-approval event, a [run at rate](/blog/2026/08/run-at-rate/) is the separate test that verifies the line can hold its required output with production tooling and staffing.
 
@@ -141,6 +141,6 @@ _OEE Dashboard_
 
 With the plan settled, [Part 2 builds the manufacturing OEE dashboard](/blog/2025/04/build-manufacturing-oee-dashboard/): collecting the data, running the calculations, and assembling the widgets. [Part 3 then designs and scales it for factory screens](/blog/2025/04/design-and-scale-oee-dashboard/) - theming, responsive layout, multiple production lines, and your real database.
 
-If you would rather skip the tutorials and dive straight in, [register for a FlowFuse account](https://app.flowfuse.com/account/create) and start from our ready-made [OEE Dashboard Blueprint](/blueprints/manufacturing/oee-dashboard/).
+If you would rather skip the tutorials and dive straight in, start from our ready-made [OEE Dashboard Blueprint](/blueprints/manufacturing/oee-dashboard/).
 
 For a wider view of what else belongs on the shop floor, see our [manufacturing dashboard examples](/blog/2026/08/manufacturing-dashboard-examples/).
