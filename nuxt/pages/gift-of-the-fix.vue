@@ -6,11 +6,18 @@
 // The model and copy live in lib/gift-of-the-fix.ts, the present in
 // components/gift/Present.vue and the PDF in lib/gift-pdf.ts. The choices sync to
 // the URL, so a rep can send a prospect a present that is already wrapped.
+//
+// pages/gift/[industry]/[useCase].vue renders this same page for links shared on
+// social media; there the industry and use case come from the path.
 import {
   INDUSTRIES, USE_CASES, ASSUMPTIONS, computeGift, fmtMoney, fmtShort, fromQuery, toQuery, multipleLabel,
   industryOf, useCaseOf, type GiftInput, type IndustryKey, type UseCaseKey,
 } from '../lib/gift-of-the-fix'
 import { wrapTile, hollySprigSvg } from '../lib/gift-wrap-patterns'
+import { shareIntent, downloadShareImage, type Network } from '../lib/gift-share'
+import LinkedinIcon from '../components/icons/LinkedinIcon.vue'
+import FacebookIcon from '../components/icons/FacebookIcon.vue'
+import TwitterIcon from '../components/icons/TwitterIcon.vue'
 
 // window.capture is injected by the site's analytics script; absent outside production.
 function capture (eventName: string, payload?: Record<string, unknown>) {
@@ -155,8 +162,21 @@ function countUp () {
 watch(() => result.value.total, (t) => { if (opened.value) shown.value = t })
 
 // ── URL sync and share ──
+// Query keys the page owns. Anything else on the URL (utm_* tags, a rep= tag, ad click
+// ids) belongs to whoever sent the visitor, so it is kept through every URL rewrite and
+// carried into the share link.
+const OWN_KEYS = new Set(['i', 'u', 'e', 'l', 's', 'c', 'co', 'n', 'open'])
+function outsideQuery (): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(route.query)) {
+    const val = Array.isArray(v) ? v[0] : v
+    if (!OWN_KEYS.has(k) && typeof val === 'string') out[k] = val
+  }
+  return out
+}
+
 function shareUrl () {
-  const q = new URLSearchParams(toQuery(input.value, true)).toString()
+  const q = new URLSearchParams({ ...outsideQuery(), ...toQuery(input.value, true) }).toString()
   return `${window.location.origin}/gift-of-the-fix/?${q}`
 }
 let urlTimer: ReturnType<typeof setTimeout> | undefined
@@ -165,7 +185,7 @@ watch(input, () => {
   clearTimeout(urlTimer)
   // Name and company stay out of the live URL (analytics records page URLs); only
   // the share link the visitor copies themselves carries them.
-  urlTimer = setTimeout(() => router.replace({ query: toQuery({ ...input.value, name: undefined, company: undefined }, opened.value) }), 400)
+  urlTimer = setTimeout(() => router.replace({ query: { ...outsideQuery(), ...toQuery({ ...input.value, name: undefined, company: undefined }, opened.value) } }), 400)
 }, { deep: true })
 
 const copied = ref(false)
@@ -221,7 +241,9 @@ onBeforeUnmount(() => window.removeEventListener('resize', measureTop))
 
 onMounted(async () => {
   await router.isReady()
-  const q = fromQuery(route.query)
+  // On a social share page the industry and use case are in the path; the query wins
+  // if the visitor has since changed them.
+  const q = fromQuery({ i: route.params.industry, u: route.params.useCase, ...route.query })
   if (q.industry) industry.value = q.industry
   if (q.costPerHour) { costPerHour.value = q.costPerHour; costTouched.value = true }
   if (q.useCase) useCase.value = q.useCase
@@ -254,12 +276,36 @@ const fields = computed(() => [
   { key: 'sites', label: ind.value?.siteNoun ?? 'Plants or sites', model: sites, min: 1, max: 50 },
 ])
 
-useSeoMeta({
-  title: 'The Gift of the Fix',
-  description: 'Wrap a Christmas present around your plant: pick your industry, the problem you want fixed and the size of your operation, then unwrap what fixing it is worth each year.',
-  ogUrl: 'https://flowfuse.com/gift-of-the-fix/',
-  twitterSite: '@FlowFuseinc',
-})
+// ── Share on social media ──
+const NETWORKS: { key: Network, label: string, icon: any }[] = [
+  { key: 'linkedin', label: 'LinkedIn', icon: LinkedinIcon },
+  { key: 'facebook', label: 'Facebook', icon: FacebookIcon },
+  { key: 'x', label: 'X', icon: TwitterIcon },
+]
+function shareOn (n: Network) {
+  window.open(shareIntent(n, input.value, result.value), '_blank', 'noopener,noreferrer,width=640,height=640')
+  capture('gift-social-share', { network: n, industry: industry.value, useCase: useCase.value })
+}
+const imageBusy = ref(false)
+async function saveImage () {
+  imageBusy.value = true
+  try {
+    await downloadShareImage(input.value, result.value)
+    capture('gift-share-image', { industry: industry.value, useCase: useCase.value })
+  } finally { imageBusy.value = false }
+}
+
+// A social share page sets its own title and preview card for its present.
+if (!route.params.industry) {
+  useSeoMeta({
+    title: 'The Gift of the Fix',
+    description: 'Pick your industry, the fix you need and the size of your operation, then unwrap what the fix is worth to you each year.',
+    ogUrl: 'https://flowfuse.com/gift-of-the-fix/',
+    twitterSite: '@FlowFuseinc',
+    twitterCard: 'summary_large_image',
+  })
+  defineOgImage('GiftShare', {})
+}
 </script>
 
 <template>
@@ -444,7 +490,7 @@ useSeoMeta({
           <p class="card-eyebrow">Inside your present</p>
           <p class="letter-dear">Dear {{ name.trim() || (company.trim() ? `${company.trim()} team` : `${ind?.label} team`) }},</p>
           <h2 class="letter-headline">
-            Your {{ uc?.label.toLowerCase() }} fix is worth an estimated <span class="text-[#A3121F] whitespace-nowrap">{{ fmtMoney(shown) }}</span> a year.
+            Your {{ uc?.label }} fix is worth an estimated <span class="text-[#A3121F] whitespace-nowrap">{{ fmtMoney(shown) }}</span> a year.
           </h2>
 
           <div class="grid sm:grid-cols-3 gap-3 my-8">
@@ -485,7 +531,7 @@ useSeoMeta({
               </ul>
               <p class="text-sm text-[#6B5A4A]">
                 See how it works for <NuxtLink :to="ind?.href" class="underline text-[#1F4D33]">{{ ind?.label }}</NuxtLink>
-                and <NuxtLink :to="uc?.href" class="underline text-[#1F4D33]">{{ uc?.label.toLowerCase() }}</NuxtLink>.
+                and <NuxtLink :to="uc?.href" class="underline text-[#1F4D33]">{{ uc?.label }}</NuxtLink>.
               </p>
             </div>
           </div>
@@ -502,6 +548,20 @@ useSeoMeta({
             </button>
           </div>
 
+          <div class="share-row">
+            <span class="share-label">Share your present</span>
+            <button
+              v-for="n in NETWORKS" :key="n.key" type="button" class="share-btn"
+              :aria-label="`Share on ${n.label}`" :title="`Share on ${n.label}`" @click="shareOn(n.key)"
+            >
+              <component :is="n.icon" class="size-4" />
+            </button>
+            <button type="button" class="btn-ghost share-image" :disabled="imageBusy" @click="saveImage">
+              <UIcon name="i-lucide-image-down" class="size-4" /> {{ imageBusy ? 'Making your image…' : 'Download an image to post' }}
+            </button>
+          </div>
+          <p class="mt-2 text-xs text-[#8A7764]">Shared links show your numbers but never your name or company.</p>
+
           <p v-if="pdfSent" class="mt-4 text-sm text-[#1F4D33]" role="status">
             <UIcon name="i-lucide-check" class="size-4 align-[-3px]" /> Your PDF is in your downloads. Bring it to the call below.
           </p>
@@ -511,7 +571,7 @@ useSeoMeta({
           <details class="mt-8 text-sm text-[#6B5A4A]">
             <summary class="cursor-pointer font-semibold text-[#2A1A10]">How we worked it out</summary>
             <ul class="list-disc pl-5 mt-3 flex flex-col gap-1.5">
-              <li v-if="ind">{{ ind.label }}: each of your {{ ind.lineNoun.toLowerCase() }} loses {{ ind.stopHoursPerLine }} hours a year to unplanned stops before the fix, and {{ uc?.label.toLowerCase() }} removes {{ Math.round((uc?.downtimeCut ?? 0) * 100) }}% of them. {{ ind.costNote }}</li>
+              <li v-if="ind">{{ ind.label }}: each of your {{ ind.lineNoun.toLowerCase() }} loses {{ ind.stopHoursPerLine }} hours a year to unplanned stops before the fix, and {{ uc?.label }} removes {{ Math.round((uc?.downtimeCut ?? 0) * 100) }}% of them. {{ ind.costNote }}</li>
               <li v-for="a in ASSUMPTIONS" :key="a">{{ a }}</li>
               <li>This is a directional estimate for planning, not a quote or a guarantee. The <NuxtLink to="/resources/roi-calculator/" class="underline">ROI calculator</NuxtLink> shows every source.</li>
             </ul>
@@ -803,6 +863,16 @@ useSeoMeta({
 .btn-red:hover:not(:disabled) { background: #B8141F; transform: translateY(-1px); }
 .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid #D8C8A8; }
 .btn-ghost:hover:not(:disabled) { background: #fff; }
+.share-row { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.share-label { font-size: .875rem; font-weight: 600; color: var(--ink); margin-right: 4px; }
+.share-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 999px;
+  background: #1F4D33; color: #fff; cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.share-btn:hover { background: #A3121F; transform: translateY(-1px); }
+.share-image { padding-top: 9px; padding-bottom: 9px; }
 .btn-gold { background: linear-gradient(100deg, #B8892A, #F3DB93 50%, #C9A13B); color: #3B2414; box-shadow: 0 4px 0 #7A5A16; }
 .btn-gold:hover { transform: translateY(-1px); }
 .btn-red:disabled, .btn-ghost:disabled { opacity: .45; cursor: not-allowed; }
@@ -856,6 +926,25 @@ useSeoMeta({
 
 .gift-book { background: #1A2E52; }
 
+/* ── What's written inside the card fades in slowly once it opens ── */
+.steps-col > *, .present-col > * {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.card-is-open .steps-col > *, .card-is-open .present-col > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1100ms ease, transform 1100ms ease;
+}
+/* Phones: the cover swings away first, then the writing appears line by line */
+.card-is-open .present-col > * { transition-delay: 500ms; }
+.card-is-open .steps-col > :nth-child(1) { transition-delay: 700ms; }
+.card-is-open .steps-col > :nth-child(2) { transition-delay: 820ms; }
+.card-is-open .steps-col > :nth-child(3) { transition-delay: 940ms; }
+.card-is-open .steps-col > :nth-child(4) { transition-delay: 1060ms; }
+.card-is-open .steps-col > :nth-child(5) { transition-delay: 1180ms; }
+.card-is-open .steps-col > :nth-child(n+6) { transition-delay: 1300ms; }
+
 /* ── Desktop: the card fills the window below the site header ── */
 @media (min-width: 1024px) {
   .gift-night {
@@ -904,7 +993,18 @@ useSeoMeta({
     pointer-events: none;
   }
   .steps-col { min-height: 0; visibility: hidden; opacity: 0; }
-  .card-landed .steps-col { visibility: visible; opacity: 1; transition: opacity 300ms ease; }
+  /* The left page itself swaps in at once (it matches the inside of the cover); only the
+     writing on it fades, line by line, after the cover has landed */
+  .card-landed .steps-col { visibility: visible; opacity: 1; }
+  .card-is-open:not(.card-landed) .steps-col > * { opacity: 0; transform: translateY(8px); transition: none; }
+  .card-landed .steps-col > :nth-child(1) { transition-delay: 0ms; }
+  .card-landed .steps-col > :nth-child(2) { transition-delay: 140ms; }
+  .card-landed .steps-col > :nth-child(3) { transition-delay: 280ms; }
+  .card-landed .steps-col > :nth-child(4) { transition-delay: 420ms; }
+  .card-landed .steps-col > :nth-child(5) { transition-delay: 560ms; }
+  .card-landed .steps-col > :nth-child(n+6) { transition-delay: 700ms; }
+  /* The present fades in while the cover is still swinging off it */
+  .card-is-open .present-col > * { transition-delay: 250ms; }
   .card-shell:not(.card-landed) .holly-tl { opacity: 0; }
   .holly-tl { left: 6px; top: 6px; }
   .holly-br { right: 6px; bottom: 6px; }
@@ -953,6 +1053,7 @@ useSeoMeta({
 
 @media (prefers-reduced-motion: reduce) {
   .card-cover, .step-enter-active, .step-leave-active, .note-enter-active, .bar-fill { transition: none; }
+  .steps-col > *, .present-col > * { transition: none !important; transform: none !important; }
   .cover-title { animation: none; }
 }
 </style>
