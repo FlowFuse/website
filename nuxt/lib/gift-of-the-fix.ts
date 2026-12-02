@@ -13,7 +13,7 @@
 export type IndustryKey = 'automotive' | 'aviation-aerospace' | 'building-materials' | 'energy-utilities' | 'industrial-machinery'
 export type UseCaseKey = 'cnc-machining' | 'packaging' | 'visual-inspection' | 'vibration-monitoring' | 'well-production' | 'remote-energy'
 
-export type WrapPattern = 'candy' | 'stars' | 'plaid' | 'snowflakes' | 'holly'
+export type WrapPattern = 'christmas-cars' | 'rocket-reindeer' | 'gingerbread' | 'pylon-lights' | 'robot-elves'
 
 export interface Industry {
   key: IndustryKey
@@ -50,7 +50,7 @@ export const INDUSTRIES: Industry[] = [
     key: 'automotive',
     label: 'Automotive',
     icon: 'i-lucide-car',
-    wrap: { base: '#A3121F', ink: '#F7EFE2', accent: '#E8C46A', pattern: 'candy', name: 'Candy-cane red' },
+    wrap: { base: '#A3121F', ink: '#F7EFE2', accent: '#E8C46A', pattern: 'christmas-cars', name: 'Bringing the tree home' },
     lineNoun: 'Production lines',
     siteNoun: 'Plants',
     costPerHour: 200000,
@@ -62,7 +62,7 @@ export const INDUSTRIES: Industry[] = [
     key: 'aviation-aerospace',
     label: 'Aviation & Aerospace',
     icon: 'i-lucide-plane',
-    wrap: { base: '#16204A', ink: '#E8C46A', accent: '#F7EFE2', pattern: 'stars', name: 'Midnight with gold stars' },
+    wrap: { base: '#16204A', ink: '#E8C46A', accent: '#F7EFE2', pattern: 'rocket-reindeer', name: 'Rocket-powered reindeer' },
     lineNoun: 'Production cells',
     siteNoun: 'Facilities',
     costPerHour: 40000,
@@ -74,7 +74,7 @@ export const INDUSTRIES: Industry[] = [
     key: 'building-materials',
     label: 'Building Materials',
     icon: 'i-lucide-brick-wall',
-    wrap: { base: '#1F4D33', ink: '#A3121F', accent: '#E8C46A', pattern: 'plaid', name: 'Evergreen tartan' },
+    wrap: { base: '#1F4D33', ink: '#A3121F', accent: '#E8C46A', pattern: 'gingerbread', name: 'Gingerbread brickworks' },
     lineNoun: 'Production lines',
     siteNoun: 'Plants',
     costPerHour: 15000,
@@ -86,7 +86,7 @@ export const INDUSTRIES: Industry[] = [
     key: 'energy-utilities',
     label: 'Energy & Utilities',
     icon: 'i-lucide-zap',
-    wrap: { base: '#173E5C', ink: '#F7EFE2', accent: '#9FC9E0', pattern: 'snowflakes', name: 'Winter-blue snowflakes' },
+    wrap: { base: '#173E5C', ink: '#F7EFE2', accent: '#9FC9E0', pattern: 'pylon-lights', name: 'Pylons in fairy lights' },
     lineNoun: 'Stations or assets',
     siteNoun: 'Sites',
     costPerHour: 30000,
@@ -98,7 +98,7 @@ export const INDUSTRIES: Industry[] = [
     key: 'industrial-machinery',
     label: 'Industrial Machinery',
     icon: 'i-lucide-cog',
-    wrap: { base: '#6E1423', ink: '#2F7D4A', accent: '#D7263D', pattern: 'holly', name: 'Holly on burgundy' },
+    wrap: { base: '#6E1423', ink: '#2F7D4A', accent: '#D7263D', pattern: 'robot-elves', name: 'Robot elves' },
     lineNoun: 'Lines or machine cells',
     siteNoun: 'Plants',
     costPerHour: 25000,
