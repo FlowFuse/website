@@ -206,7 +206,7 @@ useSchemaOrg([
             avatar="/images/customer-headshots/felix-reck-walter-tools.png"
             result="Walter Tools scaled from 1 to 130+ instances with the same IT team."
             result-link-text="Walter Tools"
-            result-href="/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/"
+            result-href="/customer-stories/multi-plant-machine-data-collection/"
         />
 
         <!-- Install: /ai/ (AgentSetupTabs) -->

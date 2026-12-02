@@ -21,7 +21,7 @@ Lean teams call the answer horizontal deployment: spreading what works at one pl
 
 ## How Walter Tools stopped rebuilding
 
-[Walter Tools](/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/) had the same problem. Seven people in IT supported five different systems for machine data, and some production units had none. They replaced them with one standard and now copy what works from one unit to the next. A new unit is connected in hours instead of months, and the same small team supports sites around the world.
+[Walter Tools](/customer-stories/multi-plant-machine-data-collection/) had the same problem. Seven people in IT supported five different systems for machine data, and some production units had none. They replaced them with one standard and now copy what works from one unit to the next. A new unit is connected in hours instead of months, and the same small team supports sites around the world.
 
 ## Horizontal deployment in four steps
 

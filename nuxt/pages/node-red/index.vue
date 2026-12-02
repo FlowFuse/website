@@ -77,7 +77,7 @@ const PROOF = [
         stat: '130+',
         label: 'Node-RED instances, run by a seven-person IT team',
         line: 'One FlowFuse platform replaced five separate systems across Walter\'s locations.',
-        link: { to: '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/', label: 'Read the Walter story' },
+        link: { to: '/customer-stories/multi-plant-machine-data-collection/', label: 'Read the Walter story' },
     },
     {
         logo: { src: '/images/home-logos/energinet-logo.png', alt: 'Energinet', height: 'h-8' },

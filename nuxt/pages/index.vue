@@ -106,7 +106,7 @@ const METRICS = [
         number: '1 → 130+',
         text: 'instances across every site, run by the IT team that started with one.',
         company: 'Walter',
-        to: '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/',
+        to: '/customer-stories/multi-plant-machine-data-collection/',
     },
     {
         kind: 'Coverage',
