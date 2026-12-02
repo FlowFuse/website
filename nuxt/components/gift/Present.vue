@@ -69,18 +69,34 @@ const innerWalls = [
   { key: 'left', w: D, t: `rotateY(-90deg) translateZ(${W / 2 - 1}px) rotateY(180deg)` },
 ]
 
-// Gold coins heaped inside, highest in the middle so the pile peeks over the rim.
-// [x, z, height above the box floor's centre line]; negative y is up.
-const BED = -H / 2 + 34
-const COINS: [number, number, number][] = [
-  [0, 0, -98], [-18, 10, -90], [16, -12, -92], [4, 22, -86], [-24, -18, -84], [28, 14, -82],
-  [-50, 30, -70], [48, -34, -72], [-40, -52, -66], [56, 40, -64], [0, -60, -68], [-62, -6, -62], [62, -2, -60], [10, 58, -66],
-  [-80, 60, -52], [78, -70, -50], [-76, -74, -50], [80, 72, -52], [-88, 10, -48], [86, -20, -48], [20, -86, -50], [-20, 86, -50],
-]
-const coins = COINS.map(([x, z, y], i) => ({
-  t: `translate3d(${x}px, ${y}px, ${z}px) rotateX(${90 + ((i * 37) % 40) - 20}deg) rotateY(${((i * 53) % 50) - 25}deg) rotateZ(${(i * 71) % 360}deg)`,
-  delay: `${300 + i * 30}ms`,
-}))
+// Gold coins piled inside. Each layer sits one coin's thickness above the one below it
+// and covers a smaller circle, so every coin rests on another and the pile rises in a
+// mound from the coin bed to just over the rim. Negative y is up.
+const BED = -H / 2 + 26          // the coin bed, 26px below the rim
+const COIN_STEP = 6              // height of one layer
+const LAYERS = [84, 64, 46, 28, 12, 0] // radius each layer covers
+const coins = (() => {
+  const out: { t: string, delay: string }[] = []
+  let n = 0
+  LAYERS.forEach((r, layer) => {
+    const y = BED - 3 - layer * COIN_STEP
+    const off = layer % 2 ? 15 : 0
+    for (let gx = -90; gx <= 90; gx += 30) {
+      for (let gz = -90; gz <= 90; gz += 26) {
+        const x = gx + off + (((n * 37) % 9) - 4)
+        const z = gz + (Math.round(gz / 26) % 2 ? 15 : 0) + (((n * 53) % 9) - 4)
+        if (Math.hypot(x, z) > r + 0.1) continue
+        // Lying flat, with only a small tilt, as coins settle on each other
+        out.push({
+          t: `translate3d(${x}px, ${y}px, ${z}px) rotateX(${90 + ((n * 7) % 13) - 6}deg) rotateY(${((n * 11) % 13) - 6}deg) rotateZ(${(n * 71) % 360}deg)`,
+          delay: `${300 + layer * 90 + (n % 6) * 20}ms`,
+        })
+        n++
+      }
+    }
+  })
+  return out
+})()
 
 const LW = W + LIP, LD = D + LIP
 const lidFaces = computed<Face[]>(() => [
@@ -286,6 +302,7 @@ const stageScale = computed(() => Math.min(1.25, Math.max(0.78, props.scale)))
 .gift-coins { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
 .gift-coin {
   position: absolute;
+  transform-style: preserve-3d;
   left: -18px;
   top: -18px;
   width: 36px;
@@ -299,6 +316,15 @@ const stageScale = computed(() => Math.min(1.25, Math.max(0.78, props.scale)))
   transition: transform 700ms cubic-bezier(.2, 1.3, .4, 1), opacity 300ms ease;
 }
 .is-open .gift-coin { transform: var(--t); opacity: 1; }
+/* The coin's edge: a darker disc just under the face gives it thickness */
+.gift-coin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #7A4E12;
+  transform: translateZ(-3px);
+}
 
 /* Lid sits on the box, and lifts away when opened */
 .gift-lid {
