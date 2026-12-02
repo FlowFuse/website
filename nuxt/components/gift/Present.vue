@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // A Christmas present drawn in CSS 3D: five box faces, a five-face lid, satin
 // ribbon on every face, a standing bow and a hanging gift tag. No WebGL, so it
-// renders on every device and costs nothing to load.
+// renders on every device and costs nothing to load. Opened, it shows a heap of gold
+// coins inside, because the present is the money the fix saves.
 //
 // The page drives it: `wrap` and `ribbon` arrive as the visitor picks an industry
 // and use case, `scale` grows with their operation, `pulse` makes it hop on each
@@ -58,6 +59,28 @@ const boxFaces = computed<Face[]>(() => [
   { key: 'left', w: D, h: H, t: `rotateY(-90deg) translateZ(${W / 2}px)`, shade: 0.28, bg: faceBg({ vertical: true }) },
   { key: 'bottom', w: W, h: D, t: `rotateX(-90deg) translateZ(${H / 2}px)`, shade: 0.5, bg: faceBg({}) },
 ])
+
+// The inside of the box: four walls facing inwards, so the far walls stay solid from
+// every angle once the lid is off (the outer faces hide their backs).
+const innerWalls = [
+  { key: 'front', w: W, t: `rotateY(0deg) translateZ(${D / 2 - 1}px) rotateY(180deg)` },
+  { key: 'back', w: W, t: `rotateY(180deg) translateZ(${D / 2 - 1}px) rotateY(180deg)` },
+  { key: 'right', w: D, t: `rotateY(90deg) translateZ(${W / 2 - 1}px) rotateY(180deg)` },
+  { key: 'left', w: D, t: `rotateY(-90deg) translateZ(${W / 2 - 1}px) rotateY(180deg)` },
+]
+
+// Gold coins heaped inside, highest in the middle so the pile peeks over the rim.
+// [x, z, height above the box floor's centre line]; negative y is up.
+const BED = -H / 2 + 34
+const COINS: [number, number, number][] = [
+  [0, 0, -98], [-18, 10, -90], [16, -12, -92], [4, 22, -86], [-24, -18, -84], [28, 14, -82],
+  [-50, 30, -70], [48, -34, -72], [-40, -52, -66], [56, 40, -64], [0, -60, -68], [-62, -6, -62], [62, -2, -60], [10, 58, -66],
+  [-80, 60, -52], [78, -70, -50], [-76, -74, -50], [80, 72, -52], [-88, 10, -48], [86, -20, -48], [20, -86, -50], [-20, 86, -50],
+]
+const coins = COINS.map(([x, z, y], i) => ({
+  t: `translate3d(${x}px, ${y}px, ${z}px) rotateX(${90 + ((i * 37) % 40) - 20}deg) rotateY(${((i * 53) % 50) - 25}deg) rotateZ(${(i * 71) % 360}deg)`,
+  delay: `${300 + i * 30}ms`,
+}))
 
 const LW = W + LIP, LD = D + LIP
 const lidFaces = computed<Face[]>(() => [
@@ -155,8 +178,16 @@ const stageScale = computed(() => Math.min(1.25, Math.max(0.78, props.scale)))
               class="gift-face"
               :style="{ width: f.w + 'px', height: f.h + 'px', transform: `translate(-50%, -50%) ${f.t}`, ...f.bg, '--shade': f.shade }"
             />
-            <!-- Light inside the box, seen once the lid is off -->
-            <div class="gift-face gift-inside" :style="{ width: W + 'px', height: D + 'px', transform: `translate(-50%, -50%) rotateX(90deg) translateZ(${H / 2 - 6}px)` }" />
+            <!-- Inside, seen once the lid is off: walls, a bed of coins and a heap on top -->
+            <div
+              v-for="iw in innerWalls" :key="'i' + iw.key"
+              class="gift-face gift-wall-in"
+              :style="{ width: iw.w + 'px', height: H + 'px', transform: `translate(-50%, -50%) ${iw.t}` }"
+            />
+            <div class="gift-face gift-inside" :style="{ width: (W - 2) + 'px', height: (D - 2) + 'px', transform: `translate(-50%, -50%) rotateX(90deg) translateZ(${-BED}px)` }" />
+            <div class="gift-coins" aria-hidden="true">
+              <span v-for="(c, i) in coins" :key="'c' + i" class="gift-coin" :style="{ '--t': c.t, transitionDelay: c.delay }" />
+            </div>
             <!-- Gift tag on the front face -->
             <div v-if="tag" class="gift-tag-wrap" :style="{ transform: `translate(-50%, -50%) translateZ(${D / 2 + 2}px) translate(${W / 2 - 44}px, ${-H / 2 + 26}px)` }">
               <div class="gift-tag">
@@ -234,12 +265,40 @@ const stageScale = computed(() => Math.min(1.25, Math.max(0.78, props.scale)))
   pointer-events: none;
 }
 
+.gift-wall-in {
+  background: linear-gradient(180deg, #9A6A26 0%, #5E3A14 45%, #2E1A0A 100%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2);
+}
+/* A bed of coins: offset rows of gold discs under a warm glow */
 .gift-inside {
-  background: radial-gradient(circle at 50% 50%, #FFF6D6 0%, #F6C96A 45%, #6B3E12 100%);
+  --coin: radial-gradient(circle at 13px 13px, #FFF1BC 0 3px, #F2C649 4px 8px, #B98420 9px 11px, transparent 12px);
+  background:
+    radial-gradient(circle at 50% 50%, rgb(255 244 200 / .6), transparent 62%),
+    var(--coin) 0 0 / 26px 26px,
+    var(--coin) 13px 13px / 26px 26px,
+    #7A4E12;
   opacity: 0;
   transition: opacity 400ms ease 200ms;
 }
 .is-open .gift-inside { opacity: 1; }
+
+/* The heap: flat discs that rise into place as the lid comes off */
+.gift-coins { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.gift-coin {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #FFF6D0 0%, #F7D772 30%, #E0A82E 62%, #A8741A 100%);
+  box-shadow: inset 0 0 0 3px #C99325, inset 0 0 0 5px #F6D778, inset 0 0 0 7px rgb(168 116 26 / .5);
+  backface-visibility: visible;
+  transform: translateY(70px) var(--t);
+  opacity: 0;
+  transition: transform 700ms cubic-bezier(.2, 1.3, .4, 1), opacity 300ms ease;
+}
+.is-open .gift-coin { transform: var(--t); opacity: 1; }
 
 /* Lid sits on the box, and lifts away when opened */
 .gift-lid {
@@ -382,6 +441,6 @@ const stageScale = computed(() => Math.min(1.25, Math.max(0.78, props.scale)))
 
 @media (prefers-reduced-motion: reduce) {
   .hop, .shake, .gift-tag, .is-open .gift-rays { animation: none; }
-  .gift-lid, .gift-scale, .gift-rays { transition: none; }
+  .gift-lid, .gift-scale, .gift-rays, .gift-coin { transition: none; }
 }
 </style>
