@@ -70,26 +70,30 @@ const innerWalls = [
 ]
 
 // Gold coins piled inside. Each layer sits one coin's thickness above the one below it
-// and covers a smaller circle, so every coin rests on another and the pile rises in a
-// mound from the coin bed to just over the rim. Negative y is up.
-const BED = -H / 2 + 26          // the coin bed, 26px below the rim
-const COIN_STEP = 6              // height of one layer
-const LAYERS = [84, 64, 46, 28, 12, 0] // radius each layer covers
+// and covers a smaller area, so every coin rests on another and the pile rises in a
+// mound from wall to wall to well over the rim. The bottom layer fills the whole box,
+// corners included; the layers above narrow to a peak. Negative y is up.
+const BED = -H / 2 + 20          // the coin bed, 20px below the rim
+const COIN_STEP = 5              // height of one layer
+const LAYERS = [999, 88, 74, 60, 46, 34, 22, 10, 0] // reach of each layer (999 = the whole box)
+const GX = 24, GZ = 21           // spacing between neighbouring coins
 const coins = (() => {
   const out: { t: string, delay: string }[] = []
   let n = 0
   LAYERS.forEach((r, layer) => {
     const y = BED - 3 - layer * COIN_STEP
-    const off = layer % 2 ? 15 : 0
-    for (let gx = -90; gx <= 90; gx += 30) {
-      for (let gz = -90; gz <= 90; gz += 26) {
-        const x = gx + off + (((n * 37) % 9) - 4)
-        const z = gz + (Math.round(gz / 26) % 2 ? 15 : 0) + (((n * 53) % 9) - 4)
-        if (Math.hypot(x, z) > r + 0.1) continue
+    const off = layer % 2 ? GX / 2 : 0
+    for (let gz = -88; gz <= 88; gz += GZ) {
+      const row = Math.round((gz + 88) / GZ)
+      for (let gx = -88; gx <= 88; gx += GX) {
+        const x = gx + off + (row % 2 ? GX / 2 : 0) + (((n * 37) % 7) - 3)
+        const z = gz + (((n * 53) % 7) - 3)
+        if (Math.abs(x) > W / 2 - 16 || Math.abs(z) > D / 2 - 16) continue
+        if (r < 999 && Math.hypot(x, z) > r + 0.1) continue
         // Lying flat, with only a small tilt, as coins settle on each other
         out.push({
           t: `translate3d(${x}px, ${y}px, ${z}px) rotateX(${90 + ((n * 7) % 13) - 6}deg) rotateY(${((n * 11) % 13) - 6}deg) rotateZ(${(n * 71) % 360}deg)`,
-          delay: `${300 + layer * 90 + (n % 6) * 20}ms`,
+          delay: `${250 + layer * 70 + (n % 6) * 15}ms`,
         })
         n++
       }
