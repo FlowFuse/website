@@ -217,7 +217,7 @@ const OWNERSHIP = [
 // PROOF: platform results from published customer stories. None of these are AI
 // results and the copy must not imply they are - no customer story mentions AI yet.
 const RESULTS = [
-    { logo: '/images/stories/logos/walter-logo.png', brand: 'Walter Tools', number: '1 → 130+', text: 'instances, run by the same seven-person IT team', href: '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/' },
+    { logo: '/images/stories/logos/walter-logo.png', brand: 'Walter Tools', number: '1 → 130+', text: 'instances, run by the same seven-person IT team', href: '/customer-stories/multi-plant-machine-data-collection/' },
     { logo: '/images/stories/logos/aperia-technologies.png', brand: 'Aperia Technologies', number: 'Minutes', text: 'to ship a torque spec to 15 controllers across 5 lines, once done station by station', href: '/customer-stories/aperia-technologies-plc-replacement/' },
     { logo: '/images/home-logos/energinet-logo.png', brand: 'Energinet', number: '7,000 km', text: 'of grid data, governed by a small team', href: '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/' },
 ]
