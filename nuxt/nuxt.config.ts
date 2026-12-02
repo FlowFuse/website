@@ -9,6 +9,7 @@ import { BLOG_TAGS } from './composables/useBlogList'
 import { redirects } from './redirects'
 import { sitemapProblems } from './lib/sitemap-coverage.mjs'
 import site from './data/site.json'
+import { INDUSTRIES as GIFT_INDUSTRIES, USE_CASES as GIFT_USE_CASES } from './lib/gift-of-the-fix'
 
 // Collect all handbook routes from content files for SSG prerendering
 function collectHandbookRoutes(dir: string, basePath: string): string[] {
@@ -329,7 +330,7 @@ export default defineNuxtConfig({
             ...collectUseCaseRoutes(join(__dirname, 'content/use-cases')).map(loc => ({ loc })),
         ],
         // /handbook is noindex (see routeRules), so it stays out of the sitemap too.
-        exclude: ['/_studio/**', '/api/**', '/handbook', '/handbook/**'],
+        exclude: ['/_studio/**', '/api/**', '/handbook', '/handbook/**', '/gift/**'],
     },
 
     robots: {
@@ -442,6 +443,9 @@ export default defineNuxtConfig({
         // sitemap (content-urls.get.ts) and llms.txt.
         '/handbook': { robots: 'noindex, follow' },
         '/handbook/**': { robots: 'noindex, follow' },
+        // Social share links for the Gift of the Fix: thirty copies of one page, each with
+        // its own preview card. They point their canonical at /gift-of-the-fix/.
+        '/gift/**': { robots: 'noindex, follow' },
         ...redirects,
     },
 
@@ -539,6 +543,11 @@ export default defineNuxtConfig({
                     // Where the retired free trial's links now land (CtaSignUp, and the
                     // /sign-up/ style redirects); missing here, every one of them is a 404.
                     '/build-with-us/',
+                    // The Gift of the Fix (December campaign) and its social share pages, one per
+                    // industry and use case. Preview images are made at build time
+                    // (ogImage.zeroRuntime), so a share page only has its card if it is listed here.
+                    '/gift-of-the-fix/',
+                    ...GIFT_INDUSTRIES.flatMap(i => GIFT_USE_CASES.map(u => `/gift/${i.key}/${u.key}/`)),
                     '/industries/automotive',
                     '/industries/industrial-machinery',
                     '/industries/building-materials',
