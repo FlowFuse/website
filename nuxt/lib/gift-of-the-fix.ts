@@ -114,7 +114,7 @@ export const INDUSTRIES: Industry[] = [
 export const USE_CASES: UseCase[] = [
   {
     key: 'cnc-machining',
-    label: 'CNC and machining performance',
+    label: 'CNC and Machining Performance',
     icon: 'i-lucide-drill',
     ribbon: '#E3B54F', ribbonName: 'Gold satin',
     fix: 'See why every machine isn’t cutting, and fix the biggest loss first.',
@@ -124,7 +124,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     key: 'packaging',
-    label: 'Packaging production performance',
+    label: 'Packaging Production Performance',
     icon: 'i-lucide-package',
     ribbon: '#F4EBDC', ribbonName: 'Ivory satin',
     fix: 'Find the micro-stops and changeovers that keep packaging lines short of target.',
@@ -134,7 +134,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     key: 'visual-inspection',
-    label: 'Visual quality inspection and response',
+    label: 'Visual Quality Inspection and Response',
     icon: 'i-lucide-scan-eye',
     ribbon: '#D3D9E2', ribbonName: 'Silver satin',
     fix: 'Catch defects on camera and respond at the line, with a person approving the response.',
@@ -144,7 +144,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     key: 'vibration-monitoring',
-    label: 'Vibration-based condition monitoring',
+    label: 'Vibration-Based Condition Monitoring',
     icon: 'i-lucide-activity',
     ribbon: '#C9783F', ribbonName: 'Copper satin',
     fix: 'Spot bearing and motor wear in vibration trends before it stops production.',
@@ -154,7 +154,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     key: 'well-production',
-    label: 'Well production optimization',
+    label: 'Well Production Optimization',
     icon: 'i-lucide-droplets',
     ribbon: '#E9D3A0', ribbonName: 'Champagne satin',
     fix: 'Keep every well producing, with setpoint changes a person approves.',
@@ -164,7 +164,7 @@ export const USE_CASES: UseCase[] = [
   },
   {
     key: 'remote-energy',
-    label: 'Remote energy system service',
+    label: 'Remote Energy System Service',
     icon: 'i-lucide-radio-tower',
     ribbon: '#D99A8B', ribbonName: 'Rose-gold satin',
     fix: 'Diagnose and fix remote energy sites without a wasted visit.',
