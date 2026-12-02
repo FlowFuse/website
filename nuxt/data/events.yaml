@@ -1,7 +1,7 @@
 - type: "Webinar"
   title: "Make the Fifth Fix Faster than the First with Horizontal Deployment"
   buttonText: "Register now"
-  link: "/webinars/2027/<page-slug>/"
+  link: "/webinars/2027/horizontal-deployment-in-manufacturing/"
   expire: "2027-01-26T17:01:00Z"
 - type: "New"
   title: "Meet FlowFuse Expert: build industrial applications with AI."
