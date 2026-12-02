@@ -19,6 +19,10 @@ Lean teams call the answer to this problem horizontal deployment - spreading wha
 
 <!--more-->
 
+## How Walter Tools stopped rebuilding
+
+[Walter Tools](/customer-stories/multi-plant-machine-data-collection/) had the same problem. Seven people in IT supported five different systems for machine data, and some production units had none. They replaced them with one standard and now copy what works from one unit to the next. A new unit is connected in hours instead of months, and the same small team supports sites around the world.
+
 ## Horizontal deployment in four steps
 
 In this session, Kristopher will walk through the approach FlowFuse uses in the [Foundation Partnership](/build-with-us/) to deliver horizontal deployment at scale. In this process, we define the problem with you, design a scope and a value case you can defend, and deliver the first solution alongside your team - a modality that can be implemented in your own teams effectively:
