@@ -1,7 +1,7 @@
 ---
-metaTitle: "How One Engineer Runs Manufacturing Automation at Two Plants"
+metaTitle: "How One Engineer Runs Shop Floor Automation at Two Plants"
 title: How Abrasive Technology Migrated Its ERP Across Two Plants and Avoided $240K a Year in Hires
-description: Abrasive Technology runs every production application across two plants on FlowFuse and moved to Business Central with one engineer and no new hires.
+description: Abrasive Technology runs shop floor automation at two plants on FlowFuse, from machine HMIs to its ERP link, with one engineer and no new hires.
 image: /images/stories/abrasive_tech.jpg
 date: 2026-11-25
 usecase:
