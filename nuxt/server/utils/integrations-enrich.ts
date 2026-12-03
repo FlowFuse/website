@@ -159,7 +159,7 @@ async function enrichNode (entry: IntegrationCatalogEntry): Promise<{ node: Inte
             const withAbsoluteAssets = rewriteRelativeAssets(npm.readme, node.githubOwner, node.githubRepo)
             const rendered = md.render(withAbsoluteAssets)
             const linked = rewriteIntegrationLinks(rendered, node)
-            node.readme = sanitizeReadme(linked)
+            node.readme = sanitizeReadmeWithImageAlt(linked)
         }
     } catch (err) {
         console.warn(`[integrations] enrich failed for ${node._id}:`, (err as Error).message)
@@ -264,6 +264,18 @@ function sanitizeReadme (html: string): string {
     return sanitizeHtml(html, README_SANITIZE_OPTS)
 }
 
+function sanitizeReadmeWithImageAlt (html: string): string {
+    return sanitizeHtml(html, {
+        ...README_SANITIZE_OPTS,
+        transformTags: {
+            img: (tagName, attribs) => ({
+                tagName,
+                attribs: { ...attribs, alt: attribs.alt ?? attribs.title ?? '' },
+            }),
+        },
+    })
+}
+
 function sanitiseFlow (raw: string): string {
     let result = escapeForHtml(raw)
     try {
@@ -329,6 +341,11 @@ function rewriteIntegrationLinks (html: string, node: Integration): string {
                         return `${attr}="#${existing}"`
                     }
                 }
+                // The heading isn't on this page. npm cuts READMEs off at 64 KB, so a long README
+                // can link to a section past the cut. Point at the full README instead of leaving
+                // an anchor that doesn't exist (the build's anchor check fails on those).
+                const fullReadme = repoUrl || `https://www.npmjs.com/package/${node._id}`
+                return `${attr}="${fullReadme}#${target}"`
             }
             return fullMatch
         }

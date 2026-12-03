@@ -39,6 +39,9 @@ const onCaptureClick = (item) => {
                     </ul>
                 </section>
             </div>
+            <div class="mt-10 md:hidden">
+                <PreferredSourceButton position="footer" variant="bar" tooltip="up" :highlight="false" :hover-tip="false" />
+            </div>
             <!-- Legal + social bottom row -->
             <div class="mt-12 pt-6 border-t border-gray-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-gray-500" data-nav-section="Legal and social">
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -50,7 +53,11 @@ const onCaptureClick = (item) => {
                     </template>
                     <a class="cursor-pointer" type="button" data-cc="show-preferencesModal">Cookie preferences</a>
                 </div>
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <div class="flex items-center md:justify-end gap-x-6">
+                    <div class="max-md:hidden">
+                        <PreferredSourceButton position="footer" tooltip="up" :highlight="false" :hover-tip="false" />
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <a href="https://www.facebook.com/FlowFuse/" class="block">
                 <span class="sr-only">Visit our Facebook page</span>
                 <IconsFacebookIcon class="h-5 hover:text-red-hero" />
@@ -79,6 +86,7 @@ const onCaptureClick = (item) => {
                 <span class="sr-only">Visit our YouTube channel</span>
                 <svg class="fill-current h-5 hover:text-red-hero" width="28" height="20" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><path d="M27.3016 2.97749C26.9889 1.80488 26.0709 0.88338 24.9028 0.569489C22.7854 0 14.3001 0 14.3001 0C14.3001 0 5.81476 0 3.69957 0.569489C2.53142 0.88338 1.61342 1.80488 1.30072 2.97749C0.733398 5.10074 0.733398 9.53333 0.733398 9.53333C0.733398 9.53333 0.733398 13.9659 1.30072 16.0892C1.61342 17.2618 2.53142 18.1833 3.69957 18.4972C5.81476 19.0667 14.3001 19.0667 14.3001 19.0667C14.3001 19.0667 22.7854 19.0667 24.9006 18.4972C26.0687 18.1833 26.9867 17.2618 27.2994 16.0892C27.8667 13.9659 27.8667 9.53333 27.8667 9.53333C27.8667 9.53333 27.8667 5.10074 27.2994 2.97749H27.3016ZM11.5863 13.6184V5.44826L18.6354 9.53333L11.5863 13.6184Z"/></svg>
               </a>
+                    </div>
                 </div>
             </div>
         </div>

@@ -21,7 +21,7 @@ const RESULTS = [
         text: 'scaled from a single Node-RED instance to over 130 across four continents and unified five separate machine-connectivity systems — with the same seven-person IT team.',
         linkText: 'Read the case study with Walter Tools',
         linkName: 'Walter Tools',
-        linkHref: '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/',
+        linkHref: '/customer-stories/multi-plant-machine-data-collection/',
     },
     {
         before: '15',
