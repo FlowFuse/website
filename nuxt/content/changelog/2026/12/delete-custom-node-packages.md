@@ -8,12 +8,19 @@ tags:
  - changelog
 issues:
  - https://github.com/FlowFuse/flowfuse/issues/9262
+ - https://github.com/FlowFuse/flowfuse/pull/9343
+ - https://github.com/FlowFuse/flowfuse/pull/9355
+ - https://github.com/FlowFuse/flowfuse/pull/9361
 ---
 
 Until now, removing a package from your team's Custom Node catalog meant logging in to the team registry with the npm CLI and running `npm unpublish` yourself.
 
-Team owners can now delete a package straight from Team Library, Custom Nodes. Since a deleted package can't be brought back, you'll be asked to type its full name to confirm. The confirmation also shows which Instances and Remote Instances are currently using the package, as deleting it doesn't uninstall it from them.
+Team owners can now delete a package straight from the Custom Nodes tab of the Team Library: open the menu next to the package and choose "Delete package". Deleting a package removes all of its versions and can't be undone, so you'll be asked to type its full name to confirm.
 
-Deleting a package removes all of its versions. Every deletion is recorded in the team's audit log.
+If your team has the Bill of Materials, the confirmation also lists the Hosted and Remote Instances that have the package installed, grouped by the version they run, with a link to each one. Deleting a package doesn't uninstall it from those Instances, but they won't be able to install it again.
+
+The FlowFuse Expert can delete packages for you too. It follows the same rules and asks you to confirm first.
+
+Every deletion is recorded in the team's audit log.
 
 More details on publishing and managing your team's packages can be found in the [Custom Node documentation](/docs/user/custom-npm-packages/).
