@@ -19,6 +19,8 @@ Team owners can now delete a package straight from the Custom Nodes tab of the T
 
 If your team has the Bill of Materials, the confirmation also lists the Hosted and Remote Instances that have the package installed, grouped by the version they run, with a link to each one. Deleting a package doesn't uninstall it from those Instances, but they won't be able to install it again.
 
+![The Delete package dialog warning that the package is installed on 5 Instances, listing the Hosted and Remote Instances under each installed version](./images/delete-custom-node-package.png){data-zoomable}
+
 The FlowFuse Expert can delete packages for you too. It follows the same rules and asks you to confirm first.
 
 Every deletion is recorded in the team's audit log.
