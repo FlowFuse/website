@@ -1,6 +1,7 @@
 ---
-title: How a Precision Manufacturer Tripled Shop Floor Automation With One Engineer
-description: How Abrasive Technology, a precision manufacturer that builds its own production lines, builds and manages its shop floor software on FlowFuse across two plants.
+metaTitle: "How One Engineer Runs Manufacturing Automation at Two Plants"
+title: How Abrasive Technology Migrated Its ERP Across Two Plants and Avoided $240K a Year in Hires
+description: Abrasive Technology runs every production application across two plants on FlowFuse and moved to Business Central with one engineer and no new hires.
 image: /images/stories/abrasive_tech.jpg
 date: 2026-11-25
 usecase:
@@ -8,15 +9,26 @@ usecase:
 logo:
 hubspot:
     formId: 8569c8e2-ceca-4817-98bf-4d6cc591e93d
+structuredData:
+    faqTitle: "Frequently Asked Questions"
+    faq:
+        - question: "What does Abrasive Technology use FlowFuse for?"
+          answer: "Abrasive Technology builds and runs every production application across its Ohio and UK plants on FlowFuse, including machine control screens built with [FlowFuse Dashboard](/platform/dashboard/), electroplating timers and its [integration with Business Central](/use-cases/it-ot-middleware/)."
+        - question: "How does FlowFuse update identical machines at once?"
+          answer: "A change is finished on one device, saved as a [snapshot](/docs/user/snapshots/) and deployed to every device of that type through the [FlowFuse Device Agent](/platform/device-agent/). If something goes wrong, the previous snapshot is restored in one step."
+        - question: "Can FlowFuse connect Node-RED applications to an ERP such as Business Central?"
+          answer: "Yes. Abrasive built an [integration layer](/use-cases/it-ot-middleware/) on FlowFuse that links Business Central to its production applications, so stations such as laser marking pull work order details directly from the ERP."
+        - question: "Can FlowFuse support remote plants under CMMC requirements?"
+          answer: "Abrasive supports its UK plant from Ohio every day while keeping to the CMMC requirements of its aerospace work, without relying on VPN access to plant equipment. See how FlowFuse approaches [security](/platform/security/)."
 story:
     brand: Abrasive Technology
     url: https://www.abrasive-tech.com/
     logo: /images/stories/logos/abrasive-tech-logo-4.png
-    quote: "FlowFuse gives our plants one place to build, deploy and manage the applications that run all of it. I could build out a bigger team to keep up, or I can deliver what the business needs right now with FlowFuse."
+    quote: "If FlowFuse hadn't come along when it did, I honestly don't know what I would have done. Keeping all the devices in sync and all the code in sync, without a platform that pulls it all together, would have been nearly impossible."
     quoteAuthor: Josh Dudley
     quoteRole: Manufacturing and Automation Engineer
-    challenge: Custom-built production lines across two plants ran in-house software that was updated machine by machine, reached over a VPN under CMMC rules and maintained by one automation engineer.
-    solution: FlowFuse became the platform where Abrasive builds and manages its production applications, with snapshot deployments to identical machines, one integration layer to the ERP and secure remote access without a VPN.
+    challenge: Every custom-built line across Abrasive's two plants ran on in-house applications, updated one machine at a time and maintained by a single engineer. Then a new ERP meant reworking all of them, with no time to hire.
+    solution: Abrasive now builds and runs every production application on FlowFuse. One change reaches every matching machine, one layer links the ERP to the floor, and both plants are supported remotely without a VPN.
     products:
         - FlowFuse
         - FlowFuse Device Agent
@@ -24,93 +36,83 @@ story:
         - FlowFuse Project Nodes
         - Node-RED
     results:
-        - Fixes deployed while production runs, with one-step rollback
-        - One update reaches every identical machine
-        - One engineer covers the work of about three developers
-        - ERP migration delivered across two plants with no new hires
-        - New team members self-sufficient in about a month
+        - About $240K a year in hiring costs avoided, with one engineer covering the work of about three developers
+        - ERP migration delivered with the existing team, across every shop floor application at both plants
+        - No lost output from software changes, with bugs fixed mid-shift while the line keeps running
+        - UK plant supported from Ohio every day, within CMMC rules and without a VPN
+        - More time for new capabilities, like a self-programming masking machine
 ---
 
-Abrasive Technology, a precision manufacturer of superabrasive tools, builds its own production lines and writes the software that runs them. By building and managing that software on FlowFuse, it now updates every machine of a type in one step, fixes production issues without stopping the line and supports its UK plant from Ohio, with one engineer covering work that once took about three developers.
+Abrasive Technology runs every production application across its Ohio and UK plants on FlowFuse. One engineer now updates every machine of a type in one step, fixes issues without stopping the line and supports the UK plant from Ohio, covering work that once took about three developers.
 
 <!--more-->
 
-## The company
+## About Abrasive Technology
 
-[Abrasive Technology](https://www.abrasive-tech.com/) has made superabrasive tools and coatings for more than five decades. Brazed dental tools are its highest-volume product, and its precision grinding and coating work goes into aerospace engine programs at companies such as Rolls-Royce, Pratt & Whitney and GE. About 400 people work at its headquarters in Lewis Center, Ohio, and its plant in the UK.
+[Abrasive Technology](https://www.abrasive-tech.com/) has made superabrasive tools and coatings for more than five decades. Brazed dental tools are its highest-volume product, and its precision grinding and coating work goes into aerospace engine programs at companies such as Rolls-Royce, Pratt & Whitney and GE. It has about $100 million in annual revenue and 400 employees, across its headquarters in Lewis Center, Ohio, and its plant in the UK.
 
-Off-the-shelf equipment rarely fits its processes, so Abrasive designs and builds its own plating, brazing and masking lines, alongside a machine shop of around 50 CNCs. Each line runs on applications that control the equipment, drive the operator screens and exchange data with the ERP. Josh Dudley, who has automated Abrasive's processes for about 20 years, is responsible for all of them.
+As a high-mix, low-volume manufacturer, Abrasive finds that off-the-shelf equipment rarely fits its processes, so it designs and builds its own plating, brazing and masking lines, alongside a machine shop of around 50 CNCs. Each line runs on applications that control the equipment, drive the operator screens and exchange data with the ERP. Josh Dudley, who has automated Abrasive's processes for about 20 years, is responsible for all of them. Like many [automation and controls engineers](/teams/automation-controls/), he's expected to keep adding automation across more sites without adding people.
 
-One masking machine, for example, uses a camera to look at each tool and sets its own program from what it sees.
+## Keeping Every Application in Sync Ahead of an ERP Migration
 
-![Operator screen on one of Abrasive's masking machines, with a live camera view of the tool being masked](./images/stories/abrasive-tech-dashboard.png "Operator screen on one of Abrasive's masking machines, with a live camera view of the tool being masked"){data-zoomable}
+Abrasive has built the applications for its lines in-house since 2012. The first ones were Node.js programs running on Raspberry Pis. In 2019 Dudley started using [Node-RED](/node-red/), an open-source tool for building applications visually, beginning with control screens for robotic equipment. It was faster to build with and flexible enough for any machine. By 2023, Abrasive ran a mix of both, with the Node-RED projects kept in sync through GitHub. Each application worked on its own. Keeping all of them up to date across two plants was the problem.
 
-## The challenge
+Updates had to be made one machine at a time. When Dudley put seven identical dental tool masking machines into production, every change had to be repeated on each of the seven. Missing a small detail on one machine left them running different versions, and a bad update to a production machine can cost hours of output.
 
-Abrasive has written its own automation software since 2012, when Dudley started running Node.js on Raspberry Pis. Node-RED followed in 2019, for control screens on robotic equipment. Those applications ran as standalone Node.js apps and Node-RED projects synced through GitHub. Each one worked, but managing them did not scale.
+Remote access was another problem. Abrasive's aerospace work requires a CMMC-compliant network, which makes VPN access to plant equipment hard to run, yet the UK plant needed regular support from Ohio.
 
-Updates went out one machine at a time. Dudley had just put seven identical dental tool masking machines into production, and every change had to be made on each one separately. A small miss on one machine meant mixed versions across the seven, and a bad update to a production machine can cost hours of output.
+Then came the ERP project. Abrasive was preparing to replace its ERP with Microsoft Dynamics 365 Business Central, and because the floor applications exchange data with the ERP every day, every one of them would have to be reworked and redeployed before the switch, across both plants.
 
-Remote access was harder still. Abrasive's aerospace work requires a CMMC-compliant network, which made VPN access to plant equipment difficult to run, and the UK plant needed regular support from Ohio. Connections between systems relied on credentials that had to be tracked down and fixed whenever something changed.
-
-And all of it sat with one engineer. Adding people was not a quick fix.
+All of this fell to one engineer, and as Dudley explains, hiring more was not a quick fix.
 
 > It's one thing to be able to hire a body. It's another thing to hire someone you can drop in. We do a lot of custom, niche work, and you don't just find somebody for that. I wouldn't have been able to get anyone up to speed in time.
 
-## Why FlowFuse
+## Why Abrasive Moved Its Node-RED Applications to FlowFuse
 
-Abrasive adopted FlowFuse in 2023. The alternative was to keep assembling separate tools for development, deployment, remote access and integration. FlowFuse put them in one place: applications built and run in one platform, central management of every device, snapshots that deploy to a group of identical machines and roll back when needed, secure remote access without a VPN, and applications that connect to each other inside one account.
+Abrasive adopted FlowFuse in 2023, as the ERP work was getting underway. The alternative was to keep piecing together separate tools for development, deployment, remote access and integration. FlowFuse brought all of it into one platform with [central management of every device](/use-cases/remote-device-management/), snapshots that deploy to a group of identical machines and roll back when needed, secure remote access without a VPN, and built-in connections between applications.
 
-Because FlowFuse runs Node-RED, Abrasive brought its existing applications across instead of starting over, and anyone with some coding background can learn it quickly.
+Because FlowFuse is built on Node-RED, Abrasive moved its existing applications over instead of starting again, and anyone with some coding background can pick it up quickly.
 
-## How it works today
+## How Abrasive Runs Production on FlowFuse Today
 
-Today 27 devices across both plants connect to PLCs, robots and machine controls over Modbus, TCP and serial, all managed through the [FlowFuse Device Agent](/docs/device-agent/introduction/) from one account. Many sit in sealed enclosures in the plating labs, where humidity and corrosion are constant, and updates reach them without anyone opening a box. Dashboards run on hosted instances in FlowFuse Cloud, managed in the same place.
+Today 27 devices across both plants connect to PLCs, robots and machine controls over Modbus, TCP and serial, all managed through the [FlowFuse Device Agent](/platform/device-agent/) from one place. Many sit in sealed enclosures in the plating labs, where humidity and corrosion are constant, and updates reach them without anyone opening a box. Newer operator screens are built with [FlowFuse Dashboard](/platform/dashboard/), and some dashboards also run on hosted instances in FlowFuse Cloud, managed in the same place.
 
-Each device runs the application for its machine and talks to the equipment directly. On the Y-Press, the operator works from the current work order and sees live vacuum, temperature and pressure readings from the PLC over Modbus, with every run written to a log file.
+Each device runs the application for its machine and talks to the equipment directly, often to controls that are decades old. The Y-Press, a custom machine behind a patented process for making large superabrasive grinding wheels, is one example. Its application reads the machine's PLC over Modbus, so the operator works from the current work order and sees live vacuum, temperature and pressure readings, with every run logged. Dudley walked through several of Abrasive's HMIs, including Modbus PLC screens like this one, laser marking and electroplating line controls, in his [Node-RED Con 2026 talk](https://www.youtube.com/watch?v=Y6LQe-7h5Kw).
 
-![Y-Press machine screen showing the work order, live vacuum, temperature and pressure readings from the PLC over Modbus, and the process log](./images/stories/abrasive-tech-dashboard-2.png "Y-Press machine screen showing the work order, live vacuum, temperature and pressure readings from the PLC over Modbus, and the process log"){data-zoomable}
+![Press operator screen built in Node-RED and running on FlowFuse, showing the production order, live vacuum, temperature and pressure readings from the PLC, and process charts](./images/stories/abrasive-tech-press-hmi.png "Press operator screen built in Node-RED and running on FlowFuse, showing the production order, live vacuum, temperature and pressure readings from the PLC, and process charts"){data-zoomable}
 
-### Identical machines, one update
+### Updating Identical Machines With One Snapshot
 
 Each change is now made once. It's finished on one machine, saved as a [snapshot](/docs/user/snapshots/) and deployed to every machine of that type, so all seven masking machines get the same update without anyone logging into each one.
 
-### Recipes in one place
+![Operator screen on one of Abrasive's masking machines, built in Node-RED and running on FlowFuse. The machine uses a live camera view of each tool to set its own program](./images/stories/abrasive-tech-masking-machine-hmi.png "Operator screen on one of Abrasive's masking machines, built in Node-RED and running on FlowFuse. The machine uses a live camera view of each tool to set its own program"){data-zoomable}
 
-Abrasive built an integration layer on FlowFuse between its ERP, Microsoft Dynamics Business Central, and the production applications. It holds the plating recipes and the calculations behind them, such as nickel deposition rates and how long each part stays in a tank. Every application works from the same values, and the plating applications use them to drive the equipment supplying current to each tank. Changes to this layer are made remotely in a weekend slot, when the lines are down.
+Every snapshot is also a way back. If a change goes wrong, the previous version is restored in one step, as Dudley describes.
 
-### Both plants in one view
+> You push the wrong thing, you wipe something out, and you freak out for a second. Then you realize it's no big deal. Boom, I'm right back to where I was.
 
-The timer applications that run Abrasive's electroplating processes publish their status through [Project Nodes](/docs/user/projectnodes/) and MQTT, so machine status and the current step of every running process, at either site, show up in one live view. Applications in the same account connect without credentials, so nobody has to chase passwords when something changes.
+### Connecting Business Central to the Shop Floor
 
-### Remote support under CMMC
+Abrasive built an [integration layer](/use-cases/it-ot-middleware/) on FlowFuse between its ERP and the production applications. It holds the plating recipes and the calculations behind them, such as nickel deposition rates and how long each part stays in a tank. Every application works from the same values, and the plating applications use them to drive the equipment supplying current to each tank. Changes to this layer are made remotely in a weekend slot, when the lines are down.
 
-FlowFuse connects securely to each device, so reaching plant equipment no longer depends on a VPN. The UK plant is supported day to day from Ohio, without travel: Dudley finds the device in one place and works on it directly.
+Other stations draw on the same link. At laser marking, scanning a work order pulls the customer information and marking details straight from Business Central.
 
-## The test: a new ERP
+![Laser marking screen built with FlowFuse Dashboard. Scanning a work order pulls the customer information and marking details from Business Central](./images/stories/abrasive-tech-laser-marking.png "Laser marking screen built with FlowFuse Dashboard. Scanning a work order pulls the customer information and marking details from Business Central"){data-zoomable}
 
-The setup was put to the test when Abrasive moved to Business Central. Because the floor applications exchange data with the ERP every day, every one of them had to be reworked and redeployed before the switch, across both plants. With snapshots, a long list of manual updates became a handful of deployments, and the migration was delivered without a single new hire.
+### Monitoring and Supporting Both Plants From One Place
 
-> When we moved to a new ERP, every application on our floor had to be updated to talk to it. FlowFuse let me roll those changes out across every device from one place, on my own and on schedule. Without it, this would have been nearly impossible.
+The timer applications that run Abrasive's electroplating processes publish their status through [Project Nodes](/docs/user/projectnodes/) and MQTT, so machine status and the current step of every running process, at either site, show up in [one live view](/use-cases/production-line-monitoring/). Because all of Abrasive's applications run on the same FlowFuse platform, they connect to each other without stored credentials, so nobody has to chase passwords when something changes. The UK plant is supported day to day from Ohio, without travel.
 
-## The results
+## Scaling Automation Without Adding Headcount or Risk
 
-Changing production software no longer puts output at risk. A recent bug in a plating timer application was fixed and deployed mid-shift, without stopping the line.
+Moving to Business Central meant reworking every application on the shop floor at both plants. Projects like that usually require extensive resources, either by hiring a systems integrator or staffing up internally. Both options require ramp-up time, and Abrasive didn't have that allowance. With FlowFuse, Dudley was able to do the work himself. He also spends less time on maintenance and upkeep, so he's building things Abrasive wouldn't have tried before, like a self-programming masking machine that uses a camera to set its own program. Dudley estimates he now covers work that once took about three developers. That's about $240,000 a year in hiring Abrasive has avoided.
 
-> I can fix an issue while the line is running, push the same update to every identical machine at once, and roll back in seconds if something's off. It turns changes on the plant floor from a risk into routine.
+Software changes have stopped putting output at risk, too. Recently, Dudley found a bug in a plating timer application and fixed it mid-shift while the line kept running. And Abrasive still meets the [CMMC requirements of its aerospace work](/platform/security/) while supporting its UK plant from Ohio every day.
 
-One engineer now builds and supports the applications on all 27 devices across both plants.
+<lite-youtube videoid="RiQa26OQm48" params="rel=0" style="display: block; margin: 20px auto; width: 100%; max-width: 360px; aspect-ratio: 9 / 16;" title="Abrasive Technology: undoing bad changes and fixing bugs on a running line with FlowFuse"></lite-youtube>
 
-> There were about three developers here historically working on all the things I do by myself now.
+## What's Next
 
-That is two developer roles Abrasive didn't have to fill. At roughly $120,000 per role in salary and overhead, that comes to close to a quarter of a million dollars a year.
+Next, Abrasive is turning to the data its plants already produce. It plans to bring process data now held in CSV files and Power BI reports onto the same platform, then build a production quality module and start applying AI to the data its applications collect.
 
-Less time goes into upkeep. With deployment, remote access and connections between systems handled by the platform, more of the week goes into using the data the machines already produce.
-
-New people get productive quickly. Two interns who joined last summer were working independently within about a month.
-
-FlowFuse is now the platform Abrasive's production runs on. Every shop floor application, in both plants, is built, deployed and supported through it.
-
-## What's next
-
-With the ERP migration behind it, Abrasive is turning to the data its plants already produce. It plans to bring process data now held in CSV files and Power BI reports onto the same platform, then build a production quality module and start applying AI to the data its applications collect.
+For a larger rollout, you can also [build your first production application with our engineers](/build-with-us/) and reuse it at your other lines and plants.
