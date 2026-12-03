@@ -70,7 +70,7 @@ function tileImage(item: { image?: string }) {
 }
 
 function longDate(date: string | Date) {
-    return new Date(date).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+    return new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
 
