@@ -7,8 +7,6 @@ date: 2025-12-16
 usecase:
   - production-monitoring
 logo:
-hubspot:
-    formId: 1cab86cb-5c81-40ab-be4b-a6ae94f38ac8
 structuredData:
     faqTitle: "Frequently Asked Questions"
     faq:

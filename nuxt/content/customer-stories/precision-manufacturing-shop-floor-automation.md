@@ -7,8 +7,6 @@ date: 2026-11-25
 usecase:
   - production-monitoring
 logo:
-hubspot:
-    formId: 8569c8e2-ceca-4817-98bf-4d6cc591e93d
 structuredData:
     faqTitle: "Frequently Asked Questions"
     faq:
@@ -47,7 +45,7 @@ Abrasive Technology runs the shop floor automation for its Ohio and UK plants on
 
 <!--more-->
 
-<lite-youtube videoid="7ex7TSimb58" params="rel=0" style="display: block; margin: 20px auto; width: 100%; max-width: 360px; aspect-ratio: 9 / 16;" title="Josh Dudley, Abrasive Technology: building machine control and HMIs without a team of developers"></lite-youtube>
+<lite-youtube videoid="7ex7TSimb58" params="rel=0" style="display: block; margin: 20px auto; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; background-image: url('/images/stories/abrasive-tech-short-poster.jpg');" title="Josh Dudley, Abrasive Technology: building machine control and HMIs without a team of developers"></lite-youtube>
 
 ## About Abrasive Technology
 
