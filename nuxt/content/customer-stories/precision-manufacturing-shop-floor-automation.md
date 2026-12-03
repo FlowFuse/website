@@ -12,8 +12,8 @@ hubspot:
 structuredData:
     faqTitle: "Frequently Asked Questions"
     faq:
-        - question: "What does Abrasive Technology use FlowFuse for?"
-          answer: "Abrasive Technology builds and runs every production application across its Ohio and UK plants on FlowFuse, including machine control screens built with [FlowFuse Dashboard](/platform/dashboard/), electroplating timers and its [integration with Business Central](/use-cases/it-ot-middleware/)."
+        - question: "How does Abrasive Technology use FlowFuse for shop floor automation?"
+          answer: "Abrasive Technology builds and runs its shop floor automation across its Ohio and UK plants on FlowFuse, including machine control screens built with [FlowFuse Dashboard](/platform/dashboard/), electroplating timers and its [integration with Business Central](/use-cases/it-ot-middleware/)."
         - question: "How does FlowFuse update identical machines at once?"
           answer: "A change is finished on one device, saved as a [snapshot](/docs/user/snapshots/) and deployed to every device of that type through the [FlowFuse Device Agent](/platform/device-agent/). If something goes wrong, the previous snapshot is restored in one step."
         - question: "Can FlowFuse connect Node-RED applications to an ERP such as Business Central?"
@@ -43,7 +43,7 @@ story:
         - More time for new capabilities, like a self-programming masking machine
 ---
 
-Abrasive Technology runs every production application across its Ohio and UK plants on FlowFuse. One engineer now updates every machine of a type in one step, fixes issues without stopping the line and supports the UK plant from Ohio, covering work that once took about three developers.
+Abrasive Technology runs the shop floor automation for its Ohio and UK plants on FlowFuse. One engineer now updates every machine of a type in one step, fixes issues without stopping the line and supports the UK plant from Ohio, covering work that once took about three developers.
 
 <!--more-->
 
@@ -75,7 +75,7 @@ Because FlowFuse is built on Node-RED, Abrasive moved its existing applications 
 
 ## How Abrasive Runs Production on FlowFuse Today
 
-Today 27 devices across both plants connect to PLCs, robots and machine controls over Modbus, TCP and serial, all managed through the [FlowFuse Device Agent](/platform/device-agent/) from one place. Many sit in sealed enclosures in the plating labs, where humidity and corrosion are constant, and updates reach them without anyone opening a box. Newer operator screens are built with [FlowFuse Dashboard](/platform/dashboard/), and some dashboards also run on hosted instances in FlowFuse Cloud, managed in the same place.
+Today Abrasive's shop floor automation runs on 27 devices across both plants, connected to PLCs, robots and machine controls over Modbus, TCP and serial, all managed through the [FlowFuse Device Agent](/platform/device-agent/) from one place. Many sit in sealed enclosures in the plating labs, where humidity and corrosion are constant, and updates reach them without anyone opening a box. Newer operator screens are built with [FlowFuse Dashboard](/platform/dashboard/), and some dashboards also run on hosted instances in FlowFuse Cloud, managed in the same place.
 
 Each device runs the application for its machine and talks to the equipment directly, often to controls that are decades old. The Y-Press, a custom machine behind a patented process for making large superabrasive grinding wheels, is one example. Its application reads the machine's PLC over Modbus, so the operator works from the current work order and sees live vacuum, temperature and pressure readings, with every run logged. Dudley walked through several of Abrasive's HMIs, including Modbus PLC screens like this one, laser marking and electroplating line controls, in his [Node-RED Con 2026 talk](https://www.youtube.com/watch?v=Y6LQe-7h5Kw).
 
