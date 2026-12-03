@@ -47,6 +47,8 @@ Abrasive Technology runs the shop floor automation for its Ohio and UK plants on
 
 <!--more-->
 
+<lite-youtube videoid="7ex7TSimb58" params="rel=0" style="display: block; margin: 20px auto; width: 100%; max-width: 360px; aspect-ratio: 9 / 16;" title="Josh Dudley, Abrasive Technology: building machine control and HMIs without a team of developers"></lite-youtube>
+
 ## About Abrasive Technology
 
 [Abrasive Technology](https://www.abrasive-tech.com/) has made superabrasive tools and coatings for more than five decades. Brazed dental tools are its highest-volume product, and its precision grinding and coating work goes into aerospace engine programs at companies such as Rolls-Royce, Pratt & Whitney and GE. It has about $100 million in annual revenue and 400 employees, across its headquarters in Lewis Center, Ohio, and its plant in the UK.
@@ -106,8 +108,6 @@ The timer applications that run Abrasive's electroplating processes publish thei
 ## Scaling Automation Without Adding Headcount or Risk
 
 Moving to Business Central meant reworking every application on the shop floor at both plants. Projects like that usually require extensive resources, either by hiring a systems integrator or staffing up internally. Both options require ramp-up time, and Abrasive didn't have that allowance. With FlowFuse, Dudley was able to do the work himself. He also spends less time on maintenance and upkeep, so he's building things Abrasive wouldn't have tried before, like a self-programming masking machine that uses a camera to set its own program. Dudley estimates he now covers work that once took about three developers. That's about $240,000 a year in hiring Abrasive has avoided.
-
-<lite-youtube videoid="7ex7TSimb58" params="rel=0" style="display: block; margin: 20px auto; width: 100%; max-width: 360px; aspect-ratio: 9 / 16;" title="Josh Dudley, Abrasive Technology: building machine control and HMIs without a team of developers"></lite-youtube>
 
 Software changes have stopped putting output at risk, too. Recently, Dudley found a bug in a plating timer application and fixed it mid-shift while the line kept running. And Abrasive still meets the [CMMC requirements of its aerospace work](/platform/security/) while supporting its UK plant from Ohio every day.
 
