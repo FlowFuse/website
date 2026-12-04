@@ -17,7 +17,7 @@ Until now, removing a package from your team's Custom Node catalog meant logging
 
 Team owners can now delete a package straight from the Custom Nodes tab of the Team Library: open the menu next to the package and choose "Delete package". Deleting a package removes all of its versions and can't be undone, so you'll be asked to type its full name to confirm.
 
-If your team has the Bill of Materials, the confirmation also lists the Hosted and Remote Instances that have the package installed, grouped by the version they run, with a link to each one. Deleting a package doesn't uninstall it from those Instances, but they won't be able to install it again.
+If your team has the Bill of Materials, the confirmation also lists the Hosted and Remote Instances that have the package installed, grouped by the version they run, with a link to each one. Deleting a package doesn't uninstall it from those Instances, but they will fail to start the next time they restart, because the package can no longer be installed, so remove it from them first.
 
 ![The Delete package dialog warning that the package is installed on 5 Instances, listing the Hosted and Remote Instances under each installed version](./images/delete-custom-node-package.png){data-zoomable}
 
