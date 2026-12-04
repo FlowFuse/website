@@ -145,6 +145,8 @@ useSeoMeta({
     ogDescription: 'FlowFuse delivers proven solutions to critical manufacturing problems using the equipment you already run. Our software, reusable patterns, and engineers get the first one live, and every site after starts from that foundation.',
     keywords: 'Industrial Solutions, Node-RED, Industrial Applications, IIoT, Multi-site Manufacturing, Edge, Industrial Automation, Industry 4.0',
     ogUrl: 'https://flowfuse.com/',
+    ogImage: 'https://flowfuse.com/images/og-social-tile.jpg',
+    twitterCard: 'summary_large_image',
     twitterSite: '@FlowFuseinc',
 })
 useSchemaOrg([
