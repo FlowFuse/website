@@ -34,7 +34,7 @@ Resellers earn a discount instead of a referral fee. The discount is calculated 
 We invoice the reseller once per order, with the partner discount already deducted. There is no quarterly calculation and no invoice from the partner.
 
 1. Create the deal in HubSpot and associate both companies: the partner with the **Reseller** label and the end customer with the **End-user** label.
-2. Set the deal properties: Partner deal type (Direct or Indirect), Partner discount %, Partner discount amount and Partner discount end date (24 months after the first Order Form).
+2. Set the deal properties: Partner deal type (Direct or Indirect), Partner discount %, Partner discount amount and Partner discount end date (24 months after the end customer's first FlowFuse order on any plan).
 3. Keep the deal amount at the net price: list price less any customer discount, before the partner discount. This is the ARR figure.
 4. Build the invoice to the reseller:
     - Title: `<Partner> | End customer: <Customer> | <Product> | <Term>`
