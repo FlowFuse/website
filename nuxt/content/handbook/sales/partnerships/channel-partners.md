@@ -25,7 +25,7 @@ Resellers earn a discount instead of a referral fee. The discount is calculated 
 | Direct (Partner Sourced) | The partner found and registered the opportunity, and FlowFuse was not already pursuing it | 20% |
 | Indirect (Co-Sell) | FlowFuse identified the opportunity or is actively involved in the sale | 15% |
 
-- - The discount applies for the first 24 months from the end customer's first order with FlowFuse on any plan, whether bought directly or through a partner. This includes upsells and renewals in that period. Renewals after month 24 have no partner discount unless agreed otherwise in writing.
+- The discount applies for the first 24 months from the end customer's first order with FlowFuse on any plan, whether bought directly or through a partner. This includes upsells and renewals in that period. Renewals after month 24 have no partner discount unless agreed otherwise in writing.
 - No discount applies to unregistered or unapproved deals, self-service purchases, or internal-use licenses.
 - Reseller deals do not earn a referral fee. The discount is the partner's full compensation.
 
