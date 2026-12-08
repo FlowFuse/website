@@ -15,8 +15,8 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //    (cut.sh): "Hey watermelon" and the email-only "reply MES" ask are removed.
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
-const META_TITLE = 'Industrial Applications and Agents for Tulip'
-const META_DESCRIPTION = 'Tulip apps are only as good as the data behind them. FlowFuse adds live machine data, ERP integration, governed AI agents and one place to manage every Tulip Edge device.'
+const META_TITLE = 'Tulip + FlowFuse: Business Applications and Agents for Tulip'
+const META_DESCRIPTION = 'FlowFuse connects your Tulip apps to every machine on the line and to your ERP, gives you AI agents that work with your approval, and manages every Tulip Edge device from one place.'
 
 const COMPARISON = [
     {
@@ -44,7 +44,7 @@ const COMPARISON = [
 const APPLICATIONS = [
     {
         title: 'Give every Tulip app live machine data',
-        description: 'FlowFuse reads every PLC and machine on the line, older ones included, and writes counts, states and alarms into Tulip with Tulip\'s own Node-RED nodes. Operators stop typing in numbers the machines already know.',
+        description: 'FlowFuse reads every PLC and machine on the line, older ones included, and writes counts, states and alarms into Tulip with Tulip\'s own Node-RED nodes. Operators no longer have to type counts in by hand.',
         image: { src: '/images/integrations/tulip/node-red-tulip-machine-attribute.webp', alt: 'FlowFuse Node-RED editor on a Tulip Edge IO: a Filler PLC counts node feeds a good count function and Tulip\'s machine attribute node, with the debug panel showing new counts every second after a successful deploy', width: 1800, height: 957 },
         variant: 'indigo',
         link: { to: '/integrations/', label: 'Browse integrations' },
@@ -71,7 +71,7 @@ const APPLICATIONS = [
 const AGENTS = [
     {
         icon: 'i-heroicons-sparkles',
-        title: 'Ask for it, and AI builds it',
+        title: 'AI builds the flows for you',
         description: 'Tell [FlowFuse Expert](/blog/2025/10/introducing-flowfuse-expert/) what Tulip needs, such as the filler\'s good count every minute. It builds the flow and waits for your team\'s approval before it goes live.',
     },
     {
@@ -96,7 +96,7 @@ const DEMO_STEPS = [
 const FAQ = [
     {
         question: 'Does FlowFuse replace Tulip?',
-        answer: 'No. Tulip stays where your operators work. FlowFuse supplies what its apps can\'t get on their own: live machine data, your business systems, and the agents that act on them.',
+        answer: 'No. Tulip stays where your operators work, and FlowFuse supplies what its apps can\'t get on their own: live machine data, your business systems, and the AI agents that work with them.',
     },
     {
         question: 'Which Tulip devices work with FlowFuse?',
@@ -148,12 +148,12 @@ useSchemaOrg([
             <img src="/images/ff-logo--wordmark--light.svg" alt="FlowFuse" class="h-5 w-auto">
           </p>
           <h1 class="mt-6 text-4xl md:text-5xl font-medium mb-0">
-            Industrial Applications and Agents
+            Business applications and agents
             <span class="text-red-600">for Tulip</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
-            Tulip apps are only as good as the data behind them. FlowFuse connects them to every machine on the line,
-            your ERP and the AI agents that keep it all running, so you get the return you bought Tulip for.
+            Tulip apps can only show operators the data that reaches them. FlowFuse connects them to every machine on
+            the line and to your ERP, with AI agents that build and run those connections, so you get the full value of Tulip.
           </p>
           <div class="mt-8 flex gap-4 items-center max-md:justify-center flex-wrap">
             <CtaBookDemo variant="highlight" position="hero" />
@@ -172,7 +172,7 @@ useSchemaOrg([
               preload="none"
               controls
               playsinline
-              aria-label="Video, 55 seconds: FlowFuse works alongside the system you already run, keeping it as the system of record while connecting the machines it can't reach, building apps with AI and rolling them out to every site."
+              aria-label="Video, 53 seconds: FlowFuse works alongside the system you already run, keeping it as the system of record while connecting the machines it can't reach, building apps with AI and rolling them out to every site."
           >
             <source src="/images/integrations/tulip/flowfuse-mes-intro.mp4" type="video/mp4">
           </video>
@@ -183,7 +183,7 @@ useSchemaOrg([
     <section class="w-full px-6 py-20">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="max-w-3xl">
-          Running Tulip without FlowFuse <span class="text-indigo-600">leaves value on the line</span>.
+          Without FlowFuse, your Tulip apps <span class="text-indigo-600">only see part of the plant</span>.
         </h2>
         <ul class="md:hidden mt-10 mb-0 px-6 py-8 list-none flex flex-col gap-10 rounded-lg border border-gray-200 bg-white">
           <li v-for="row in COMPARISON" :key="row.area" class="m-0">
@@ -226,7 +226,7 @@ useSchemaOrg([
           What FlowFuse adds to <span class="text-indigo-600">every Tulip app</span>.
         </h2>
         <p class="mt-4 mb-0 max-w-3xl text-gray-600">
-          Our engineers deliver the first application with your team on one line, and you roll it out to every plant from there.
+          Our engineers deliver the first application with your team on one line, then help you roll it out to every plant.
         </p>
 
         <div class="mt-16 md:max-w-screen-lg mx-auto">
@@ -369,7 +369,7 @@ useSchemaOrg([
 
     <IndustryPageCta
         heading="See what your Tulip apps are missing."
-        description="Bring one line, and we'll bring an engineer. Together we'll find the data and systems your Tulip apps aren't getting yet and build the first connection."
+        description="Tell us about one line. One of our engineers will work with you to find the data and systems your Tulip apps aren't getting yet, and build the first connection."
     />
   </div>
 </template>
