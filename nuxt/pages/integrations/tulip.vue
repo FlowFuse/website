@@ -15,7 +15,7 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //    (cut.sh): "Hey watermelon" and the email-only "reply MES" ask are removed.
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
-const META_TITLE = 'Tulip + FlowFuse: Business Applications and Agents for Tulip'
+const META_TITLE = 'Tulip + FlowFuse: Operational Applications and Industrial Agents for Tulip'
 const META_DESCRIPTION = 'Tulip apps are only as good as the data behind them. FlowFuse adds live machine data, ERP integration, governed AI agents and one place to manage every Tulip Edge device.'
 
 const COMPARISON = [
