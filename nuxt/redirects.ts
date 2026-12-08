@@ -131,6 +131,8 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/customer-stories/leveraging-node-red-and-flowfuse-to-automate-precision-manufacturing/': { redirect: { to: '/customer-stories/precision-manufacturing-shop-floor-automation/', statusCode: 301 } },
     '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge': { redirect: { to: '/customer-stories/multi-plant-machine-data-collection/', statusCode: 301 } },
     '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/': { redirect: { to: '/customer-stories/multi-plant-machine-data-collection/', statusCode: 301 } },
+    '/customer-stories/energinet-streamlining-critical-infrastructure-data-management': { redirect: { to: '/customer-stories/asset-condition-monitoring-power-grid/', statusCode: 301 } },
+    '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/': { redirect: { to: '/customer-stories/asset-condition-monitoring-power-grid/', statusCode: 301 } },
     '/handbook/marketing/customer-stories': { redirect: { to: '/handbook/marketing/content-strategy/customer-stories/', statusCode: 301 } },
     '/handbook/marketing/customer-stories/': { redirect: { to: '/handbook/marketing/content-strategy/customer-stories/', statusCode: 301 } },
     '/blog/2023/08/new-starter-tier/': { redirect: { to: '/pricing/', statusCode: 301 } },

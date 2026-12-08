@@ -134,7 +134,7 @@ const PROOF = [
     { logo: { src: '/images/home-logos/walter-logo.svg', alt: 'Walter', height: 'h-9' }, number: '5 → 1', text: 'machine-connectivity systems, consolidated into one platform', href: '/customer-stories/multi-plant-machine-data-collection/', label: 'Read the Walter story' },
     { logo: { src: '/images/stories/logos/aperia-technologies.png', alt: 'Aperia Technologies', height: 'h-7' }, number: 'Minutes', text: 'to roll a new spec out to 15 controllers, once done station by station', href: '/customer-stories/aperia-technologies-plc-replacement/', label: 'Read the Aperia story' },
     { logo: { src: '/images/home-logos/arch-systems-logo.png', alt: 'Arch Systems', height: 'h-7' }, number: '100+', text: 'manufacturing databases feeding MES from a single integration', href: '/customer-stories/scaling-manufacturing-automation-with-flowfuse/', label: 'Read the Arch story' },
-    { logo: { src: '/images/home-logos/energinet-logo.png', alt: 'Energinet', height: 'h-8' }, number: '7,000 km', text: 'of power grid connected, from SCADA systems to IoT sensors', href: '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/', label: 'Read the Energinet story' },
+    { logo: { src: '/images/home-logos/energinet-logo.png', alt: 'Energinet', height: 'h-8' }, number: '7,000 km', text: 'of power grid connected, from SCADA systems to IoT sensors', href: '/customer-stories/asset-condition-monitoring-power-grid/', label: 'Read the Energinet story' },
 ]
 
 const QUOTE_INTERVAL_MS = 8000

@@ -49,7 +49,7 @@ const RESULTS = [
         text: 'monitors substation health at hundreds of critical nodes across Denmark\'s transmission grid — 24/7, with a small operations team.',
         linkText: 'Read the Energinet case study',
         linkName: 'Energinet',
-        linkHref: '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/',
+        linkHref: '/customer-stories/asset-condition-monitoring-power-grid/',
     },
 ]
 
