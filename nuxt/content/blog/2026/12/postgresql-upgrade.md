@@ -69,7 +69,7 @@ Through out this document the following assumptions will be made
     - `postgresql.auth.password`
     - `postgresql.auth.database`
 
-If these your install is different then the commands will need to be updated to match your specific environment.
+If you are using an external PostgreSQL database then you will need to consult your providers documentation for upgrading.
 
 ## Backup
 
