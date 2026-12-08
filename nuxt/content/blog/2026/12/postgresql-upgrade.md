@@ -62,7 +62,7 @@ Through out this document the following assumptions will be made
 
 ### Kubernetes
 
-- The FlowFuse helm chart was installed into the `flowfuse` namespace
+- The FlowFuse helm chart was installed into the `flowfuse` namespace (if not explicitly set it will be in the `default` namespace)
 - You are using the bundled PostgreSQL database, not an externally installed and configured install. Specifically the following Helm values are **not** set:
     - `postgresql.host`
     - `postgresql.auth.username`
@@ -178,8 +178,6 @@ Should there be a problem the following instauctions can be used to revert to th
 
 ### Kubernetes
 
-If the PostgreSQL  
-
 1. Scale the FlowFuse Deployment to 0 instance
     ```bash
     kubectl -n flowfuse --replicas=0 deployment flowforge
@@ -221,7 +219,7 @@ If the PostgreSQL
    ```
 5. Scale Postgres server to 1 instance
     ```bash
-    kubectl -n flwofuse --replicas=1 statefulsets flowfuse-postgresql
+    kubectl -n flowfuse --replicas=1 statefulsets flowfuse-postgresql
     ```
 6. Restore backup
     ```bash
