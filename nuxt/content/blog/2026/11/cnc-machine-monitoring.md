@@ -105,7 +105,7 @@ Machine state gives you spindle utilization, the number to watch first:
 
 **Spindle utilization = Cutting time ÷ Scheduled production time × 100**
 
-Add ideal cycle times and scrap counts later, and the same data gives you [OEE](/blog/2026/05/fixing-oee-measurement-in-manufacturing/) (Overall Equipment Effectiveness).
+Add ideal cycle times and scrap counts later, and the same data gives you [OEE](/blog/2026/05/fixing-oee-measurement-in-manufacturing/) (Overall Equipment Effectiveness). Set those ideal cycle times from what the machine can really do, not what it happened to run last quarter, or the score [will flatter the cell](/blog/2026/11/hidden-factory/).
 
 Once production data is reliable, add quality KPIs such as first-pass yield and scrap rate, because high utilization means little if the parts are scrap. For maintenance, track spindle load, temperature and alarm history. A rising spindle load often signals tool wear.
 
@@ -147,6 +147,6 @@ Before the first review, agree on what each machine state means, for example whe
 
 The simplest way to put all of this to work is to start with one cell. Pick the one limiting your output, since every hour recovered there creates an opportunity to ship more parts. Agree on what success looks like before deployment. Collect data for two to four weeks to establish a baseline, then tackle the [biggest losses](/blog/2025/08/pareto-chart-manufacturing-guide/) one at a time and calculate the value of the recovered hours.
 
-If the results justify a wider rollout, use FlowFuse to scale the same application across more cells, production lines and plants, managed from one place. [Walter](/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/) started with a single FlowFuse instance and now runs more than 130 across its production units with the same seven-person IT team.
+If the results justify a wider rollout, use FlowFuse to scale the same application across more cells, production lines and plants, managed from one place. [Walter](/customer-stories/multi-plant-machine-data-collection/) started with a single FlowFuse instance and now runs more than 130 across its production units with the same seven-person IT team.
 
 Before investing in another CNC machine, find out how much capacity your existing equipment can recover. Start with the bottleneck cell, establish a baseline and use machine data to identify the stops costing you the most production time. Once you've proved the gains, you'll have measurable results to guide your next production investment.
