@@ -34,12 +34,17 @@ Resellers earn a discount instead of a referral fee. The discount is calculated 
 We invoice the reseller once per order, with the partner discount already deducted. There is no quarterly calculation and no invoice from the partner.
 
 1. Create the deal in HubSpot and associate both companies: the partner with the **Reseller** label and the end customer with the **End-user** label.
-2. Set the deal properties: Partner deal type (Direct or Indirect), Partner discount %, Partner discount amount and Partner discount end date (24 months after the end customer's first FlowFuse order on any plan).
+2. Set the two partner deal properties:
+    - **Partner deal type:** Direct (Partner Sourced), Indirect (Co-Sell) or None. The deal type sets the rate; any agreed exception goes in the deal notes and the Order Form.
+    - **Partner discount end date:** 24 months after the end customer's first FlowFuse order on any plan. No partner discount applies to invoices after this date.
 3. Keep the deal amount at the net price: list price less any customer discount, before the partner discount. This is the ARR figure.
 4. Build the invoice to the reseller:
-    - Title: `<Partner> | End customer: <Customer> | <Product> | <Term>`
-    - Product lines at list price, with any customer discount on the line
-    - The partner discount in the invoice-level discount field, labelled `Partner discount: Direct (Partner Sourced) 20%` or `Partner discount: Indirect (Co-Sell) 15%`
+    - Recipient: the partner's billing contact and company, not the end customer. HubSpot may prefill the Primary company, so check this every time.
+    - Product lines at list price, with any customer discount entered as a discount on the product line. This makes the invoice subtotal the net price.
+    - Check the deal's **Partner discount end date**. If the invoice date is after it, no partner discount applies.
+    - The partner discount in the invoice-level discount field: choose **percentage**, enter 20 or 15 based on the deal's **Partner deal type**, and label it `Partner discount: Direct (Partner Sourced) 20%` or `Partner discount: Indirect (Co-Sell) 15%`. HubSpot then applies it to the net price.
+    - First lines of Comments, above the bank details: `End customer: <Customer>` and `Subscription term: <start> to <end>`.
+    - PO number, if the partner sends one.
 5. Invoices are in USD unless another currency is agreed in the Order Form.
 
 **Example:** an Indirect (Co-Sell) deal for 3 FlowFuse Edge instances at EUR 25,500 list, with a EUR 6,500 customer credit:
