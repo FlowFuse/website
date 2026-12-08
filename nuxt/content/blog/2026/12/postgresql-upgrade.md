@@ -59,6 +59,7 @@ Through out this document the following assumptions will be made
 
 - Docker Compose commands include the `-p flowfuse` option to set the project name. Your project name can be found by running `docker compose ls`
 - The posgres service in the `docker-compose.yml` has not_ been edited (specifically the `POSTGRES_PASSWORD` and `POSTGRES_USER` environment variables)
+- You are using the bundled PostgreSQL database and not an externally hosted version.
 
 ### Kubernetes
 
@@ -68,6 +69,8 @@ Through out this document the following assumptions will be made
     - `postgresql.auth.username`
     - `postgresql.auth.password`
     - `postgresql.auth.database`
+
+### External PostgreSQL Databases
 
 If you are using an external PostgreSQL database then you will need to consult your providers documentation for upgrading.
 
