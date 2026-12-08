@@ -5,8 +5,8 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 // integration-node catch-all (as opcua.vue is), so /integrations/tulip never falls into
 // it. Same building blocks as /use-cases/mes/ (gradient bands, comparison table, framed
 // capability rows, Faq, IndustryPageCta).
-// The argument throughout: Tulip is where operators work, and it gets its full value
-// once FlowFuse supplies the machine data, the business systems and the agents behind it.
+// The argument, made early and kept short: Tulip apps are only as good as the data and
+// systems behind them, so running Tulip without FlowFuse leaves value on the line.
 // Respect the partner: the gap is always data or work Tulip was never meant to own.
 //
 // Videos are self-hosted MP4 with sound, so neither autoplays: preload="none" keeps
@@ -16,59 +16,52 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
 const META_TITLE = 'Tulip + FlowFuse: Business Applications and Agents for Tulip'
-const META_DESCRIPTION = 'Get the full value from Tulip with FlowFuse: live machine data, ERP and MES integration, governed AI agents, and every Tulip Edge device managed from one place.'
+const META_DESCRIPTION = 'Tulip apps are only as good as the data behind them. FlowFuse adds live machine data, ERP integration, governed AI agents and one place to manage every Tulip Edge device.'
 
 const COMPARISON = [
     {
-        area: 'Role',
-        tulip: 'The apps operators use on every shift: work instructions, quality checks, production tracking',
-        flowfuse: 'The business applications behind those apps: [machine connectivity](/integrations/), system integration, logic and alerts',
-    },
-    {
-        area: 'Data',
-        tulip: 'What operators enter, and what reaches its connectors and Edge devices',
-        flowfuse: 'Live data from PLCs, older machines and business systems over [OPC UA](/integrations/opcua/), [Modbus](/integrations/node-red-contrib-modbus/), S7, MQTT and REST, cleaned and labelled before it reaches Tulip',
+        area: 'Machine data',
+        alone: 'The machines its connectors and Edge devices reach',
+        together: 'Every PLC on the line, older machines included, [live in every app](/integrations/)',
     },
     {
         area: 'Business systems',
-        tulip: 'Tables, connectors and its own APIs',
-        flowfuse: 'Work orders in from your ERP, completions and quality results back out, through [the interfaces each system already exposes](/use-cases/it-ot-middleware/)',
+        alone: 'Orders and results re-keyed, or built one connector at a time',
+        together: 'Orders in from the ERP before the shift, results [back out as they happen](/use-cases/it-ot-middleware/)',
     },
     {
         area: 'AI',
-        tulip: 'AI features inside the apps operators use',
-        flowfuse: '[FlowFuse Expert](/ai/) builds and changes the integrations, and the agents your company already approved work with live line data, scoped by team and logged',
+        alone: 'AI features inside the operator apps',
+        together: '[Agents](/ai/) that build and run the integrations behind the apps, with your approval',
     },
     {
         area: 'Edge devices',
-        tulip: 'Edge IO and Edge MC connect equipment at the station',
-        flowfuse: 'Node-RED on every Tulip Edge device, [managed from one place](/use-cases/remote-device-management/) with snapshots, rollback and an audit log',
-    },
-    {
-        area: 'Scale',
-        tulip: 'Apps shared across stations and sites',
-        flowfuse: 'The same flow [promoted through pipelines](/docs/user/devops-pipelines/) to every line and plant',
+        alone: 'Set up and changed station by station',
+        together: 'Every Tulip Edge device [managed from one place](/use-cases/remote-device-management/), with rollback and an audit log',
     },
 ]
 
 const APPLICATIONS = [
     {
         title: 'Give every Tulip app live machine data',
-        description: 'FlowFuse reads the PLCs and machines on your line, including the older ones nothing else talks to, and writes the values into Tulip with Tulip\'s own Node-RED nodes. Operators see real counts, states and alarms in the apps they already use, without typing them in.',
+        description: 'FlowFuse reads every PLC and machine on the line, older ones included, and writes counts, states and alarms into Tulip with Tulip\'s own Node-RED nodes. Operators stop typing in numbers the machines already know.',
         image: { src: '/images/integrations/tulip/node-red-tulip-machine-attribute.webp', alt: 'FlowFuse Node-RED editor on a Tulip Edge IO: a Filler PLC counts node feeds a good count function and Tulip\'s machine attribute node, with the debug panel showing new counts every second after a successful deploy', width: 1800, height: 957 },
         variant: 'indigo',
         link: { to: '/integrations/', label: 'Browse integrations' },
     },
     {
-        title: 'Connect Tulip to the rest of the business',
-        description: 'Bring production orders from your ERP into Tulip before the shift starts, and send what the line made, scrapped and checked back out as it happens. FlowFuse handles the mapping, the retries and the record of what was sent, so Tulip and your business systems agree.',
-        image: { src: '/vs/images/flowfuse-tulip.png', alt: 'Diagram: FlowFuse connects Modbus, OPC UA, Siemens S7, serial port, BACnet and sensors, then cleans, normalizes and enriches the data with Node-RED and delivers complete, accurate data into Tulip in real time', width: 2000, height: 490 },
+        title: 'Connect Tulip to your ERP',
+        description: 'Production orders reach Tulip before the shift starts, and what the line made, scrapped and checked goes back out as it happens. FlowFuse maps the fields, retries failed sends and keeps a record of every exchange.',
+        // Drawn in the template (the `exchange` panel) rather than a picture: no existing
+        // image shows ERP and Tulip together, and markup stays sharp at any width.
+        image: { src: '', alt: '', width: 1800, height: 957 },
+        exchange: true,
         variant: 'red',
         link: { to: '/use-cases/mes/', label: 'See how FlowFuse works alongside your MES' },
     },
     {
         title: 'Manage every Tulip Edge device from one place',
-        description: 'Tulip Edge IO and Edge MC devices connect to FlowFuse from the Tulip device portal. From there you can see which devices are online, open each one\'s Node-RED editor, roll back a bad change, and push the same flow to every station.',
+        description: 'Connect Tulip Edge IO and Edge MC devices from the Tulip device portal, then see which are online, roll back a bad change and push the same flow to every station.',
         image: { src: '/images/integrations/tulip/tulip-edge-fleet.webp', alt: 'FlowFuse Remote Instances list filtered to Edge IO: six Tulip Edge IO devices for the filler, capper, labeler, case packer and QC lab lines, all online in Fleet Mode', width: 1800, height: 957 },
         variant: 'indigo',
         link: { to: '/use-cases/remote-device-management/', label: 'Learn about remote device management' },
@@ -79,17 +72,17 @@ const AGENTS = [
     {
         icon: 'i-heroicons-sparkles',
         title: 'Ask for it, and AI builds it',
-        description: 'Tell [FlowFuse Expert](/blog/2025/10/introducing-flowfuse-expert/) what Tulip needs, such as the filler\'s good count every minute or an alert when a station stops. It builds the flow, explains it, and waits for your team to approve it before it goes live.',
+        description: 'Tell [FlowFuse Expert](/blog/2025/10/introducing-flowfuse-expert/) what Tulip needs, such as the filler\'s good count every minute. It builds the flow and waits for your team\'s approval before it goes live.',
     },
     {
         icon: 'i-heroicons-chat-bubble-left-right',
         title: 'Bring the agent you already use',
-        description: '[Connect Microsoft Copilot, ChatGPT, Claude](/blog/2026/09/industrial-ai-agent/) or a local model to FlowFuse. Agents reach only the teams you allow, and every action they take is in the audit log.',
+        description: '[Connect Microsoft Copilot, ChatGPT, Claude](/blog/2026/09/industrial-ai-agent/) or a local model. Agents reach only the teams you allow, and every action they take is logged.',
     },
     {
         icon: 'i-heroicons-cpu-chip',
         title: 'Agents that work with live line data',
-        description: 'Turn a flow into a tool an agent can call with the [MCP nodes](/docs/flowfuse-nodes/mcp/), so it can answer why Line 2 slowed down from the same machine data Tulip shows, or [run your own model at the edge](/docs/flowfuse-nodes/ai/onnx/).',
+        description: 'Turn a flow into a tool an agent can call with the [MCP nodes](/docs/flowfuse-nodes/mcp/), so it can answer why Line 2 slowed down from the same data Tulip shows.',
     },
 ]
 
@@ -103,7 +96,7 @@ const DEMO_STEPS = [
 const FAQ = [
     {
         question: 'Does FlowFuse replace Tulip?',
-        answer: 'No. Tulip is where your operators work, and it should stay that way. FlowFuse supplies what Tulip apps need from the rest of the plant: machine data, business systems, and the logic and agents that act on them. Together they give you apps operators like using that run on complete, live data.',
+        answer: 'No. Tulip stays where your operators work. FlowFuse supplies what its apps can\'t get on their own: live machine data, your business systems, and the agents that act on them.',
     },
     {
         question: 'Which Tulip devices work with FlowFuse?',
@@ -111,7 +104,7 @@ const FAQ = [
     },
     {
         question: 'How does data get from FlowFuse into Tulip?',
-        answer: 'Tulip publishes its own Node-RED nodes, which write machine attributes and work with Tulip Tables. FlowFuse can also call Tulip\'s APIs directly. Either way, the data is read, cleaned and labelled in FlowFuse first, so it arrives in Tulip in the shape your apps expect.',
+        answer: 'Through Tulip\'s own Node-RED nodes, which write machine attributes and work with Tulip Tables, or through Tulip\'s APIs. Either way the data is cleaned and labelled in FlowFuse first, so it arrives in the shape your apps expect.',
     },
     {
         question: 'How do AI agents work with Tulip data?',
@@ -159,8 +152,8 @@ useSchemaOrg([
             <span class="text-red-600">for Tulip</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
-            Tulip gives operators the apps they use every shift. FlowFuse gives those apps the machine data,
-            the business systems and the AI agents behind them, so you get the full value of Tulip on every line.
+            Tulip apps are only as good as the data behind them. FlowFuse connects them to every machine on the line,
+            your ERP and the AI agents that keep it all running, so you get the return you bought Tulip for.
           </p>
           <div class="mt-8 flex gap-4 items-center max-md:justify-center flex-wrap">
             <CtaBookDemo variant="highlight" position="hero" />
@@ -190,20 +183,16 @@ useSchemaOrg([
     <section class="w-full px-6 py-20">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="max-w-3xl">
-          Tulip + FlowFuse are <span class="text-indigo-600">better together</span>.
+          Running Tulip without FlowFuse <span class="text-indigo-600">leaves value on the line</span>.
         </h2>
-        <p class="mt-4 mb-0 max-w-3xl text-gray-600">
-          Tulip is built for the people on the floor, and it does that well. Its apps can only be as complete as the
-          data and systems behind them. Here's what each side brings.
-        </p>
-        <ul class="md:hidden mt-10 mb-0 px-6 py-8 list-none flex flex-col gap-12 rounded-lg border border-gray-200 bg-white">
+        <ul class="md:hidden mt-10 mb-0 px-6 py-8 list-none flex flex-col gap-10 rounded-lg border border-gray-200 bg-white">
           <li v-for="row in COMPARISON" :key="row.area" class="m-0">
             <h3 class="m-0 text-xl font-normal text-gray-800">{{ row.area }}</h3>
-            <p class="mt-4 mb-0 text-indigo-600">Tulip</p>
-            <p class="mt-1 mb-0 font-light text-gray-700">{{ row.tulip }}</p>
-            <p class="mt-5 mb-0 text-indigo-600">FlowFuse</p>
-            <p class="mt-1 mb-0 font-light text-gray-700">
-              <InlineMarkdown :text="row.flowfuse" position="comparison-table" />
+            <p class="mt-3 mb-0 text-sm text-gray-500">Tulip on its own</p>
+            <p class="mt-1 mb-0 font-light text-gray-600">{{ row.alone }}</p>
+            <p class="mt-4 mb-0 text-sm text-indigo-600">Tulip with FlowFuse</p>
+            <p class="mt-1 mb-0 text-gray-800">
+              <InlineMarkdown :text="row.together" position="comparison-table" />
             </p>
           </li>
         </ul>
@@ -211,37 +200,36 @@ useSchemaOrg([
           <table class="w-full min-w-[680px] table-fixed text-left">
             <thead>
               <tr>
-                <th scope="col" class="w-[20%] px-5 py-4 bg-indigo-50 font-medium text-gray-700">Area</th>
-                <th scope="col" class="w-[36%] px-5 py-4 bg-indigo-50 font-medium text-gray-700">Tulip</th>
-                <th scope="col" class="w-[44%] px-5 py-4 bg-indigo-600 font-medium text-white">FlowFuse</th>
+                <th scope="col" class="w-[18%] px-5 py-4 bg-indigo-50 font-medium text-gray-700"><span class="sr-only">Area</span></th>
+                <th scope="col" class="w-[37%] px-5 py-4 bg-indigo-50 font-medium text-gray-700">Tulip on its own</th>
+                <th scope="col" class="w-[45%] px-5 py-4 bg-indigo-600 font-medium text-white">Tulip with FlowFuse</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="row in COMPARISON" :key="row.area" class="border-t border-gray-200 align-top">
-                <th scope="row" class="px-5 py-5 font-medium text-gray-700">{{ row.area }}</th>
-                <td class="px-5 py-5 font-light text-gray-600">{{ row.tulip }}</td>
-                <td class="px-5 py-5 font-light text-gray-700">
-                  <InlineMarkdown :text="row.flowfuse" position="comparison-table" />
+                <th scope="row" class="px-5 py-4 font-medium text-gray-700">{{ row.area }}</th>
+                <td class="px-5 py-4 font-light text-gray-500">{{ row.alone }}</td>
+                <td class="px-5 py-4 text-gray-800">
+                  <InlineMarkdown :text="row.together" position="comparison-table" />
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="mt-6 mb-0 text-sm text-gray-500">Tulip capabilities vary by plan, device and Tulip OS version.</p>
+        <p class="mt-4 mb-0 text-sm text-gray-500">Tulip capabilities vary by plan, device and Tulip OS version.</p>
       </div>
     </section>
 
     <section class="tulip-gradient w-full px-6 py-20">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="max-w-3xl">
-          Business applications that <span class="text-indigo-600">complete your Tulip apps</span>.
+          What FlowFuse adds to <span class="text-indigo-600">every Tulip app</span>.
         </h2>
         <p class="mt-4 mb-0 max-w-3xl text-gray-600">
-          FlowFuse engineers work alongside your team to deliver the first application on one line, then leave you a
-          foundation you can run and extend across every plant.
+          Our engineers deliver the first application with your team on one line, and you roll it out to every plant from there.
         </p>
 
-        <div class="mt-20 md:max-w-screen-lg mx-auto">
+        <div class="mt-16 md:max-w-screen-lg mx-auto">
           <div
               v-for="(item, i) in APPLICATIONS"
               :key="item.title"
@@ -256,7 +244,46 @@ useSchemaOrg([
                     aria-hidden="true"
                 />
                 <div class="absolute inset-0 rounded-lg border-2 overflow-hidden bg-white flex items-center" :class="FRAME_VARIANTS[item.variant as keyof typeof FRAME_VARIANTS].border">
+                  <div
+                      v-if="item.exchange"
+                      class="w-full h-full flex flex-col justify-center gap-4 px-3 sm:px-6"
+                      role="img"
+                      aria-label="Diagram: production orders flow from your ERP through FlowFuse into Tulip, and good count, scrap and quality results flow from Tulip back through FlowFuse to your ERP. FlowFuse maps the fields, retries failed sends and records every exchange."
+                  >
+                    <div class="grid grid-cols-[1fr_auto_1.25fr_auto_1fr] items-center gap-1.5 sm:gap-2">
+                      <div class="rounded-md border border-gray-200 bg-gray-50 p-2 sm:p-3 text-center">
+                        <UIcon name="i-heroicons-building-office-2" class="w-7 h-7 text-gray-500" aria-hidden="true" />
+                        <p class="m-0 mt-1 text-sm font-medium text-gray-700">Your ERP</p>
+                        <p class="m-0 text-xs text-gray-500 max-sm:hidden">SAP, Oracle, Dynamics</p>
+                      </div>
+                      <div class="flex flex-col gap-3 text-indigo-500" aria-hidden="true">
+                        <UIcon name="i-heroicons-arrow-long-right" class="w-6 h-6" />
+                        <UIcon name="i-heroicons-arrow-long-left" class="w-6 h-6" />
+                      </div>
+                      <div class="rounded-md border-2 border-indigo-300 bg-indigo-50 p-2 sm:p-3 text-center">
+                        <img src="/images/ff-logo--wordmark--light.svg" alt="" class="h-4 w-auto mx-auto">
+                        <ul class="m-0 mt-2 p-0 list-none text-xs text-gray-600 leading-5 max-sm:hidden">
+                          <li class="m-0">Maps the fields</li>
+                          <li class="m-0">Retries failed sends</li>
+                          <li class="m-0">Records every exchange</li>
+                        </ul>
+                      </div>
+                      <div class="flex flex-col gap-3 text-indigo-500" aria-hidden="true">
+                        <UIcon name="i-heroicons-arrow-long-right" class="w-6 h-6" />
+                        <UIcon name="i-heroicons-arrow-long-left" class="w-6 h-6" />
+                      </div>
+                      <div class="rounded-md border border-gray-200 bg-gray-50 p-2 sm:p-3 text-center">
+                        <img src="/images/mes-logos/tulip-logo.svg" alt="" class="h-5 w-auto mx-auto">
+                        <p class="m-0 mt-2 text-xs text-gray-500">Operator apps</p>
+                      </div>
+                    </div>
+                    <p class="m-0 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-gray-500">
+                      <span><span class="text-indigo-600">&rarr;</span> Production orders</span>
+                      <span><span class="text-indigo-600">&larr;</span> Good count, scrap, quality results</span>
+                    </p>
+                  </div>
                   <img
+                      v-else
                       :src="item.image.src"
                       :alt="item.image.alt"
                       :width="item.image.width"
@@ -287,11 +314,7 @@ useSchemaOrg([
         <h2 class="max-w-3xl">
           Agents for Tulip that <span class="text-indigo-600">do the work</span>, with your approval.
         </h2>
-        <p class="mt-4 mb-0 max-w-3xl text-gray-600">
-          AI in FlowFuse builds and runs the work behind your Tulip apps. Your team decides what goes live, and
-          every change and every agent action is recorded.
-        </p>
-        <ul class="mt-12 mb-0 p-0 list-none grid md:grid-cols-3 gap-6">
+        <ul class="mt-10 mb-0 p-0 list-none grid md:grid-cols-3 gap-6">
           <li v-for="(item, i) in AGENTS" :key="item.title" class="m-0 flex flex-col gap-3 rounded-lg border border-indigo-100 bg-indigo-50/50 p-6">
             <UIcon :name="item.icon" class="w-8 h-8 text-indigo-600" aria-hidden="true" />
             <h3 class="m-0 text-xl font-medium text-gray-700">{{ item.title }}</h3>
@@ -337,21 +360,16 @@ useSchemaOrg([
       </div>
     </section>
 
-    <EnterpriseSecurity />
-
     <section class="w-full px-6 pt-20 pb-10">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="mb-1 text-center md:text-left">Tulip + FlowFuse: <span class="text-indigo-600">FAQs</span></h2>
-        <p class="mt-3 mb-0 text-gray-600 text-center md:text-left">
-          Answers for teams running Tulip who want more from it.
-        </p>
         <Faq :faq="FAQ" />
       </div>
     </section>
 
     <IndustryPageCta
-        heading="Ready to get more from Tulip?"
-        description="Bring one line where Tulip needs data or a system it isn't getting today. We'll bring an engineer and work out the first step together."
+        heading="See what your Tulip apps are missing."
+        description="Bring one line, and we'll bring an engineer. Together we'll find the data and systems your Tulip apps aren't getting yet and build the first connection."
     />
   </div>
 </template>
