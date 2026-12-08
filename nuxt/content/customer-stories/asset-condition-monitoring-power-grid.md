@@ -3,7 +3,7 @@ metaTitle: "Asset Condition Monitoring Across a 7,000 km Power Grid"
 title: How Four Engineers Safely Run Data Pipelines for 1,000+ Sensors on Energinet's 7,000 km Grid
 description: Energinet's four engineers run asset condition monitoring data from 1,000+ grid sensors on FlowFuse, testing every change before it goes live.
 image: /images/stories/energinet.jpg
-date: 2026-12-08
+date: 2026-12-06
 usecase:
   - production-monitoring
 logo:
