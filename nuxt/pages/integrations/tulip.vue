@@ -148,7 +148,7 @@ useSchemaOrg([
             <img src="/images/ff-logo--wordmark--light.svg" alt="FlowFuse" class="h-5 w-auto">
           </p>
           <h1 class="mt-6 text-4xl md:text-5xl font-medium mb-0">
-            Business applications and agents
+            Operational Applications and Industrial Agents
             <span class="text-red-600">for Tulip</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
