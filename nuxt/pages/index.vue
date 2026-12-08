@@ -113,7 +113,7 @@ const METRICS = [
         number: '7,000 km',
         text: 'of national grid monitored around the clock from one governed platform.',
         company: 'Energinet',
-        to: '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/',
+        to: '/customer-stories/asset-condition-monitoring-power-grid/',
     },
 ]
 

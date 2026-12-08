@@ -3,7 +3,7 @@ metaTitle: "How Walter Tools Automated Machine Data Collection Across Five Plant
 title: How Walter Tools Connected Five Plants on One Platform and Scaled 130x With the Same IT Team
 description: Walter Tools replaced five separate systems with FlowFuse for machine data collection across five plants, feeding its MES and SAP with the same IT team.
 image: /images/stories/walter.png
-date: 2025-12-16
+date: 2026-12-02
 usecase:
   - production-monitoring
 logo:
