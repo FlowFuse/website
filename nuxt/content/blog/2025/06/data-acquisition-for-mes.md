@@ -12,7 +12,7 @@ tags:
    - mes
 ---
 
-A [Manufacturing Execution System](/blog/2025/06/what-is-mes/) (MES) is the central control system of a factory. To work properly, it needs a steady stream of real-time data from machines and systems on the factory floor. This data is essential for running operations smoothly. But in most factories, the hardest part is getting this data to the MES.
+A [Manufacturing Execution System](/blog/2025/06/what-is-mes/) (MES) is the central control system of a factory. To work properly, it needs a steady stream of real-time [data from machines](/blog/2026/12/machine-data-collection/) and systems on the factory floor. This data is essential for running operations smoothly. But in most factories, the hardest part is getting this data to the MES.
 
 <!--more-->
 

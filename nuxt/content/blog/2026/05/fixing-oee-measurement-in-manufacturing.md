@@ -111,7 +111,7 @@ The fix is to connect data to action. A recurring failure should trigger a maint
 
 ## What to actually do
 
-- **Get the data from the machines, not the operators.** The PLC already knows when the line stopped, how fast it ran, and how many parts came off. The operator classifies the cause. Everything else falls apart without this. This is the layer [FlowFuse](/) handles, pulling the data straight off the PLC over OPC-UA, Modbus, S7, or EtherNet/IP.
+- **Get the data from the machines, not the operators.** The PLC already knows when the line stopped, how fast it ran, and how many parts came off. The operator classifies the cause. Everything else falls apart without this. This is the layer [FlowFuse](/) handles, pulling the data straight off the PLC over OPC-UA, Modbus, S7, or EtherNet/IP. Our guide to [machine data collection](/blog/2026/12/machine-data-collection/) covers which signals to read and the rules that keep the numbers honest.
 
 - **Write down your definitions.** Make every site calculate the same way before comparing any numbers. Use a hierarchical reason code tree, not free text. Kill the "Other" bucket.
 
