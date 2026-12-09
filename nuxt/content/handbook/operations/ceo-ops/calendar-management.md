@@ -1,5 +1,6 @@
 ---
 title: "Calendar Management"
+navigation: false
 ---
 
 This guide outlines how to manage the CEO’s calendar to ensure clarity,
