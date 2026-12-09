@@ -1,0 +1,147 @@
+---
+title: "Machine Data Collection: Firsthand, Not Hearsay"
+metaTitle: "Machine Data Collection for Accurate Downtime and OEE"
+subtitle: "What to read from each machine, the rules that turn signals into numbers, and how to prove them on one line"
+description: "Machine data collection plants can trust: the signals to read, how to connect every PLC and CNC, and the rules that keep downtime and OEE accurate."
+date: 2026-12-09
+image: /blog/2026/12/images/machine-data-collection.png
+authors: ["sumit-shinde"]
+tags:
+  - posts
+  - flowfuse
+cta:
+  type: demo
+  title: "Count From What Your Machines Saw"
+  description: "Pick one line. Our engineers work with your team to connect the machines, set the rules and build the reason screen, so every report starts from machine data."
+---
+
+Everything you know, you either saw for yourself or heard from someone else. Most plants know their production numbers the second way, from log sheets filled in after the shift and systems that catch only part of what happened. The machine itself saw every stop, every slow cycle and every part.
+
+The gap can be large. One food plant reported about 1% line downtime, yet consultant Jared Spencer's team found its trim line and sealer down 60 to 79% of the time. Its system missed late starts, unconnected machines and short stops. In Spencer's words, the plant ["was not the best-run plant in the company. It was the worst-measured one."](https://buttondown.com/jaredspencer/archive/the-number-said-one-percent-the-floor-said-sixty/)
+
+Machine data collection closes that gap by taking the record from the machine itself. Connecting the machine is only half the job, though. The numbers depend just as much on the rules built on top, and this article covers both, ending with how to test the result on one line.
+
+<!--more-->
+
+## How Production Numbers Turn Into Hearsay
+
+Production reports come down to how long each machine stopped, how fast it ran and how many good parts it made. Paper logs and automated systems both get these wrong, usually in the plant's favor. Short stops are the most common gap. At Volvo Construction Equipment, operators put the minor stoppages on one turning machine at about 320 hours a year, while their overall equipment effectiveness (OEE) system [held about 106](https://ebooks.iospress.nl/doi/10.3233/ATDE220121). Nobody writes up a five-minute jam, and automated systems can miss it too. One was configured to [discard every stop under a minute](https://publications.lib.chalmers.se/records/fulltext/253625/local_253625.pdf).
+
+Slow running and scrap slip through even more often. In [automatic OEE data from 884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), Chalmers researchers found that 80% reported exactly 100% performance, which was simply the system's default. Nine in ten reported 100% quality because no reject count was connected, so their [OEE measured only availability](https://zenodo.org/records/168585/files/Production%20Data%20Analytics%20-%20To%20identify%20productivity%20potentials.pdf).
+
+In every case the machine saw what happened. The report was built on hearsay instead, because the system either never read the machine or read it with the wrong rules.
+
+::cta-image{src="/blog/2026/12/images/machine-data-collection-cta-firsthand.png" alt="Hear it straight from the machine: machine data collection with FlowFuse. Connect any machine, capture every stop, count speed and scrap, and run the same logic at every plant. Book a FlowFuse demo" cta="demo"}
+::
+
+## What the Machine Can Tell You
+
+A firsthand account starts with the right signals. Machine data collection needs five, three from the machine and two from the business systems:
+
+| Signal | Typical source | What it gives you |
+|---|---|---|
+| Machine state | PLC tag, stack light output or current sensor | Run time, downtime, start and end of every stop |
+| Part count | Cycle-complete signal or machine counter | Output and actual cycle time |
+| Rejects | Reject counter, checkweigher or inspection station | First-pass yield |
+| Current order | ERP or MES work order, or an operator scan | Which product each stop and count belongs to |
+| Production schedule | ERP or MES | Planned production time, the base for availability |
+
+Of the five, the schedule is the one most often left out. A machine knows when it is idle but not whether it was meant to run, and planned production time [is usually not known to the machine](https://reference.opcfoundation.org/specs/OPC-40001-1/annex-c). Without the schedule, every night the line sits shut down counts as downtime.
+
+## Getting Every Machine on the Record
+
+To hear from every machine directly, machine data collection has to work with whatever equipment the plant runs:
+
+| Machine | How to get the signal |
+|---|---|
+| Modern PLC | Read existing tags over [OPC UA](/docs/flowfuse-nodes/edge/opcua/), [Siemens S7](/docs/flowfuse-nodes/edge/s7/), [EtherNet/IP](/docs/flowfuse-nodes/edge/cip-suite/) or [Modbus TCP](/docs/flowfuse-nodes/edge/modbus/) |
+| [CNC machine](/blog/2026/11/cnc-machine-monitoring/) | MTConnect, OPC UA, or the control's own interface, such as FOCAS on Fanuc |
+| Older controller with a serial port | Modbus RTU or the controller's own protocol over [RS-232 or RS-485](/blog/2025/07/connect-legacy-equipment-serial-flowfuse/) |
+| No usable interface | A current sensor for running, a stack light tap for faults, a proximity sensor at the outfeed for parts |
+| Not yet instrumented | An operator terminal to record start and stop by hand, a secondhand stopgap until a sensor replaces it |
+
+Picking a method from this table is usually the quick part. Projects slow down over three other issues:
+
+- **Access.** Machine builders often lock their programs, and changing their code can void the warranty. For new equipment, make a read-only tag list part of the purchase specification, with [final payment held until it is delivered](https://www.plctalk.net/forums/threads/proprietary-rights-to-controllers-programming.111920/).
+- **Security.** Reading data blocks on a Siemens S7-1200 or 1500 usually means [turning off optimized block access](https://discourse.nodered.org/t/how-can-i-count-the-running-hours-of-a-machine-plc-s7/61915) and enabling PUT/GET, which [cannot be limited to reads](https://support.industry.siemens.com/forum/CN/en/post/1158149). Agree the network design with the security team before the first connection. A common pattern isolates the machine network, so only the edge device talks to the PLC and data leaves over outbound connections.
+- **Standards that do not work as listed.** A machine listed as supporting a standard may not support it in practice. When NIST connected the machines at Boeing's Auburn plant, it needed [four different methods](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920337).
+
+Connect one machine of each type before planning the rest. Through the [FlowFuse Foundation Partnership](/build-with-us/), our engineers can work through that first round with your team.
+
+## Reading the Machine's Account Correctly
+
+A connected machine gives you raw signals, not production numbers. Five rules turn one into the other:
+
+- **Tie running to parts.** A turning motor does not mean the machine is producing. If no part is counted within a set time, such as twice the ideal cycle time, treat the machine as stopped. Current sensors are easily fooled here: a hydraulic press motor runs whether or not it is pressing, and a CNC spindle can keep turning while cutting air or [during a feed hold](https://www.practicalmachinist.com/forum/threads/spindle-utilization-time.363213/).
+- **Count downtime only when the line is meant to run.** Take that from the production schedule, or from an auto-mode bit until the schedule is connected. Also separate failing from waiting. A filler starved of bottles has not failed, and PackML keeps the two apart with its [Held and Suspended states](https://reference.opcfoundation.org/specs/OPC-30050/full).
+- **Set ideal cycle time from the machine's top speed.** Use the fastest it can run each product, usually the nameplate rate, not last quarter's average. A generous ideal hides speed loss.
+- **Keep the counter in the PLC.** A counter kept in the collection software [restarts from zero](https://discourse.nodered.org/t/how-can-i-count-the-running-hours-of-a-machine-plc-s7/61915) whenever the software restarts. Add a [store-and-forward buffer](/blog/2025/11/store-and-forward-edge-data-buffering/) so readings survive a network outage.
+- **Never overwrite the machine's count.** Record scrap as a separate number, so a correction never changes what the machine saw.
+
+The first two rules, together with the reason threshold covered in the next section, decide how each reading is classified:
+
+```mermaid
+flowchart TD
+    A(Part counted within the set time?<br/><i>such as 2x ideal cycle time</i>) -->|Yes| R[Running]
+    A -->|No| B(Line scheduled to run?<br/><i>schedule or auto-mode bit</i>)
+    B -->|No| N[Not scheduled<br/><i>not downtime</i>]
+    B -->|Yes| C(Starved or blocked?<br/><i>upstream and downstream signals</i>)
+    C -->|Yes| W[Waiting<br/><i>downtime, reason filled in automatically</i>]
+    C -->|No| D(Stop longer than the reason threshold?)
+    D -->|No| S[Short stop<br/><i>downtime, no prompt</i>]
+    D -->|Yes| Q[Stopped<br/><i>downtime, operator asked for a reason</i>]
+    classDef decision fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#312E81;
+    classDef running fill:#ECFDF5,stroke:#10B981,stroke-width:1.5px,color:#065F46;
+    classDef downtime fill:#EEF2FF,stroke:#6366F1,stroke-width:1.5px,color:#312E81;
+    classDef excluded fill:#FFFFFF,stroke:#9CA3AF,stroke-width:1.5px,color:#4B5563,stroke-dasharray:4 3;
+    class A,B,C,D decision;
+    class R running;
+    class W,S,Q downtime;
+    class N excluded;
+```
+
+The rules can tell you that a machine stopped, but not why. Only the operator saw that.
+
+## Asking the Operator Why
+
+In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), almost half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments. Only the operator saw those stops, so the screen that asks for a reason, such as the one in our [downtime logger tutorial](/blog/2026/07/build-downtime-logger/) built with [FlowFuse Dashboard](/platform/dashboard/), decides how good that data is. Operators pick whatever the screen makes easy. At one stamping plant, nearly all downtime was blamed on maintenance, the first item in the list, until the list was reordered and the answers [moved to the new first item](https://www.plctalk.net/forums/threads/logging-s7-fault-messages-with-timestamps-where-does-the-downtime-reason-come-from-at-your-plant.150308/).
+
+![Reason screen built with FlowFuse Dashboard, asking the operator to record a downtime reason and comment for a stopped palletizer](/blog/2026/07/images/ui-table-with-popup.png "A reason screen built with FlowFuse Dashboard")
+
+So ask only where an answer is needed. Record every stop, but prompt only for those longer than a threshold, such as two minutes, and skip the ones the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES. For the rest, keep to about eight reasons that describe what the operator saw, leave out "Other," and use the same codes at every plant, as Cascades does [across more than 70 sites](https://automationworld.com/analytics/article/22288506/oee-as-a-tool-for-continuous-improvement).
+
+How the answers are used matters as much. When a supervisor corrects an entry, keep the operator's original, because the correction is secondhand. Discuss stops by cause and by line, never by operator name. According to Jeffrey Liker, author of *The Toyota Way*, Toyota [does not use the data to rank people](https://www.industryweek.com/operations/quality/article/21963498/is-oee-a-useful-key-performance-indicator). Operators who expect a reason to be held against them stop giving honest ones.
+
+## Seeing It for Yourself on One Line
+
+With the signals, rules and reason screen in place, prove them on one line before they reach a second. Run the log sheet alongside the machine data for two weeks and time every stop by hand for one shift, so you have a firsthand account of your own to check against. Then compare four numbers:
+
+1. **Total downtime:** what the old reports missed.
+2. **Number of stops:** fewer than the stopwatch means the logic or threshold is hiding some.
+3. **Actual against ideal cycle time:** speed loss no log sheet records. Above 100%, the ideal is set wrong.
+4. **Downtime with no reason:** if it is high, fix the reason screen before copying it anywhere.
+
+Expect [reported OEE](/blog/2026/05/fixing-oee-measurement-in-manufacturing/) to fall. Christoph Roser, a professor of production management, sees plants [routinely report 80 to 95%](https://www.allaboutlean.com/fudge-oee/) while, in his experience, most Western processes really run at 40 to 60%. Warn operations before the first report goes out, so they read the drop as a change in how losses are counted rather than a fall in performance.
+
+## Scaling Machine Data Collection to Every Plant
+
+Once one line is proven, deploy the same rules to every plant, so each one counts from what its machines saw. With FlowFuse, every change moves through [development, test and production](/docs/user/devops-pipelines/), then reaches each [edge device](/platform/device-agent/) in a [device group](/docs/user/device-groups/) at once, with a [snapshot](/docs/user/snapshots/) to roll back to.
+
+```mermaid
+flowchart LR
+    A[Proven line<br/><i>rules per machine type</i>] --> B[Snapshot]
+    B --> C[Development]
+    C --> D[Test]
+    D --> E[Production]
+    E --> G1[Plant 1<br/><i>device group</i>]
+    E --> G2[Plant 2<br/><i>device group</i>]
+    E --> G3[Plant N<br/><i>device group</i>]
+    classDef step fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#312E81;
+    classDef plant fill:#EEF2FF,stroke:#6366F1,stroke-width:1.5px,color:#312E81;
+    class A,B,C,D,E step;
+    class G1,G2,G3 plant;
+```
+
+[Walter Tools](/customer-stories/multi-plant-machine-data-collection/) runs machine data collection this way across five production units with a central IT team of seven. To see how teams take one proven line to every plant, join our live webinar, [Make the Fifth Fix Faster than the First](/webinars/2027/horizontal-deployment-in-manufacturing/), on January 26, 2027.
+
+Start with one line and one gateway.
