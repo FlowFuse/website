@@ -5,9 +5,11 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 // integration-node catch-all (as opcua.vue is), so /integrations/tulip never falls into
 // it. Same building blocks as /use-cases/mes/ (gradient bands, comparison table, framed
 // capability rows, Faq, IndustryPageCta).
-// The argument, made early and kept short: Tulip apps are only as good as the data and
-// systems behind them, so running Tulip without FlowFuse leaves value on the line.
+// The argument is FlowFuse's Better Together message applied to Tulip: the plant doesn't
+// need fewer systems, it needs Tulip and the rest to work together. Nothing is torn out,
+// every connection adds to the value of Tulip, and the return starts with the first one.
 // Respect the partner: the gap is always data or work Tulip was never meant to own.
+// Every section ends in a way to book a demo (the page exists to convert campaign traffic).
 //
 // Videos are self-hosted MP4 with sound, so neither autoplays: preload="none" keeps
 // their ~9 MB each off the page until someone presses play.
@@ -15,8 +17,8 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //    (cut.sh): "Hey watermelon" and the email-only "reply MES" ask are removed.
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
-const META_TITLE = 'Tulip + FlowFuse: Business Applications and Agents for Tulip'
-const META_DESCRIPTION = 'FlowFuse connects your Tulip apps to every machine on the line and to your ERP, gives you AI agents that work with your approval, and manages every Tulip Edge device from one place.'
+const META_TITLE = 'Tulip + FlowFuse: Industrial Applications and Agents for Tulip'
+const META_DESCRIPTION = 'Keep Tulip and get more from it. FlowFuse connects your Tulip apps to every machine on the line and to your ERP, with AI agents that work with your approval and engineers who build the first application with you.'
 
 const COMPARISON = [
     {
@@ -96,7 +98,7 @@ const DEMO_STEPS = [
 const FAQ = [
     {
         question: 'Does FlowFuse replace Tulip?',
-        answer: 'No. Tulip stays where your operators work, and FlowFuse supplies what its apps can\'t get on their own: live machine data, your business systems, and the AI agents that work with them.',
+        answer: 'No, nothing is torn out. Tulip stays where your operators work, and FlowFuse connects it to the machines and systems around it, with AI agents that work with them. Every connection adds to the value of the Tulip apps you already have.',
     },
     {
         question: 'Which Tulip devices work with FlowFuse?',
@@ -112,7 +114,11 @@ const FAQ = [
     },
     {
         question: 'What is FlowFuse built on?',
-        answer: 'FlowFuse is built on [Node-RED](/node-red/), the open-source, low-code platform widely used in industrial automation. FlowFuse adds what production use requires: [built-in AI](/ai/), [team collaboration](/docs/user/team/), [version control](/docs/user/snapshots/), [deployment pipelines](/docs/user/devops-pipelines/), [role-based access](/docs/user/role-based-access-control/), [audit logs](/platform/security/), and [management of applications across sites](/product/fleet/).',
+        answer: 'FlowFuse is built on [Node-RED](/node-red/), the open-source, low-code platform that Tulip also runs on its Edge devices. FlowFuse adds what production use requires: [built-in AI](/ai/), [team collaboration](/docs/user/team/), [version control](/docs/user/snapshots/), [deployment pipelines](/docs/user/devops-pipelines/), [role-based access](/docs/user/role-based-access-control/), [audit logs](/platform/security/), and [management of applications across sites](/product/fleet/).',
+    },
+    {
+        question: 'How do we get started?',
+        answer: '[Book a demo](/book-demo/) and tell us about one line. Our engineers work with your team to find the data and systems your Tulip apps aren\'t getting yet, build the first application with you, then help you roll it out to every plant.',
     },
 ]
 
@@ -148,12 +154,13 @@ useSchemaOrg([
             <img src="/images/ff-logo--wordmark--light.svg" alt="FlowFuse" class="h-5 w-auto">
           </p>
           <h1 class="mt-6 text-4xl md:text-5xl font-medium mb-0">
-            Business applications and agents
+            Industrial applications and agents
             <span class="text-red-600">for Tulip</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
-            Tulip apps can only show operators the data that reaches them. FlowFuse connects them to every machine on
-            the line and to your ERP, with AI agents that build and run those connections, so you get the full value of Tulip.
+            Keep Tulip and everything around it. FlowFuse connects your Tulip apps to every machine on the line and to
+            your ERP, with AI agents that build and run those connections, so every connection adds to the value of the
+            Tulip you already own.
           </p>
           <div class="mt-8 flex gap-4 items-center max-md:justify-center flex-wrap">
             <CtaBookDemo variant="highlight" position="hero" />
@@ -183,8 +190,13 @@ useSchemaOrg([
     <section class="w-full px-6 py-20">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="max-w-3xl">
-          Without FlowFuse, your Tulip apps <span class="text-indigo-600">only see part of the plant</span>.
+          Your plant doesn't need fewer systems. It needs Tulip and the rest to work
+          <span class="text-indigo-600">better together</span>.
         </h2>
+        <p class="mt-4 mb-0 max-w-3xl text-gray-600">
+          Tulip apps can only show operators the data that reaches them. Without FlowFuse, machines go unread, orders
+          get re-keyed and Edge devices are set up station by station. FlowFuse closes that gap without tearing anything out.
+        </p>
         <ul class="md:hidden mt-10 mb-0 px-6 py-8 list-none flex flex-col gap-10 rounded-lg border border-gray-200 bg-white">
           <li v-for="row in COMPARISON" :key="row.area" class="m-0">
             <h3 class="m-0 text-xl font-normal text-gray-800">{{ row.area }}</h3>
@@ -217,6 +229,10 @@ useSchemaOrg([
           </table>
         </div>
         <p class="mt-4 mb-0 text-sm text-gray-500">Tulip capabilities vary by plan, device and Tulip OS version.</p>
+        <div class="mt-10 flex flex-col md:flex-row gap-6 md:items-center justify-between rounded-lg bg-indigo-50 px-6 py-6 max-md:text-center">
+          <p class="m-0 text-lg text-gray-700">See what your Tulip apps are missing, and what it takes to connect them.</p>
+          <CtaBookDemo variant="primary" position="comparison" class="shrink-0 max-md:mx-auto" />
+        </div>
       </div>
     </section>
 
@@ -226,7 +242,9 @@ useSchemaOrg([
           What FlowFuse adds to <span class="text-indigo-600">every Tulip app</span>.
         </h2>
         <p class="mt-4 mb-0 max-w-3xl text-gray-600">
-          Our engineers deliver the first application with your team on one line, then help you roll it out to every plant.
+          Our forward-deployed engineers build the first application with your team on one line, so it fits how your
+          plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the
+          end of a migration.
         </p>
 
         <div class="mt-16 md:max-w-screen-lg mx-auto">
@@ -357,6 +375,10 @@ useSchemaOrg([
             <span class="text-sm text-gray-500">{{ step.description }}</span>
           </li>
         </ol>
+        <div class="mt-12 flex flex-col md:flex-row gap-6 md:items-center justify-between rounded-lg border border-indigo-100 bg-white px-6 py-6 max-md:text-center">
+          <p class="m-0 text-lg text-gray-700">Our engineers set this up with your team and build the first application on it.</p>
+          <CtaBookDemo variant="primary" position="demo" class="shrink-0 max-md:mx-auto" />
+        </div>
       </div>
     </section>
 
@@ -368,8 +390,8 @@ useSchemaOrg([
     </section>
 
     <IndustryPageCta
-        heading="See what your Tulip apps are missing."
-        description="Tell us about one line. One of our engineers will work with you to find the data and systems your Tulip apps aren't getting yet, and build the first connection."
+        heading="Get the full value of Tulip."
+        description="Book a demo and tell us about one line. One of our engineers will show you the data and systems your Tulip apps aren't getting yet, and build the first connection with you."
     />
   </div>
 </template>
