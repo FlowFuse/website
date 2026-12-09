@@ -157,7 +157,7 @@ useSchemaOrg([
             <span aria-hidden="true" class="text-lg text-gray-400">+</span>
             <img src="/images/ff-logo--wordmark--light.svg" alt="FlowFuse" class="h-5 w-auto">
           </p>
-          <p class="mt-8 mb-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">Tulip native</p>
+          <p class="mt-8 mb-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">A Tulip-native solution</p>
           <h1 class="mt-2 text-4xl md:text-5xl font-medium mb-0">
             Industrial applications and agents
             <span class="text-red-600">for Tulip</span>
