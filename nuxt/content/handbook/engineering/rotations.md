@@ -14,7 +14,7 @@ Each rotation gets an issue in [`FlowFuse/engineering`](https://github.com/FlowF
 | Dependabot - Application Dependencies | Review and merge Dependabot PRs for application dependencies. See [Dependency Updates](/handbook/engineering/dependency-updates/). |
 | Dependabot - GitHub Actions Dependencies | Review and merge Dependabot PRs for our GitHub Actions workflows. |
 | Community PR Review | Respond to open PRs from contributors outside FlowFuse, so nobody waits without an answer. |
-| Security Rotation | Reply to security reports and triage new issues on the [Security Squirrels board](https://github.com/orgs/FlowFuse/projects/54/views/4). Bring anything worth fixing to sprint planning. See [Security Policy](/handbook/engineering/security/). |
+| Security Rotation | Reply to security reports and triage new issues on the [Security Squirrels board](https://github.com/orgs/FlowFuse/projects/54/views/4). Bring anything worth fixing to sprint planning. |
 
 ## How the issues get created
 
