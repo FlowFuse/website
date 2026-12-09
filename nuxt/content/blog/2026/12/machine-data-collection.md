@@ -12,12 +12,12 @@ tags:
 cta:
   type: demo
   title: "Count From What Your Machines Saw"
-  description: "Pick one line. Our engineers work with your team to connect the machines, set the rules and build the reason screen, so every report starts from machine data."
+  description: "Bring the problem your numbers are hiding. FlowFuse engineers build the solution alongside your team, with data models and deployment patterns you can reuse at every plant."
 ---
 
 Everything you know, you either saw for yourself or heard from someone else. Most plants know their production numbers the second way, from log sheets filled in after the shift and systems that catch only part of what happened. The machine itself saw every stop, every slow cycle and every part.
 
-The gap can be large. One food plant reported about 1% line downtime, yet consultant Jared Spencer's team found its trim line and sealer down 60 to 79% of the time. Its system missed late starts, unconnected machines and short stops. In Spencer's words, the plant ["was not the best-run plant in the company. It was the worst-measured one."](https://buttondown.com/jaredspencer/archive/the-number-said-one-percent-the-floor-said-sixty/)
+The gap can be large. One food plant reported about 1% line downtime, yet consultant Jared Spencer's team found its trim line and sealer down 60 to 79% of the time. The likely causes were ordinary: late starts the clock never caught, a machine nobody tracked, and thresholds set so real stops never registered. In Spencer's words, the plant ["was not the best-run plant in the company. It was the worst-measured one."](https://buttondown.com/jaredspencer/archive/the-number-said-one-percent-the-floor-said-sixty/)
 
 Machine data collection closes that gap by taking the record from the machine itself. Connecting the machine is only half the job, though. The numbers depend just as much on the rules built on top, and this article covers both, ending with how to test the result on one line.
 
@@ -66,7 +66,7 @@ Picking a method from this table is usually the quick part. Projects slow down o
 - **Security.** Reading data blocks on a Siemens S7-1200 or 1500 usually means [turning off optimized block access](https://discourse.nodered.org/t/how-can-i-count-the-running-hours-of-a-machine-plc-s7/61915) and enabling PUT/GET, which [cannot be limited to reads](https://support.industry.siemens.com/forum/CN/en/post/1158149). Agree the network design with the security team before the first connection. A common pattern isolates the machine network, so only the edge device talks to the PLC and data leaves over outbound connections.
 - **Standards that do not work as listed.** A machine listed as supporting a standard may not support it in practice. When NIST connected the machines at Boeing's Auburn plant, it needed [four different methods](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920337).
 
-Connect one machine of each type before planning the rest. Through the [FlowFuse Foundation Partnership](/build-with-us/), our engineers can work through that first round with your team.
+The way through all three is to start small: let the problem you are solving decide which machines come first, and connect one of each type before planning the rest. That is how the [FlowFuse Foundation Partnership](/build-with-us/) works. FlowFuse engineers start from that problem, such as downtime nobody can explain, and build the solution alongside your team, with data models and deployment patterns you can reuse at every plant.
 
 ## Reading the Machine's Account Correctly
 
@@ -108,9 +108,9 @@ In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/rec
 
 ![Reason screen built with FlowFuse Dashboard, asking the operator to record a downtime reason and comment for a stopped palletizer](/blog/2026/07/images/ui-table-with-popup.png "A reason screen built with FlowFuse Dashboard")
 
-So ask only where an answer is needed. Record every stop, but prompt only for those longer than a threshold, such as two minutes, and skip the ones the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES. For the rest, keep to about eight reasons that describe what the operator saw, leave out "Other," and use the same codes at every plant, as Cascades does [across more than 70 sites](https://automationworld.com/analytics/article/22288506/oee-as-a-tool-for-continuous-improvement).
+So ask only where an answer is needed. Record every stop, but prompt only for those longer than a threshold, such as two minutes, and skip the ones the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES. For the rest, keep to about eight reasons that describe what the operator saw, leave out "Other," and use the same codes at every plant. Cascades, with more than 70 mills, has made [standard terms and coding across sites](https://automationworld.com/analytics/article/22288506/oee-as-a-tool-for-continuous-improvement) a priority so it can compare one mill with another.
 
-How the answers are used matters as much. When a supervisor corrects an entry, keep the operator's original, because the correction is secondhand. Discuss stops by cause and by line, never by operator name. According to Jeffrey Liker, author of *The Toyota Way*, Toyota [does not use the data to rank people](https://www.industryweek.com/operations/quality/article/21963498/is-oee-a-useful-key-performance-indicator). Operators who expect a reason to be held against them stop giving honest ones.
+How the answers are used matters as much. When a supervisor corrects an entry, keep the operator's original, because the correction is secondhand. Discuss stops by cause and by line, never by operator name. At Toyota's West Virginia plants, Jeffrey Liker, author of *The Toyota Way*, found that availability data is used for improvement, [never for individual reward or punishment](https://www.industryweek.com/operations/quality/article/21963498/is-oee-a-useful-key-performance-indicator). Operators who expect a reason to be held against them stop giving honest ones.
 
 ## Seeing It for Yourself on One Line
 
