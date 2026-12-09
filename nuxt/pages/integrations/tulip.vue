@@ -11,10 +11,8 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 // Respect the partner: the gap is always data or work Tulip was never meant to own.
 // Every section ends in a way to book a demo (the page exists to convert campaign traffic).
 //
-// Videos are self-hosted MP4 with sound, so neither autoplays: preload="none" keeps
-// their ~9 MB each off the page until someone presses play.
-//  - Hero: the MES Sendspark intro, cut for the web in Docker/tulip-better-together-page
-//    (cut.sh): "Hey watermelon" and the email-only "reply MES" ask are removed.
+// Both videos are on FlowFuse's YouTube channel. The player only loads on click.
+//  - Hero: the MES intro.
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
 const META_TITLE = 'Tulip + FlowFuse: Industrial Applications and Agents for Tulip'
@@ -187,18 +185,12 @@ useSchemaOrg([
           </div>
         </div>
         <div class="overflow-hidden rounded-xl border border-indigo-100 bg-white shadow-2xl">
-          <video
-              class="block w-full h-auto"
+          <LiteYoutube
+              videoid="oQKx0rKMU2o"
+              title="Get more from your MES without replacing it"
               poster="/images/integrations/tulip/flowfuse-mes-intro-poster.webp"
-              width="1920"
-              height="1080"
-              preload="none"
-              controls
-              playsinline
-              aria-label="Video, 53 seconds: FlowFuse works alongside the system you already run, keeping it as the system of record while connecting the machines it can't reach, building apps with AI and rolling them out to every site."
-          >
-            <source src="/images/integrations/tulip/flowfuse-mes-intro.mp4" type="video/mp4">
-          </video>
+              class="!rounded-none"
+          />
         </div>
       </div>
     </section>
@@ -371,18 +363,12 @@ useSchemaOrg([
           Connect a Tulip Edge IO or Edge MC to FlowFuse <span class="text-indigo-600">in four steps</span>.
         </h2>
         <div class="mt-10 overflow-hidden rounded-xl border border-indigo-100 bg-white shadow-xl">
-          <video
-              class="block w-full h-auto"
+          <LiteYoutube
+              videoid="At2U-BGB8y8"
+              title="How to connect a Tulip Edge IO or Edge MC to FlowFuse"
               poster="/images/integrations/tulip/tulip-edge-devices-flowfuse-poster.webp"
-              width="1920"
-              height="1080"
-              preload="none"
-              controls
-              playsinline
-              aria-label="Video, 84 seconds, music only: adding a Tulip Edge IO as a Remote Instance in FlowFuse, opening it from Tulip's Edge Devices page, switching on the FlowFuse module in the device portal and pasting the configuration, then deploying a Node-RED flow that sends filler counts to Tulip with Tulip's machine attribute node."
-          >
-            <source src="/images/integrations/tulip/tulip-edge-devices-flowfuse.mp4" type="video/mp4">
-          </video>
+              class="!rounded-none"
+          />
         </div>
         <ol class="mt-10 mb-0 p-0 list-none grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <li v-for="(step, i) in DEMO_STEPS" :key="step.title" class="m-0 flex flex-col gap-2">
