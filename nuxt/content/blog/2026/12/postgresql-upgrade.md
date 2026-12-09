@@ -138,7 +138,7 @@ Once the backup has completed the following steps need to be completed to upgrad
 
 ### Kubernetes
 
-The Kubernetes upgrade is handled by the helm chart. Using v2.x.x of the helm chart will include an init container to the PostgreSQL subchart that will perform an inplace upgrade at startup (and no-op on subsequent restarts).
+The Kubernetes upgrade is handled by the helm chart. Using v2.100.0 or newer of the helm chart will include an init container to the PostgreSQL subchart that will perform an inplace upgrade at startup (and no-op on subsequent restarts).
 
 The usual Kubernetes [upgrade instructions](https://flowfuse.com/docs/install/kubernetes/#upgrade) should be followed.
 
