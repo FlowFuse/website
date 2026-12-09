@@ -18,7 +18,7 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
 const META_TITLE = 'Tulip + FlowFuse: Industrial Applications and Agents for Tulip'
-const META_DESCRIPTION = 'Keep Tulip and get more from it. FlowFuse connects your Tulip apps to every machine on the line and to your ERP, with AI agents that work with your approval and engineers who build the first application with you.'
+const META_DESCRIPTION = 'FlowFuse is Tulip native. It runs on your Tulip Edge devices and brings machine data, ERP orders and AI agents to your Tulip apps.'
 
 const COMPARISON = [
     {
@@ -97,6 +97,10 @@ const DEMO_STEPS = [
 
 const FAQ = [
     {
+        question: 'What does Tulip native mean?',
+        answer: 'FlowFuse runs on the Tulip Edge devices you already have and sends data to Tulip through Tulip\'s own Node-RED nodes. The data arrives as machine attributes and Tulip Tables, so your operators keep the apps they use today.',
+    },
+    {
         question: 'Does FlowFuse replace Tulip?',
         answer: 'No, nothing is torn out. Tulip stays where your operators work, and FlowFuse connects it to the machines and systems around it, with AI agents that work with them. Every connection adds to the value of the Tulip apps you already have.',
     },
@@ -153,14 +157,14 @@ useSchemaOrg([
             <span aria-hidden="true" class="text-lg text-gray-400">+</span>
             <img src="/images/ff-logo--wordmark--light.svg" alt="FlowFuse" class="h-5 w-auto">
           </p>
-          <h1 class="mt-6 text-4xl md:text-5xl font-medium mb-0">
+          <p class="mt-8 mb-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">Tulip native</p>
+          <h1 class="mt-2 text-4xl md:text-5xl font-medium mb-0">
             Industrial applications and agents
             <span class="text-red-600">for Tulip</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
-            Keep Tulip and everything around it. FlowFuse connects your Tulip apps to every machine on the line and to
-            your ERP, with AI agents that build and run those connections, so every connection adds to the value of the
-            Tulip you already own.
+            FlowFuse runs on the Tulip Edge devices you already have. It brings machine data and ERP orders into your
+            Tulip apps, with AI agents that build and run the connections and engineers who deliver the first one with you.
           </p>
           <div class="mt-8 flex gap-4 items-center max-md:justify-center flex-wrap">
             <CtaBookDemo variant="highlight" position="hero" />
