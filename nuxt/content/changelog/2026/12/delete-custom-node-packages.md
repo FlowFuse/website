@@ -1,7 +1,7 @@
 ---
 title: Delete Custom Node packages from the Team Library
 description: Team owners can now remove packages from their team's Custom Node catalog without using the npm CLI
-date: 2026-12-17 12:00:00
+date: 2026-12-09 12:00:00
 release: "3.4"
 authors: ["serban-costin"]
 tags:
