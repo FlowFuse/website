@@ -145,7 +145,7 @@ The usual Kubernetes [upgrade instructions](https://flowfuse.com/docs/install/ku
 
 ## Restore from Backup
 
-Should there be a problem the following instauctions can be used to revert to the previous FlowFuse version and PostgreSQL v14.
+Should there be a problem the following instructions can be used to populate the PostgreSQL v16 database from the backup.
 
 ### Docker
 
