@@ -11,8 +11,8 @@ tags:
   - flowfuse
 cta:
   type: demo
-  title: "Count From What Your Machines Saw"
-  description: "Bring the problem your numbers are hiding. FlowFuse engineers build the solution alongside your team, with data models and deployment patterns you can reuse at every plant."
+  title: "Run Your Plant on Firsthand Data"
+  description: "Stop making decisions on hearsay. FlowFuse engineers work with your team to solve your toughest production problem with data straight from your machines."
 structuredData:
   faq:
     - question: "Does reading machine data mean changing the PLC program?"
@@ -25,23 +25,32 @@ structuredData:
       answer: "Wherever it is used. FlowFuse sends the same machine data to the MES, ERP, a historian or database, and line dashboards. Walter Tools routes it to its MES, SAP, InfluxDB, shop floor dashboards and an energy management system."
     - question: "How do you scale machine data collection across plants?"
       answer: "Prove one standard on one line, then deploy that same application to every plant, changing only site settings such as IP addresses. With FlowFuse, one team tests each update once and rolls it out to every plant from one place."
+tldr:
+  - "Most production numbers are hearsay: log sheets and partly connected systems miss short stops, slow running and scrap."
+  - "Machine data collection reads five signals: state, part count and rejects from the machine, plus the order and schedule from ERP or MES. Any machine can be connected. Locked programs and security settings are what slow projects down."
+  - "Rules turn signals into numbers: count running only when parts come off, count downtime only when the line was meant to run, and ask operators why only for longer stops."
+  - "Prove it on one line for two weeks, expect reported OEE to fall, then roll it out to every plant."
 ---
 
-Everything you know, you either saw for yourself or heard from someone else. Most plants know their production numbers the second way, from log sheets filled in after the shift and systems that catch only part of what happened. The machine itself saw every stop, every slow cycle and every part.
+Everything you know is either firsthand or hearsay, and hearsay is rightly trusted less. Most plants know their production numbers as hearsay, from log sheets and systems that catch only part of what happened. The one witness present for every shift is the machine.
 
-The gap can be large. One food plant reported about 1% line downtime, yet consultant Jared Spencer's team found its trim line and sealer down 60 to 79% of the time. The likely causes were ordinary: late starts the clock never caught, a machine nobody tracked, and thresholds set so real stops never registered. In Spencer's words, the plant ["was not the best-run plant in the company. It was the worst-measured one."](https://buttondown.com/jaredspencer/archive/the-number-said-one-percent-the-floor-said-sixty/)
+The gap can be large. One food plant reported about 1% line downtime. When consultant Jared Spencer's team [spent two days watching the lines](https://buttondown.com/jaredspencer/archive/the-number-said-one-percent-the-floor-said-sixty/), they found the trim line and sealer down 60 to 79% of the time. The report was hearsay. The two days on the floor were firsthand, but no team can watch every line on every shift. The machine can.
 
-Machine data collection closes that gap by reading state, counts and rejects straight from the PLCs, CNCs and sensors, so the record comes from the machine itself. Connecting the machine is only half the job, though. The numbers depend just as much on the rules built on top, and this article covers both, ending with how to test the result on one line.
+Machine data collection closes that gap by reading state, counts and rejects straight from the PLCs, CNCs and sensors. Connecting the machines is only half the job, though. The rules built on top matter just as much, and this article covers both.
 
 <!--more-->
 
 ## How Production Numbers Turn Into Hearsay
 
-Production reports come down to how long each machine stopped, how fast it ran and how many good parts it made. Paper logs and automated systems both get these wrong, usually in the plant's favor. Short stops are the most common gap. At Volvo Construction Equipment, operators put the minor stoppages on one turning machine at about 320 hours a year, while their overall equipment effectiveness (OEE) system [held about 106](https://ebooks.iospress.nl/doi/10.3233/ATDE220121). Nobody writes up a five-minute jam, and automated systems can miss it too. One was configured to [discard every stop under a minute](https://publications.lib.chalmers.se/records/fulltext/253625/local_253625.pdf).
+Every production report comes down to three numbers: how long each machine stopped, how fast it ran and how many good parts it made. Those numbers turn into hearsay in two ways, and both usually flatter the plant.
 
-Slow running and scrap slip through even more often. In [automatic OEE data from 884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), Chalmers researchers found that 80% reported exactly 100% performance, the system's default value. Nine in ten reported 100% quality because reject counts were not available, so their [OEE measured only availability](https://zenodo.org/records/168585/files/Production%20Data%20Analytics%20-%20To%20identify%20productivity%20potentials.pdf).
+The first is a person writing them down. Log sheets are filled in after the shift, from memory, and nobody writes up a five-minute jam.
 
-In every case the machine saw what happened. The report was built on hearsay instead, because the system either never read the machine or read it with the wrong rules.
+The second is a system that reads the machine only in part, or with the wrong rules. At Volvo Construction Equipment, the operators' own rough estimate of short stops on one turning machine was about 320 hours a year, [three times the 106](https://ebooks.iospress.nl/doi/10.3233/ATDE220121) the overall equipment effectiveness (OEE) system recorded. Some systems drop short stops on purpose: one [filtered out every stop under a minute](https://publications.lib.chalmers.se/records/fulltext/253625/local_253625.pdf).
+
+Speed and scrap are missed even more often. In [automatic OEE data from 884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), Chalmers researchers found that almost 80% of the machines showed exactly 100% performance, the system's default value. Nine in ten showed 100% quality because reject counts were not available. The researchers asked whether these plants were [measuring OEE at all, or just availability](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf).
+
+Either way, the machine saw what happened, and the report recorded less.
 
 ::cta-image{src="/blog/2026/12/images/machine-data-collection-cta-firsthand.png" alt="Hear it straight from the machine: machine data collection with FlowFuse. Connect any machine, capture every stop, count speed and scrap, and run the same logic at every plant. Book a FlowFuse demo" cta="demo"}
 ::
@@ -114,17 +123,24 @@ flowchart TD
     class N excluded;
 ```
 
-The rules can tell you that a machine stopped, but not why. Only the operator saw that.
+The rules can tell you that a machine stopped, but not always why. For most stops, only the operator saw that.
 
-## Asking the Operator Why
+## Getting the Operator's Account of Why
 
-In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), more than half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments. Only the operator saw those stops, so the screen that asks for a reason, such as the one in our [downtime logger tutorial](/blog/2026/07/build-downtime-logger/) built with [FlowFuse Dashboard](/platform/dashboard/), decides how good that data is. Operators pick whatever the screen makes easy. At one stamping plant, nearly all downtime was blamed on maintenance, the first item in the list, until the list was reordered and the answers [moved to the new first item](https://www.plctalk.net/forums/threads/logging-s7-fault-messages-with-timestamps-where-does-the-downtime-reason-come-from-at-your-plant.150308/).
+That makes the operator's account the piece most plant data is missing. In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), more than half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments. The machines recorded those stops. Usually, only the people running them could say what caused them.
+
+Ask them at the stop, on a screen at the machine rather than a log sheet at the end of the shift, such as the one in our [downtime logger tutorial](/blog/2026/07/build-downtime-logger/) built with [FlowFuse Dashboard](/platform/dashboard/).
 
 ![Reason screen built with FlowFuse Dashboard, asking the operator to record a downtime reason and comment for a stopped palletizer](/blog/2026/07/images/ui-table-with-popup.png "A reason screen built with FlowFuse Dashboard")
 
-So ask only where an answer is needed. Record every stop, but prompt only for those longer than a threshold, such as two minutes, and skip the ones the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES. For the rest, keep to about eight reasons that describe what the operator saw, leave out "Other," and use the same codes at every plant. Cascades, with more than 70 mills, has made [standard terms and coding across sites](https://automationworld.com/analytics/article/22288506/oee-as-a-tool-for-continuous-improvement) a priority so it can compare one mill with another.
+The screen shapes the answer. At one stamping plant, nearly all downtime was blamed on maintenance, the first item on the list, until the list was reordered and the answers [moved to the new first item](https://www.plctalk.net/forums/threads/logging-s7-fault-messages-with-timestamps-where-does-the-downtime-reason-come-from-at-your-plant.150308/). Four rules keep the question fair:
 
-How the answers are used matters as much. When a supervisor corrects an entry, keep the operator's original, because the correction is secondhand. Discuss stops by cause and by line, never by operator name. At Toyota's West Virginia plants, Jeffrey Liker, author of *The Toyota Way*, found that availability data is used for improvement, [never for individual reward or punishment](https://www.industryweek.com/operations/quality/article/21963498/is-oee-a-useful-key-performance-indicator). Operators who expect a reason to be held against them stop giving honest ones.
+- **Ask only when needed.** Prompt only for stops longer than a threshold, such as two minutes, and skip those the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES.
+- **Give no reason a head start.** Leave nothing pre-selected, and group reasons by part of the machine so none sits on top just for being first. If one reason suddenly takes most of the downtime, the screen may be choosing it, not the operator.
+- **Keep the list short.** About eight reasons that describe what the operator saw, with no "Other."
+- **Use the same codes at every plant.** Cascades, with more than 70 mills, has made [standard coding across sites](https://automationworld.com/analytics/article/22288506/oee-as-a-tool-for-continuous-improvement) a priority so it can compare one mill with another.
+
+Then keep the account firsthand. If a supervisor corrects an entry, keep the operator's original, because the correction is secondhand. Discuss stops by cause and line, never by operator name. At Toyota's West Virginia plants, Jeffrey Liker, author of *The Toyota Way*, found that availability data is used for improvement, [never for individual reward or punishment](https://www.industryweek.com/operations/quality/article/21963498/is-oee-a-useful-key-performance-indicator). Operators who expect blame stop giving honest reasons.
 
 ## Seeing It for Yourself on One Line
 
@@ -157,5 +173,3 @@ flowchart LR
 ```
 
 [Walter Tools](/customer-stories/multi-plant-machine-data-collection/) runs machine data collection this way across five production units with a central IT team of seven. To see how teams take one proven line to every plant, join our live webinar, [Make the Fifth Fix Faster than the First](/webinars/2027/horizontal-deployment-in-manufacturing/), on January 26, 2027.
-
-Start with one line and one gateway.
