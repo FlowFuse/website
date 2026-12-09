@@ -191,9 +191,10 @@ export default defineContentConfig({
                 logo: z.string().nullable().optional(),
                 usecase: z.array(z.string()).optional(),
                 subtitle: z.string().optional(),
+                // Optional: a story without a form shows no "Download Case Study" block.
                 hubspot: z.object({
                     formId: z.string(),
-                }),
+                }).optional(),
                 // Story frontmatter writes "structuredData:" directly, unlike the blog and
                 // webinars, whose files still say "meta:" and go through the rewrite hook in
                 // nuxt.config.ts. The name matters either way: `meta` is reserved by

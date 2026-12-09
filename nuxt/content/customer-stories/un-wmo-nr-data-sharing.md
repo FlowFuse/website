@@ -38,4 +38,4 @@ In the pilot phase, the Global Broker is handling more than 45,000 messages over
 
 The implementation of the Global Broker has undergone continued development and improvements. The source code has also been made available under an open source license on [Github](https://github.com/golfvert/WIS2-GlobalBroker-Redundancy) so it can be a reference implementation on how to implement the [Global Broker technical specification](https://community.wmo.int/en/WIS2_Technical_Specification_Guidance). 
 
-Node-RED has proven to be a platform easy to use, quick to get results and reliable for running high performance applications. [Energinet has found the same reliability](/customer-stories/energinet-streamlining-critical-infrastructure-data-management/), using FlowFuse to govern real-time data pipelines across Denmark's national grid infrastructure.
+Node-RED has proven to be a platform easy to use, quick to get results and reliable for running high performance applications. [Energinet has found the same reliability](/customer-stories/asset-condition-monitoring-power-grid/), using FlowFuse to govern real-time data pipelines across Denmark's national grid infrastructure.

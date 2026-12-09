@@ -50,24 +50,9 @@ When a customer requires FlowFuse's professional services, this is the
 
 ## Partnership agreement
 
-For partners who primarily identify potential opportunities and introduce
-FlowFuse to new clients, we offer a referral partnership program. In this model,
-once a referral is made and acknowledged, FlowFuse takes the lead in managing
-the sales cycle and the ongoing customer relationship, compensating the partner
-for the successful referral. For the contract this is considered a "Direct"
-customer for the partnership agreement.
+For partners who primarily identify potential opportunities and introduce FlowFuse to new clients, we offer a referral partnership program. Once a referral is made and acknowledged, FlowFuse leads the sales cycle, contracts with and invoices the customer directly, and pays the partner a referral fee under the [referral agreement](https://docs.google.com/document/d/1hlmu75o-QG6OsSoBG60v6c0uUMUi98Mz).
 
-Furthermore, Value-Added Resellers (VARs) and System Integrators (SIs) are
-crucial to our ecosystem. These partners often integrate FlowFuse into broader
-solutions and deployment projects for their clients. They serve as the primary
-support contact for the end-user, backed by FlowFuse's expertise for escalated
-support issues, managing the commercial transaction with the end customer. For
-the partnership agreement, these are considered "Indirect" customers, to which
-VARs and SIs might sublicense FlowFuse to.
-
-The partnership agreement is provided to the counter party through the Account
-Executive. They can share our
-[standard referral agreement](https://docs.google.com/document/d/1hlmu75o-QG6OsSoBG60v6c0uUMUi98Mz).
+Value-Added Resellers (VARs) and System Integrators (SIs) integrate FlowFuse into broader solutions and deployment projects for their clients, and serve as the primary support contact for the end user, backed by FlowFuse for escalated support. When reselling, the partner contracts with the end customer and buys Enterprise subscriptions from FlowFuse at a discount under the [Reseller Agreement](https://docs.google.com/document/d/1O9n33wL-AIpTkmRNCwFIB46Gf3_wFmoc2iNGs0M4ri8/edit?tab=t.0). The discount depends on whether the deal is Direct (Partner Sourced) or Indirect (Co-Sell). See [Channel Partners](https://flowfuse.com/handbook/sales/partnerships/channel-partners/) for partner discounts and invoicing.
 
 ## Non-disclosure agreement (NDA)
 

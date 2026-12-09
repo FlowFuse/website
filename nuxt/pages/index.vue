@@ -106,14 +106,14 @@ const METRICS = [
         number: '1 → 130+',
         text: 'instances across every site, run by the IT team that started with one.',
         company: 'Walter',
-        to: '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/',
+        to: '/customer-stories/multi-plant-machine-data-collection/',
     },
     {
         kind: 'Coverage',
         number: '7,000 km',
         text: 'of national grid monitored around the clock from one governed platform.',
         company: 'Energinet',
-        to: '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/',
+        to: '/customer-stories/asset-condition-monitoring-power-grid/',
     },
 ]
 
@@ -145,6 +145,8 @@ useSeoMeta({
     ogDescription: 'FlowFuse delivers proven solutions to critical manufacturing problems using the equipment you already run. Our software, reusable patterns, and engineers get the first one live, and every site after starts from that foundation.',
     keywords: 'Industrial Solutions, Node-RED, Industrial Applications, IIoT, Multi-site Manufacturing, Edge, Industrial Automation, Industry 4.0',
     ogUrl: 'https://flowfuse.com/',
+    ogImage: 'https://flowfuse.com/images/og-social-tile.jpg',
+    twitterCard: 'summary_large_image',
     twitterSite: '@FlowFuseinc',
 })
 useSchemaOrg([
