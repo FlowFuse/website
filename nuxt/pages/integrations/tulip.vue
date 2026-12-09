@@ -18,13 +18,18 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
 const META_TITLE = 'Tulip + FlowFuse: Industrial Applications and Agents for Tulip'
-const META_DESCRIPTION = 'FlowFuse is Tulip native. It runs on your Tulip Edge devices and brings machine data, ERP orders and AI agents to your Tulip apps.'
+const META_DESCRIPTION = 'Get data from every machine into your Tulip apps and update every Tulip Edge device from one place. FlowFuse is Tulip native and runs on devices you own.'
 
 const COMPARISON = [
     {
         area: 'Machine data',
         alone: 'The machines its connectors and Edge devices reach',
         together: 'Every PLC on the line, older machines included, [live in every app](/integrations/)',
+    },
+    {
+        area: 'Edge devices',
+        alone: 'Changed one device at a time',
+        together: 'One update pushed to [every Tulip Edge device](/use-cases/remote-device-management/), with rollback and an audit log',
     },
     {
         area: 'Business systems',
@@ -35,11 +40,6 @@ const COMPARISON = [
         area: 'AI',
         alone: 'AI features inside the operator apps',
         together: '[Agents](/ai/) that build and run the integrations behind the apps, with your approval',
-    },
-    {
-        area: 'Edge devices',
-        alone: 'Set up and changed station by station',
-        together: 'Every Tulip Edge device [managed from one place](/use-cases/remote-device-management/), with rollback and an audit log',
     },
 ]
 
@@ -52,21 +52,21 @@ const APPLICATIONS = [
         link: { to: '/integrations/', label: 'Browse integrations' },
     },
     {
+        title: 'Manage every Tulip Edge device from one place',
+        description: 'Changing a flow no longer means going to each station. Push one update to every Edge IO and Edge MC device, see which ones are online, and roll back a bad change.',
+        image: { src: '/images/integrations/tulip/tulip-edge-fleet.webp', alt: 'FlowFuse Remote Instances list filtered to Edge IO: six Tulip Edge IO devices for the filler, capper, labeler, case packer and QC lab lines, all online in Fleet Mode', width: 1800, height: 957 },
+        variant: 'red',
+        link: { to: '/use-cases/remote-device-management/', label: 'Learn about remote device management' },
+    },
+    {
         title: 'Connect Tulip to your ERP',
         description: 'Production orders reach Tulip before the shift starts, and what the line made, scrapped and checked goes back out as it happens. FlowFuse maps the fields, retries failed sends and keeps a record of every exchange.',
         // Drawn in the template (the `exchange` panel) rather than a picture: no existing
         // image shows ERP and Tulip together, and markup stays sharp at any width.
         image: { src: '', alt: '', width: 1800, height: 957 },
         exchange: true,
-        variant: 'red',
-        link: { to: '/use-cases/mes/', label: 'See how FlowFuse works alongside your MES' },
-    },
-    {
-        title: 'Manage every Tulip Edge device from one place',
-        description: 'Connect Tulip Edge IO and Edge MC devices from the Tulip device portal, then see which are online, roll back a bad change and push the same flow to every station.',
-        image: { src: '/images/integrations/tulip/tulip-edge-fleet.webp', alt: 'FlowFuse Remote Instances list filtered to Edge IO: six Tulip Edge IO devices for the filler, capper, labeler, case packer and QC lab lines, all online in Fleet Mode', width: 1800, height: 957 },
         variant: 'indigo',
-        link: { to: '/use-cases/remote-device-management/', label: 'Learn about remote device management' },
+        link: { to: '/use-cases/mes/', label: 'See how FlowFuse works alongside your MES' },
     },
 ]
 
@@ -105,6 +105,10 @@ const FAQ = [
         answer: 'No, nothing is torn out. Tulip stays where your operators work, and FlowFuse connects it to the machines and systems around it, with AI agents that work with them. Every connection adds to the value of the Tulip apps you already have.',
     },
     {
+        question: 'Tulip already runs Node-RED. What does FlowFuse add?',
+        answer: 'Tulip puts Node-RED on each Edge device, and FlowFuse manages all of those devices together. You can [push one update to a group of devices](/docs/user/device-groups/), roll back a bad change and see who changed what. FlowFuse also connects the machines and systems Tulip doesn\'t reach on its own.',
+    },
+    {
         question: 'Which Tulip devices work with FlowFuse?',
         answer: 'Tulip Edge IO and Edge MC devices on Tulip OS 57 or later have a FlowFuse module in their device portal. Switch it on, paste the configuration from FlowFuse, and the device shows up in your Remote Instances list. You can also run FlowFuse on your own gateways and servers next to Tulip.',
     },
@@ -115,6 +119,14 @@ const FAQ = [
     {
         question: 'How do AI agents work with Tulip data?',
         answer: '[FlowFuse Expert](/ai/) builds and changes the flows that feed Tulip, and a person approves every change before it goes live. You can also connect the agents your company already uses, such as Microsoft Copilot, ChatGPT or Claude. Agents reach only the teams you allow, and every action is logged.',
+    },
+    {
+        question: 'Can we test changes before they reach production?',
+        answer: 'Yes. [DevOps pipelines](/docs/user/devops-pipelines/) move a change from development to production, and [snapshots](/docs/user/snapshots/) let you roll it back. [Role-based access](/docs/user/role-based-access-control/) sets who can change each application, so one plant\'s team can\'t change another plant\'s flows.',
+    },
+    {
+        question: 'Where does our production data go?',
+        answer: 'Flows on your Edge devices run on your own network, so machine data goes only where those flows send it, such as Tulip or your own database. FlowFuse Cloud keeps your flows and settings in the EU, and your devices reach it through outbound connections. You can also [host FlowFuse yourself](/docs/install/). Our [security statement](/platform/security/) has the details.',
     },
     {
         question: 'What is FlowFuse built on?',
@@ -157,14 +169,14 @@ useSchemaOrg([
             <span aria-hidden="true" class="text-lg text-gray-400">+</span>
             <img src="/images/ff-logo--wordmark--light.svg" alt="FlowFuse" class="h-5 w-auto">
           </p>
-          <p class="mt-8 mb-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">A Tulip-native solution</p>
+          <p class="mt-8 mb-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">FlowFuse is Tulip native</p>
           <h1 class="mt-2 text-4xl md:text-5xl font-medium mb-0">
             Industrial applications and agents
             <span class="text-red-600">for Tulip</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
-            FlowFuse runs on the Tulip Edge devices you already have. It brings machine data and ERP orders into your
-            Tulip apps, with AI agents that build and run the connections and engineers who deliver the first one with you.
+            Get data from every machine into your Tulip apps, and update every Tulip Edge device from one place. FlowFuse
+            runs on the devices you already have, and our engineers build the first application with you.
           </p>
           <div class="mt-8 flex gap-4 items-center max-md:justify-center flex-wrap">
             <CtaBookDemo variant="highlight" position="hero" />
@@ -199,7 +211,7 @@ useSchemaOrg([
         </h2>
         <p class="mt-4 mb-0 max-w-3xl text-gray-600">
           Tulip apps can only show operators the data that reaches them. Without FlowFuse, machines go unread, orders
-          get re-keyed and Edge devices are set up station by station. FlowFuse closes that gap without tearing anything out.
+          get re-keyed and Edge devices are changed one at a time. FlowFuse closes that gap without tearing anything out.
         </p>
         <ul class="md:hidden mt-10 mb-0 px-6 py-8 list-none flex flex-col gap-10 rounded-lg border border-gray-200 bg-white">
           <li v-for="row in COMPARISON" :key="row.area" class="m-0">
