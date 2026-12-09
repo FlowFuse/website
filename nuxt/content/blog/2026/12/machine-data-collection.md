@@ -127,7 +127,7 @@ The rules can tell you that a machine stopped, but not always why. For most stop
 
 ## Getting the Operator's Account of Why
 
-That makes the operator's account the piece most plant data is missing. In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), more than half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments. The machines recorded those stops. Usually, only the people running them could say what caused them.
+That makes the operator's account the piece most plant data is missing. In the same [Chalmers data](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), more than half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments.
 
 Ask them at the stop, on a screen at the machine rather than a log sheet at the end of the shift, such as the one in our [downtime logger tutorial](/blog/2026/07/build-downtime-logger/) built with [FlowFuse Dashboard](/platform/dashboard/).
 
@@ -135,7 +135,7 @@ Ask them at the stop, on a screen at the machine rather than a log sheet at the 
 
 The screen shapes the answer. At one stamping plant, nearly all downtime was blamed on maintenance, the first item on the list, until the list was reordered and the answers [moved to the new first item](https://www.plctalk.net/forums/threads/logging-s7-fault-messages-with-timestamps-where-does-the-downtime-reason-come-from-at-your-plant.150308/). Four rules keep the question fair:
 
-- **Ask only when needed.** Prompt only for stops longer than a threshold, such as two minutes, and skip those the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES.
+- **Ask only when needed.** Prompt for stops longer than a threshold, such as two minutes, and skip those the signals already explain, such as no order scheduled or a starved machine. FlowFuse customer Walter Tools fills those in from machine signals and its MES.
 - **Give no reason a head start.** Leave nothing pre-selected, and group reasons by part of the machine so none sits on top just for being first. If one reason suddenly takes most of the downtime, the screen may be choosing it, not the operator.
 - **Keep the list short.** About eight reasons that describe what the operator saw, with no "Other."
 - **Use the same codes at every plant.** Cascades, with more than 70 mills, has made [standard coding across sites](https://automationworld.com/analytics/article/22288506/oee-as-a-tool-for-continuous-improvement) a priority so it can compare one mill with another.
@@ -155,7 +155,7 @@ Expect [reported OEE](/blog/2026/05/fixing-oee-measurement-in-manufacturing/) to
 
 ## Scaling Machine Data Collection to Every Plant
 
-Once one line is proven, deploy the same rules to every plant, so each one counts from what its machines saw. With FlowFuse, every change moves through [development, test and production](/docs/user/devops-pipelines/), then reaches each [edge device](/platform/device-agent/) in a [device group](/docs/user/device-groups/) at once, with a [snapshot](/docs/user/snapshots/) to roll back to.
+Once one line is proven, deploy the same rules to every plant. With FlowFuse, every change moves through [development, test and production](/docs/user/devops-pipelines/), then reaches each [edge device](/platform/device-agent/) in a [device group](/docs/user/device-groups/) at once, with a [snapshot](/docs/user/snapshots/) to roll back to.
 
 ```mermaid
 flowchart LR
@@ -172,4 +172,4 @@ flowchart LR
     class G1,G2,G3 plant;
 ```
 
-[Walter Tools](/customer-stories/multi-plant-machine-data-collection/) runs machine data collection this way across five production units with a central IT team of seven. To see how teams take one proven line to every plant, join our live webinar, [Make the Fifth Fix Faster than the First](/webinars/2027/horizontal-deployment-in-manufacturing/), on January 26, 2027.
+[Walter Tools](/customer-stories/multi-plant-machine-data-collection/) runs machine data collection this way across five production units with a central IT team of seven. To see how other manufacturers do it, join our live webinar, [Make the Fifth Fix Faster than the First](/webinars/2027/horizontal-deployment-in-manufacturing/), on January 26, 2027.
