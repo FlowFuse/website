@@ -205,10 +205,10 @@ as evidenced by a PO or signed quote, is the sole determinant.
 1. If Professional Services are included, inform the PS team of deal.
 1. Add customer to onboarding stage in the CSM tracking document.
 1. Set up the meeting structure via the handover call, document customer goals, use case and administration tasks.
-1. Esmé Wieringa reviews the **Closed Won request**. She verifies the signed
+1. The **Deal Desk Assignee** reviews the **Closed Won request** and verifies the signed
    quote or qualifying PO, any required agreements and the HubSpot booking
-   details. If something is missing, she follows up with the deal owner
-   on the Asana Request. Once the requirements are met, she moves the deal
+   details. If something is missing, the assignee follows up with the deal owner
+   on the Asana Request. Once the requirements are met, the assignee moves the deal
    to **[7] Closed Won** in HubSpot.
 1. Check if a new renewal deal is automatically generated under the correct terms and closing date.
 1. Add the following to the deal: 
@@ -226,15 +226,15 @@ as evidenced by a PO or signed quote, is the sole determinant.
 3. If there is a deadline, set **Deal Desk decision needed by** and explain what depends on that date.
 4. Select the category in **Submit to Deal Desk** and save. HubSpot creates a **Request** in the [Asana Deal Desk project](https://app.asana.com/1/1213818720452348/project/1214490466632690/list/1214506809165449) with a link back to the deal.
 
-The HubSpot deal owner is the **Requester**. The **Assignee** owns the review. Use the Asana Request to answer questions, track status and record the decision.
+The HubSpot deal owner is the **Requester**. Asana routes each request by category. The person listed in the **Assignee** field is the **Deal Desk Assignee** and owns the review. Use the Asana Request to answer questions, track status and record the decision.
 
-| Submit to Deal Desk | When to use it and what to include | Assignee |
-| --- | --- | --- |
-| Legal Review | For contract review, link the draft agreement or redlines, identify the clauses that need a decision and name the customer's legal contact. | Michael Davis |
-| Closed Won request | When the deal is ready to book, verify the booking fields and file the documents listed in the [AE closing checklist](#steps-for-the-ae-to-complete). Link the signed quote or a PO that references the quote, plus any signed custom agreement. Leave the deal in **[6] Procurement** for review. | Esmé Wieringa |
-| Pricing approval | Before quoting a discount or non-standard commercial terms, give the list price, proposed price or terms, and the business reason for the exception. | Michael Davis |
-| New Feature request | Describe what the customer needs to accomplish, the gap in the product today, any workaround and whether the gap blocks the deal. | Michael Davis |
-| Other | For another deal-specific decision, describe what you need from Deal Desk and link the relevant background. | Michael Davis |
+| Submit to Deal Desk | When to use it and what to include |
+| --- | --- |
+| Legal Review | For contract review, link the draft agreement or redlines, identify the clauses that need a decision and name the customer's legal contact. |
+| Closed Won request | When the deal is ready to book, verify the booking fields and file the documents listed in the [AE closing checklist](#steps-for-the-ae-to-complete). Link the signed quote or a PO that references the quote, plus any signed custom agreement. Leave the deal in **[6] Procurement** for review. |
+| Pricing approval | Before quoting a discount or non-standard commercial terms, give the list price, proposed price or terms, and the business reason for the exception. |
+| New Feature request | Describe what the customer needs to accomplish, the gap in the product today, any workaround and whether the gap blocks the deal. |
+| Other | For another deal-specific decision, describe what you need from Deal Desk and link the relevant background. |
 
 ### Overview of the Flow
 
