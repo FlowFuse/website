@@ -13,13 +13,25 @@ cta:
   type: demo
   title: "Count From What Your Machines Saw"
   description: "Bring the problem your numbers are hiding. FlowFuse engineers build the solution alongside your team, with data models and deployment patterns you can reuse at every plant."
+structuredData:
+  faq:
+    - question: "Does reading machine data mean changing the PLC program?"
+      answer: "Usually not. FlowFuse reads existing tags over [OPC UA](/docs/flowfuse-nodes/edge/opcua/), [Siemens S7](/docs/flowfuse-nodes/edge/s7/), [EtherNet/IP](/docs/flowfuse-nodes/edge/cip-suite/) or [Modbus](/docs/flowfuse-nodes/edge/modbus/) without touching the logic. The exception is Siemens S7-1200 and 1500 data blocks, which need optimized block access turned off and PUT/GET enabled."
+    - question: "What if the machine builder has locked the program?"
+      answer: "Read whatever the controller already exposes, such as OPC UA nodes or Modbus registers. If it exposes nothing, add external sensors: a current sensor for running, a stack light tap for faults and a proximity sensor for parts. Neither touches the builder's code."
+    - question: "What do you need on the line to collect machine data?"
+      answer: "An edge device on the machine network, such as an industrial PC or gateway running Linux or Windows, with the [FlowFuse device agent](/docs/device-agent/install/overview/) installed. It reads the nearby PLCs and sends the data out, so no other system needs direct access to the machines."
+    - question: "Where does the data go once it is collected?"
+      answer: "Wherever it is used. FlowFuse sends the same machine data to the MES, ERP, a historian or database, and line dashboards. Walter Tools routes it to its MES, SAP, InfluxDB, shop floor dashboards and an energy management system."
+    - question: "How do you scale machine data collection across plants?"
+      answer: "Prove one standard on one line, then deploy that same application to every plant, changing only site settings such as IP addresses. With FlowFuse, one team tests each update once and rolls it out to every plant from one place."
 ---
 
 Everything you know, you either saw for yourself or heard from someone else. Most plants know their production numbers the second way, from log sheets filled in after the shift and systems that catch only part of what happened. The machine itself saw every stop, every slow cycle and every part.
 
 The gap can be large. One food plant reported about 1% line downtime, yet consultant Jared Spencer's team found its trim line and sealer down 60 to 79% of the time. The likely causes were ordinary: late starts the clock never caught, a machine nobody tracked, and thresholds set so real stops never registered. In Spencer's words, the plant ["was not the best-run plant in the company. It was the worst-measured one."](https://buttondown.com/jaredspencer/archive/the-number-said-one-percent-the-floor-said-sixty/)
 
-Machine data collection closes that gap by taking the record from the machine itself. Connecting the machine is only half the job, though. The numbers depend just as much on the rules built on top, and this article covers both, ending with how to test the result on one line.
+Machine data collection closes that gap by reading state, counts and rejects straight from the PLCs, CNCs and sensors, so the record comes from the machine itself. Connecting the machine is only half the job, though. The numbers depend just as much on the rules built on top, and this article covers both, ending with how to test the result on one line.
 
 <!--more-->
 
@@ -27,7 +39,7 @@ Machine data collection closes that gap by taking the record from the machine it
 
 Production reports come down to how long each machine stopped, how fast it ran and how many good parts it made. Paper logs and automated systems both get these wrong, usually in the plant's favor. Short stops are the most common gap. At Volvo Construction Equipment, operators put the minor stoppages on one turning machine at about 320 hours a year, while their overall equipment effectiveness (OEE) system [held about 106](https://ebooks.iospress.nl/doi/10.3233/ATDE220121). Nobody writes up a five-minute jam, and automated systems can miss it too. One was configured to [discard every stop under a minute](https://publications.lib.chalmers.se/records/fulltext/253625/local_253625.pdf).
 
-Slow running and scrap slip through even more often. In [automatic OEE data from 884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), Chalmers researchers found that 80% reported exactly 100% performance, which was simply the system's default. Nine in ten reported 100% quality because no reject count was connected, so their [OEE measured only availability](https://zenodo.org/records/168585/files/Production%20Data%20Analytics%20-%20To%20identify%20productivity%20potentials.pdf).
+Slow running and scrap slip through even more often. In [automatic OEE data from 884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), Chalmers researchers found that 80% reported exactly 100% performance, the system's default value. Nine in ten reported 100% quality because reject counts were not available, so their [OEE measured only availability](https://zenodo.org/records/168585/files/Production%20Data%20Analytics%20-%20To%20identify%20productivity%20potentials.pdf).
 
 In every case the machine saw what happened. The report was built on hearsay instead, because the system either never read the machine or read it with the wrong rules.
 
@@ -64,9 +76,11 @@ Picking a method from this table is usually the quick part. Projects slow down o
 
 - **Access.** Machine builders often lock their programs, and changing their code can void the warranty. For new equipment, make a read-only tag list part of the purchase specification, with [final payment held until it is delivered](https://www.plctalk.net/forums/threads/proprietary-rights-to-controllers-programming.111920/).
 - **Security.** Reading data blocks on a Siemens S7-1200 or 1500 usually means [turning off optimized block access](https://discourse.nodered.org/t/how-can-i-count-the-running-hours-of-a-machine-plc-s7/61915) and enabling PUT/GET, which [cannot be limited to reads](https://support.industry.siemens.com/forum/CN/en/post/1158149). Agree the network design with the security team before the first connection. A common pattern isolates the machine network, so only the edge device talks to the PLC and data leaves over outbound connections.
-- **Standards that do not work as listed.** A machine listed as supporting a standard may not support it in practice. When NIST connected the machines at Boeing's Auburn plant, it needed [four different methods](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920337).
+- **Standards that do not work as listed.** A machine listed as supporting a standard may not support it in practice. When NIST connected the machines at Boeing's Auburn plant, it needed [five different setups](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=920337).
 
 The way through all three is to start small: let the problem you are solving decide which machines come first, and connect one of each type before planning the rest. That is how the [FlowFuse Foundation Partnership](/build-with-us/) works. FlowFuse engineers start from that problem, such as downtime nobody can explain, and build the solution alongside your team, with data models and deployment patterns you can reuse at every plant.
+
+To start on your own, [install the FlowFuse device agent](/docs/device-agent/install/overview/) on an edge device next to the machines and connect them with the nodes in our [integrations catalog](/integrations/). FlowFuse is built on Node-RED, so if your team is new to it, the free [Node-RED Fundamentals course](https://node-red-academy.learnworlds.com/course/node-red-getting-started) covers the basics.
 
 ## Reading the Machine's Account Correctly
 
@@ -78,18 +92,18 @@ A connected machine gives you raw signals, not production numbers. Five rules tu
 - **Keep the counter in the PLC.** A counter kept in the collection software [restarts from zero](https://discourse.nodered.org/t/how-can-i-count-the-running-hours-of-a-machine-plc-s7/61915) whenever the software restarts. Add a [store-and-forward buffer](/blog/2025/11/store-and-forward-edge-data-buffering/) so readings survive a network outage.
 - **Never overwrite the machine's count.** Record scrap as a separate number, so a correction never changes what the machine saw.
 
-The first two rules, together with the reason threshold covered in the next section, decide how each reading is classified:
+Put the first two rules together with the reason threshold from the next section, and every minute of machine time goes through the same four checks:
 
 ```mermaid
 flowchart TD
-    A(Part counted within the set time?<br/><i>such as 2x ideal cycle time</i>) -->|Yes| R[Running]
-    A -->|No| B(Line scheduled to run?<br/><i>schedule or auto-mode bit</i>)
-    B -->|No| N[Not scheduled<br/><i>not downtime</i>]
-    B -->|Yes| C(Starved or blocked?<br/><i>upstream and downstream signals</i>)
+    A{Was the line<br/>meant to run?} -->|No| N[Not counted<br/><i>no order scheduled</i>]
+    A -->|Yes| B{Is it making parts?}
+    B -->|Yes| R[Running]
+    B -->|No| C{Waiting on<br/>another machine?}
     C -->|Yes| W[Waiting<br/><i>downtime, reason filled in automatically</i>]
-    C -->|No| D(Stop longer than the reason threshold?)
-    D -->|No| S[Short stop<br/><i>downtime, no prompt</i>]
-    D -->|Yes| Q[Stopped<br/><i>downtime, operator asked for a reason</i>]
+    C -->|No| D{Stopped longer<br/>than 2 minutes?}
+    D -->|No| S[Short stop<br/><i>downtime, no question asked</i>]
+    D -->|Yes| Q[Stop<br/><i>downtime, operator asked why</i>]
     classDef decision fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#312E81;
     classDef running fill:#ECFDF5,stroke:#10B981,stroke-width:1.5px,color:#065F46;
     classDef downtime fill:#EEF2FF,stroke:#6366F1,stroke-width:1.5px,color:#312E81;
@@ -104,7 +118,7 @@ The rules can tell you that a machine stopped, but not why. Only the operator sa
 
 ## Asking the Operator Why
 
-In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), almost half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments. Only the operator saw those stops, so the screen that asks for a reason, such as the one in our [downtime logger tutorial](/blog/2026/07/build-downtime-logger/) built with [FlowFuse Dashboard](/platform/dashboard/), decides how good that data is. Operators pick whatever the screen makes easy. At one stamping plant, nearly all downtime was blamed on maintenance, the first item in the list, until the list was reordered and the answers [moved to the new first item](https://www.plctalk.net/forums/threads/logging-s7-fault-messages-with-timestamps-where-does-the-downtime-reason-come-from-at-your-plant.150308/).
+In the Chalmers study of [884 machines](https://publications.lib.chalmers.se/records/fulltext/246913/local_246913.pdf), more than half of the recorded losses had no usable cause, and about 90% of the rest came from operator work such as setups, measurements and adjustments. Only the operator saw those stops, so the screen that asks for a reason, such as the one in our [downtime logger tutorial](/blog/2026/07/build-downtime-logger/) built with [FlowFuse Dashboard](/platform/dashboard/), decides how good that data is. Operators pick whatever the screen makes easy. At one stamping plant, nearly all downtime was blamed on maintenance, the first item in the list, until the list was reordered and the answers [moved to the new first item](https://www.plctalk.net/forums/threads/logging-s7-fault-messages-with-timestamps-where-does-the-downtime-reason-come-from-at-your-plant.150308/).
 
 ![Reason screen built with FlowFuse Dashboard, asking the operator to record a downtime reason and comment for a stopped palletizer](/blog/2026/07/images/ui-table-with-popup.png "A reason screen built with FlowFuse Dashboard")
 
