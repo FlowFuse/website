@@ -48,7 +48,7 @@ Walter Tools' production units compete with other Sandvik plants on productivity
 
 ## Why Five Connectivity Systems Still Left Walter Tools Without Machine Data
 
-For years, each production unit handled machine data collection its own way. The Black Forest unit built its own system, Münsingen ran another, and across the company that added up to five separate systems for connectivity and dashboards. Some units had none, so the MES couldn't say how long their machines ran, when they stopped or why, and Walter Tools had no fair way to compare units.
+For years, each production unit handled [machine data collection](/blog/2026/12/machine-data-collection/) its own way. The Black Forest unit built its own system, Münsingen ran another, and across the company that added up to five separate systems for connectivity and dashboards. Some units had none, so the MES couldn't say how long their machines ran, when they stopped or why, and Walter Tools had no fair way to compare units.
 
 In 2020, Walter Tools moved production IT into central IT, and all five systems came with it. Each needed its own interface to the MES, and maintaining them took the time the team needed to connect the units that still had nothing.
 
