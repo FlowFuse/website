@@ -170,8 +170,9 @@ as evidenced by a PO or signed quote, is the sole determinant.
    - Set up meeting agenda
    - Introduce CSM and Technical contact
    - Finalize outstanding action points
-1. Move the deal to `Closing` in HubSpots Deal overview, update the close date
-   to when the customer committed to purchasing.
+1. Set the HubSpot close date to the date the customer committed to purchase.
+   Leave the deal in **[6] Procurement** and submit a **Closed Won request**
+   with the [Deal Desk card](#submit-a-request-from-hubspot).
 1. Send the CSM a direct message on slack with the following information:
    - Company Name
    - Key Champion
@@ -204,7 +205,11 @@ as evidenced by a PO or signed quote, is the sole determinant.
 1. If Professional Services are included, inform the PS team of deal.
 1. Add customer to onboarding stage in the CSM tracking document.
 1. Set up the meeting structure via the handover call, document customer goals, use case and administration tasks.
-1. Move the deal to `Closed Won` stage.
+1. The **Deal Desk Assignee** reviews the **Closed Won request** and verifies the signed
+   quote or qualifying PO, any required agreements and the HubSpot booking
+   details. If something is missing, the assignee follows up with the deal owner
+   on the Asana Request. Once the requirements are met, the assignee moves the deal
+   to **[7] Closed Won** in HubSpot.
 1. Check if a new renewal deal is automatically generated under the correct terms and closing date.
 1. Add the following to the deal: 
 - Hosting Environment
@@ -213,28 +218,29 @@ as evidenced by a PO or signed quote, is the sole determinant.
 - Renewal Date
  
 ## Deal Approval Process (Deal Desk)
-To ensure consistency and efficiency in our deal cycles, all proposals must follow the established Deal Desk workflow. This process covers the end-to-end journey from initial proposal creation through security review and final legal/contract execution.
 
-### Asana Deal Desk Tasks
+### Submit a request from HubSpot
 
-Any deal that requires **legal review**, **pricing/discount approval**, or other operational hand-offs must have a task created in the [Deal Desk Asana project](https://app.asana.com/read-only/Deal-Desk/1213818720452348/35b84534fdbe0d38d02d16cf84565538/list). To create a task, submit your request through this [form](https://form.asana.com/?k=hUrD0SJEka-BxHZ5qXAcxQ&d=1213818720452348).
+1. Open the deal in HubSpot and find the **Deal Desk** card in the left sidebar.
+2. In **Deal Desk request details**, state the decision you need and link the supporting documents. Include the relevant customer contacts, deal terms and context the reviewer needs.
+3. If there is a deadline, set **Deal Desk decision needed by** and explain what depends on that date.
+4. Select the category in **Submit to Deal Desk** and save. HubSpot creates a **Request** in the [Asana Deal Desk project](https://app.asana.com/1/1213818720452348/project/1214490466632690/list/1214506809165449) with a link back to the deal.
 
-When creating a task, include the following context so reviewers can act without needing to chase down background:
+The HubSpot deal owner is the **Requester**. Asana routes each request by category. The person listed in the **Assignee** field is the **Deal Desk Assignee** and owns the review. Use the Asana Request to answer questions, track status and record the decision.
 
-- **Deal / company name** — the customer or prospect this deal is for.
-- **Counter-party contacts** — names, titles, and email addresses of the people involved from the customer side (e.g. economic buyer, legal contact, procurement).
-- **Deal summary** — ARR, contract length, and any non-standard terms being requested.
-- **What is needed** — be explicit: legal redline review, discount approval, MSA exception, etc.
-- **Deadline / urgency** — when a decision is needed and why.
-- **Link to HubSpot deal** — so reviewers can access the full deal record.
-
-Creating a task ensures nothing gets lost in Slack threads and gives the CEO, Legal, and Finance a single place to review, comment, and approve.
+| Submit to Deal Desk | When to use it and what to include |
+| --- | --- |
+| Legal Review | For contract review, link the draft agreement or redlines, identify the clauses that need a decision and name the customer's legal contact. |
+| Closed Won request | When the deal is ready to book, verify the booking fields and file the documents listed in the [AE closing checklist](#steps-for-the-ae-to-complete). Link the signed quote or a PO that references the quote, plus any signed custom agreement. Leave the deal in **[6] Procurement** for review. |
+| Pricing approval | Before quoting a discount or non-standard commercial terms, give the list price, proposed price or terms, and the business reason for the exception. |
+| New Feature request | Describe what the customer needs to accomplish, the gap in the product today, any workaround and whether the gap blocks the deal. |
+| Other | For another deal-specific decision, describe what you need from Deal Desk and link the relevant background. |
 
 ### Overview of the Flow
 
 #### Proposal Stage
 
-Sales reps create proposals and determine if the deal structure (discounts, terms, payment schedules) is standard. Non-standard deals are routed to the CEO via Slack for approval, **and an Asana task must be opened in the Deal Desk project** (see above).
+The AE checks the discount, contract term and payment schedule against standard terms. For a non-standard proposal, submit a **Pricing approval** request from HubSpot and get the CEO’s approval before sharing the proposal with the customer.
 
 ```mermaid
 graph TD
@@ -245,7 +251,7 @@ graph TD
     DealCriteria["Is there a discount?
                 Is the term > 1 year?
                 Payment terms > Net 30<br />"]
-    CEO["Route to CEO for Slack approval"]
+    CEO["Submit Pricing approval to the CEO via HubSpot"]
     Security["<b>Go to Security Process</b>"]
 
     %% Connections
@@ -315,7 +321,9 @@ flowchart TD
 This stage handles the Master Subscription Agreement (MSA).
 Depending on whether the customer accepts our standard MSA or requests minor/major
 redlines, the contract is routed to Legal (Scale) and/or the CEO for cost and term
-approval before final signature. **Any deal entering this stage requires an Asana task in the Deal Desk project** with full counter-party context (see [Asana Deal Desk Tasks](#asana-deal-desk-tasks) above).
+approval before final signature. When a deal enters this stage, submit a
+**Legal Review** request using the [Deal Desk card](#submit-a-request-from-hubspot).
+Include the customer’s contact details and link the version of the agreement under review.
 
 ```mermaid
 flowchart TD

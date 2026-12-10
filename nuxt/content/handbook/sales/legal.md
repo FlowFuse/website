@@ -27,7 +27,7 @@ For self-managed licenses FlowFuse has a standard
 When a customer sends over their Standard terms before signing the subscription
 agreement, we have a
 [standard response overview](https://docs.google.com/document/d/1US_eixmRtzzFHybl3l9woP0isrwvK2_t7nPXoKYiuq4/edit?tab=t.0#heading=h.w8522tz1d0cr).
-Any redline or non-standard MSA review must have a task in the [Deal Desk Asana project](https://app.asana.com/read-only/Deal-Desk/1213818720452348/35b84534fdbe0d38d02d16cf84565538/list) — see the [Deal Desk process](/handbook/sales/engagements/#asana-deal-desk-tasks) for required context.
+For redlines or a non-standard MSA, [submit a Legal Review request from HubSpot](/handbook/sales/engagements/#submit-a-request-from-hubspot). Link the agreement and identify the clauses that need review.
 
 Signed subscription agreements and quotes/P.O.'s must be stored in the Google Drive folders listed in the [Closing a deal](/handbook/sales/engagements/#closing-a-deal) section.
 
@@ -52,7 +52,12 @@ When a customer requires FlowFuse's professional services, this is the
 
 For partners who primarily identify potential opportunities and introduce FlowFuse to new clients, we offer a referral partnership program. Once a referral is made and acknowledged, FlowFuse leads the sales cycle, contracts with and invoices the customer directly, and pays the partner a referral fee under the [referral agreement](https://docs.google.com/document/d/1hlmu75o-QG6OsSoBG60v6c0uUMUi98Mz).
 
-Value-Added Resellers (VARs) and System Integrators (SIs) integrate FlowFuse into broader solutions and deployment projects for their clients, and serve as the primary support contact for the end user, backed by FlowFuse for escalated support. When reselling, the partner contracts with the end customer and buys Enterprise subscriptions from FlowFuse at a discount under the [Reseller Agreement](https://docs.google.com/document/d/1O9n33wL-AIpTkmRNCwFIB46Gf3_wFmoc2iNGs0M4ri8/edit?tab=t.0). The discount depends on whether the deal is Direct (Partner Sourced) or Indirect (Co-Sell). See [Channel Partners](https://flowfuse.com/handbook/sales/partnerships/channel-partners/) for partner discounts and invoicing.
+Value-Added Resellers (VARs) and System Integrators (SIs) integrate FlowFuse into broader solutions and deployment projects for their clients, and serve as the primary support contact for the end user, backed by FlowFuse for escalated support. They work with us under the [Reseller Agreement](https://docs.google.com/document/d/1O9n33wL-AIpTkmRNCwFIB46Gf3_wFmoc2iNGs0M4ri8/edit?tab=t.0), for Enterprise subscriptions only, in two ways:
+
+- **Partner Resale:** the partner buys the subscription from FlowFuse at a 15% discount off the net price, and contracts with and invoices the end customer.
+- **Partner-Sourced Direct Sale:** the partner sources and registers an opportunity that FlowFuse sells, contracts and invoices directly, and the partner earns a 20% commission on the net price.
+
+See [Channel Partners](https://flowfuse.com/handbook/sales/partnerships/channel-partners/) for partner compensation, invoicing and commission payments.
 
 ## Non-disclosure agreement (NDA)
 
