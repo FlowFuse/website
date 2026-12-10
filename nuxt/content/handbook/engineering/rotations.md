@@ -4,7 +4,7 @@ title: "Rotations"
 
 # Engineering Rotations
 
-Some work never finishes. Support tickets, Dependabot PRs and community contributions keep arriving, whatever else is in the sprint. We rotate that work through the team so it always has an owner.
+Some work never finishes. Support tickets, Dependabot PRs, and community contributions keep arriving, whatever else is in the sprint. We rotate that work through the team so it always has an owner, and so that owning it is everyone's job.
 
 Each rotation gets an issue in [`FlowFuse/engineering`](https://github.com/FlowFuse/engineering/issues) every sprint. We assign an owner to each one during [sprint planning](/handbook/engineering/project-management/#sprint-planning-friday).
 
@@ -16,6 +16,6 @@ Each rotation gets an issue in [`FlowFuse/engineering`](https://github.com/FlowF
 | Community PR Review | Respond to open PRs from contributors outside FlowFuse, so nobody waits without an answer. |
 | Security Rotation | Reply to security reports and triage new issues on the [Security Squirrels board](https://github.com/orgs/FlowFuse/projects/54/views/4). Bring anything worth fixing to sprint planning. |
 
-## How the issues get created
+## Issue automation
 
 A GitHub workflow in `FlowFuse/engineering` opens next sprint's rotation issues on sprint planning day and closes the current ones. To change a rotation's checklist, edit its template in [`.github/templates`](https://github.com/FlowFuse/engineering/tree/main/.github/templates).

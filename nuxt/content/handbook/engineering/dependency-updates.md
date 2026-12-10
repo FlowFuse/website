@@ -12,19 +12,19 @@ Dependabot opens pull requests as soon as new versions ship. Left alone, those P
 
 ## Ownership
 
-The triage rotation is owned by the engineering team. One engineer takes the slot each week, works through the open Dependabot PRs across our repositories, and hands off at the end of the week. Budget around 30 minutes — anything that does not fit in that slot gets escalated rather than rushed.
+The engineering team owns the triage rotation. One engineer takes the slot each week, works through the open Dependabot PRs across our repositories, and hands off at the end of the week. Budget around 30 minutes, and escalate anything that does not fit in that slot rather than rushing it.
 
 ## Weekly process
 
 Work through Dependabot PRs in this order:
 
-1. Check the "Security & Quality" tab for each repository, the "Vulnerabilities" tab will list outstanding dependencies with CVEs by priority order. Please review these first and see if Dependabot can be prompted to create a fix or if there may be a manual approach.
-2. **Wait at least 12 hours after a version is published before merging.** Compromised or broken releases are usually flagged within that window. Merging immediately after publish removes that safety margin.
+1. **Clear the vulnerabilities first.** Open the "Security & Quality" tab for each repository. The "Vulnerabilities" tab lists outstanding dependencies with CVEs in priority order. Review these first and check whether Dependabot can produce a fix or whether the upgrade needs a manual approach.
+2. **Wait at least 12 hours after a version ships before merging.** Problems with a release usually surface within that window. Merging immediately after publish gives up that safety margin.
 3. **Check for an active npm advisory or breach report on the package.** Look at the package's npm page and the GitHub advisory database before approving. If anything is open against that version, hold the PR until it clears.
 4. **Read the release notes for each bump.** Confirm there are no breaking changes that affect how we use the package. Patch and minor bumps still occasionally ship behavior changes worth knowing about.
 5. **Merge the safe, small bumps first.** Patch and minor updates with a contained diff and clean release notes go in early. Leave anything with an unusually large diff for closer review.
-6. **CI must pass before merging — no exceptions.** A red build on a dependency PR is the signal that something needs investigation, not a bypass.
-7. **Check all repositories.** - Dependabot is active in all our repositiories. 
+6. **CI must pass before merging, no exceptions.** A red build on a dependency PR is the signal that something needs investigation, not a bypass.
+7. **Check every repository.** Dependabot runs across all of our repositories.
 
 ## Major version bumps
 
@@ -52,16 +52,16 @@ Dependabot rebases its PRs automatically when conflicts appear, but stops doing 
 
 Dependabot exposes a [list of commands](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-pull-request-comment-commands) in the collapsed comment at the bottom of every PR. Use these to refresh stuck branches:
 
-- `@dependabot rebase` — rebase the branch on the latest target. This is the right call for ordinary lockfile conflicts.
-- `@dependabot recreate` — rebuild the PR from scratch, overwriting any edits made to the branch. Use this when the PR has been hand-edited and you want Dependabot to take it back over, or when rebase has not produced a clean branch.
-- `@dependabot merge` — auto-merge once CI passes. Safe to comment preemptively as long as the checks above have been done.
+- `@dependabot rebase` rebases the branch on the latest target. This is the right call for ordinary lockfile conflicts.
+- `@dependabot recreate` rebuilds the PR from scratch and overwrites any edits you made to the branch. Use this when someone has hand-edited the PR and you want Dependabot to take it back over, or when a rebase leaves the branch unclean.
+- `@dependabot merge` auto-merges once CI passes. Comment it preemptively as long as you have run the checks above.
 
-If Dependabot replies that it cannot rebase, the branch has usually been hand-edited and Dependabot will not force-push over your commits. In that case:
+If Dependabot replies that it cannot rebase, someone has usually hand-edited the branch, and Dependabot will not force-push over those commits. In that case:
 
-1. If you want Dependabot to keep managing the branch, mark your hand-edited commits with `[dependabot skip]` or `[skip dependabot]` in the commit message. Dependabot will then rebase and force-push over them as needed.
-2. Otherwise, treat the PR as a normal branch — pull it down locally, resolve the conflict by hand, and push the fix back up.
+1. If you want Dependabot to keep managing the branch, mark your hand-edited commits with `[dependabot skip]` or `[skip dependabot]` in the commit message. Dependabot then rebases and force-pushes over them as needed.
+2. Otherwise, treat the PR as a normal branch. Pull it down locally, resolve the conflict by hand, and push the fix back up.
 3. If the hand-edited changes are no longer needed, close the PR and let Dependabot open a fresh one.
-4. Do not delete commits from the Dependabot branch without recording why in the PR — the next person triaging needs to understand what changed.
+4. Do not delete commits from the Dependabot branch without recording why in the PR. The next person triaging needs to understand what changed.
 
 ## When in doubt
 
