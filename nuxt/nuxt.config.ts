@@ -502,6 +502,7 @@ export default defineNuxtConfig({
                     '/privacy-policy',
                     '/integrations',
                     '/integrations/opcua',
+                    '/integrations/tulip-connector',
                     '/pricing',
                     '/resources/roi-calculator',
                     '/product',
