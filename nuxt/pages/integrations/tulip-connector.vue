@@ -2,7 +2,7 @@
 import { faqAnswerText } from '../../lib/faq-answer.mjs'
 
 // Tulip + FlowFuse "better together" page. A static route beside the [...id].vue
-// integration-node catch-all (as opcua.vue is), so /integrations/tulip never falls into
+// integration-node catch-all (as opcua.vue is), so /integrations/tulip-connector never falls into
 // it. Same building blocks as /use-cases/mes/ (gradient bands, comparison table, framed
 // capability rows, Faq, IndustryPageCta).
 // The argument is FlowFuse's Better Together message applied to Tulip: the plant doesn't
@@ -15,13 +15,13 @@ import { faqAnswerText } from '../../lib/faq-answer.mjs'
 //  - Hero: the MES intro.
 //  - Bottom: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
-const META_TITLE = 'Tulip + FlowFuse: Industrial Applications and Agents for Tulip'
-const META_DESCRIPTION = 'Get data from every machine into your Tulip apps and update every Tulip Edge device from one place. FlowFuse is Tulip native and runs on devices you own.'
+const META_TITLE = 'Tulip Connector for Machines, ERP and Edge Devices | FlowFuse'
+const META_DESCRIPTION = 'The Tulip connector for every PLC, your ERP and every Tulip Edge device. FlowFuse goes beyond Tulip\'s built-in connectors and runs on devices you own.'
 
 const COMPARISON = [
     {
         area: 'Machine data',
-        alone: 'The machines its connectors and Edge devices reach',
+        alone: 'The machines Tulip\'s connectors and Edge devices reach',
         together: 'Every PLC on the line, older machines included, [live in every app](/integrations/)',
     },
     {
@@ -45,7 +45,7 @@ const APPLICATIONS = [
     {
         title: 'Give every Tulip app live machine data',
         description: 'FlowFuse reads every PLC and machine on the line, older ones included, and writes counts, states and alarms into Tulip with Tulip\'s own Node-RED nodes. Operators no longer have to type counts in by hand.',
-        image: { src: '/images/integrations/tulip/node-red-tulip-machine-attribute.webp', alt: 'FlowFuse Node-RED editor on a Tulip Edge IO: a Filler PLC counts node feeds a good count function and Tulip\'s machine attribute node, with the debug panel showing new counts every second after a successful deploy', width: 1800, height: 957 },
+        image: { src: '/images/integrations/tulip/node-red-tulip-machine-attribute.webp', alt: 'Tulip connector in FlowFuse on a Tulip Edge IO: a Filler PLC counts node feeds a good count function and Tulip\'s machine attribute node, with the debug panel showing new counts every second after a successful deploy', width: 1800, height: 957 },
         variant: 'indigo',
         link: { to: '/integrations/', label: 'Browse integrations' },
     },
@@ -95,8 +95,16 @@ const DEMO_STEPS = [
 
 const FAQ = [
     {
+        question: 'What is a Tulip connector?',
+        answer: 'A Tulip connector links Tulip apps to another system. Tulip\'s built-in connectors call HTTP APIs and SQL databases when an app needs data, and its Edge devices read some machines directly. FlowFuse is a Tulip connector for everything around that: every PLC on the line, your ERP and every Tulip Edge device, managed from one place.',
+    },
+    {
+        question: 'How is FlowFuse different from Tulip\'s built-in connectors?',
+        answer: 'Tulip\'s built-in connectors are set up one at a time, and each one runs when an app calls it. FlowFuse runs continuously next to your machines: it reads PLCs and older equipment, cleans and labels the data, and writes it into Tulip as machine attributes and Tulip Tables. It also keeps ERP orders and results in sync, retries failed sends, and pushes one update to every Tulip Edge device. The two work together, and you keep the connectors you already have.',
+    },
+    {
         question: 'What does Tulip native mean?',
-        answer: 'FlowFuse runs on the Tulip Edge devices you already have and sends data to Tulip through Tulip\'s own Node-RED nodes. The data arrives as machine attributes and Tulip Tables, so your operators keep the apps they use today.',
+        answer: 'FlowFuse runs on the Tulip Edge devices you already have and sends data to Tulip through Tulip\'s own [Node-RED](/node-red/) nodes. The data arrives as machine attributes and Tulip Tables, so your operators keep the apps they use today.',
     },
     {
         question: 'Does FlowFuse replace Tulip?',
@@ -104,36 +112,52 @@ const FAQ = [
     },
     {
         question: 'Tulip already runs Node-RED. What does FlowFuse add?',
-        answer: 'Tulip puts Node-RED on each Edge device, and FlowFuse manages all of those devices together. You can [push one update to a group of devices](/docs/user/device-groups/), roll back a bad change and see who changed what. FlowFuse also connects the machines and systems Tulip doesn\'t reach on its own.',
+        answer: 'Tulip puts Node-RED on each Edge device, and FlowFuse manages all of those devices together. You can [push one update to a group of devices](/docs/user/device-groups/), roll back a bad change with [snapshots](/docs/user/snapshots/), test it first in a [DevOps pipeline](/docs/user/devops-pipelines/), and see who changed what. FlowFuse also connects the machines and systems Tulip doesn\'t reach on its own.',
     },
     {
         question: 'Which Tulip devices work with FlowFuse?',
-        answer: 'Tulip Edge IO and Edge MC devices on Tulip OS 57 or later have a FlowFuse module in their device portal. Switch it on, paste the configuration from FlowFuse, and the device shows up in your Remote Instances list. You can also run FlowFuse on your own gateways and servers next to Tulip.',
-    },
-    {
-        question: 'How does data get from FlowFuse into Tulip?',
-        answer: 'Through Tulip\'s own Node-RED nodes, which write machine attributes and work with Tulip Tables, or through Tulip\'s APIs. Either way the data is cleaned and labelled in FlowFuse first, so it arrives in the shape your apps expect.',
+        answer: 'Tulip Edge IO and Edge MC devices on Tulip OS 57 or later have a FlowFuse module in their device portal. Switch it on, paste the configuration from FlowFuse, and the device shows up in your Remote Instances list. Tulip lists the Edge IO as a FlowFuse Certified Device, and its own guide, [Edge Devices and FlowFuse](https://support.tulip.co/docs/edge-devices-and-flowfuse), walks through the same setup. You can also run FlowFuse on your own gateways and servers next to Tulip.',
     },
     {
         question: 'How do AI agents work with Tulip data?',
         answer: '[FlowFuse Expert](/ai/) builds and changes the flows that feed Tulip, and a person approves every change before it goes live. You can also connect the agents your company already uses, such as Microsoft Copilot, ChatGPT or Claude. Agents reach only the teams you allow, and every action is logged.',
     },
     {
-        question: 'Can we test changes before they reach production?',
-        answer: 'Yes. [DevOps pipelines](/docs/user/devops-pipelines/) move a change from development to production, and [snapshots](/docs/user/snapshots/) let you roll it back. [Role-based access](/docs/user/role-based-access-control/) sets who can change each application, so one plant\'s team can\'t change another plant\'s flows.',
-    },
-    {
         question: 'Where does our production data go?',
         answer: 'Flows on your Edge devices run on your own network, so machine data goes only where those flows send it, such as Tulip or your own database. FlowFuse Cloud keeps your flows and settings in the EU, and your devices reach it through outbound connections. You can also [host FlowFuse yourself](/docs/install/). Our [security statement](/platform/security/) has the details.',
-    },
-    {
-        question: 'What is FlowFuse built on?',
-        answer: 'FlowFuse is built on [Node-RED](/node-red/), the open-source, low-code platform that Tulip also runs on its Edge devices. FlowFuse adds what production use requires: [built-in AI](/ai/), [team collaboration](/docs/user/team/), [version control](/docs/user/snapshots/), [deployment pipelines](/docs/user/devops-pipelines/), [role-based access](/docs/user/role-based-access-control/), [audit logs](/platform/security/), and [management of applications across sites](/product/fleet/).',
     },
     {
         question: 'How do we get started?',
         answer: '[Book a demo](/book-demo/) and tell us about one line. Our engineers work with your team to find the data and systems your Tulip apps aren\'t getting yet, build the first application with you, then help you roll it out to every plant.',
     },
+]
+
+// What FlowFuse connects on each side of Tulip. Node-RED has maintained nodes for each of
+// these; keep the list to things a FlowFuse engineer would set up on a first project.
+const CONNECTS = [
+    {
+        icon: 'i-heroicons-cpu-chip',
+        title: 'Machines and PLCs',
+        description: 'Read counts, states and alarms from the equipment on the line, older machines included.',
+        items: ['Siemens S7', 'Allen-Bradley (EtherNet/IP)', 'Modbus TCP and RTU', 'OPC UA', 'MQTT', 'Serial and digital I/O'],
+    },
+    {
+        icon: 'i-heroicons-building-office-2',
+        title: 'Business systems',
+        description: 'Bring orders in before the shift and send results back out as they happen.',
+        items: ['SAP', 'Oracle', 'Microsoft Dynamics', 'SQL Server, PostgreSQL and MySQL', 'REST and SOAP APIs', 'Files and FTP'],
+    },
+    {
+        icon: 'i-heroicons-squares-2x2',
+        title: 'Inside Tulip',
+        description: 'Data arrives in the shape your apps already use, on the devices you already have.',
+        items: ['Machine attributes', 'Tulip Tables', 'Tulip APIs', 'Tulip Edge IO', 'Tulip Edge MC', 'Tulip\'s Node-RED nodes'],
+    },
+]
+
+const BREADCRUMB = [
+    { label: 'Integrations', to: '/integrations/' },
+    { label: 'Tulip Connector' },
 ]
 
 const FRAME_VARIANTS = {
@@ -147,13 +171,28 @@ useSeoMeta({
     ogTitle: META_TITLE,
     ogDescription: META_DESCRIPTION,
     ogImage: 'https://flowfuse.com/images/integrations/tulip/tulip-edge-fleet.webp',
-    ogUrl: 'https://flowfuse.com/integrations/tulip/',
+    ogUrl: 'https://flowfuse.com/integrations/tulip-connector/',
     twitterSite: '@FlowFuseinc',
 })
 
 useSchemaOrg([
     defineWebPage({ '@type': 'FAQPage' }),
     ...FAQ.map(item => defineQuestion({ question: item.question, answer: faqAnswerText(item.answer) })),
+    // Both videos are on FlowFuse's YouTube channel; dates are their YouTube publish dates.
+    defineVideo({
+        name: 'Get more from your MES without replacing it',
+        description: 'How FlowFuse works alongside an MES such as Tulip: engineers build the first application with your team and connect it to the machines and systems around it.',
+        thumbnailUrl: 'https://flowfuse.com/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
+        embedUrl: 'https://www.youtube.com/embed/oQKx0rKMU2o',
+        uploadDate: '2026-12-09',
+    }),
+    defineVideo({
+        name: 'How to connect a Tulip Edge IO or Edge MC to FlowFuse',
+        description: 'Set up the FlowFuse Tulip connector on a Tulip Edge device: add a Remote Instance, switch on the FlowFuse module in the device portal, and send machine data to Tulip.',
+        thumbnailUrl: 'https://flowfuse.com/images/integrations/tulip/tulip-edge-devices-flowfuse-poster.webp',
+        embedUrl: 'https://www.youtube.com/embed/At2U-BGB8y8',
+        uploadDate: '2026-12-09',
+    }),
 ])
 </script>
 
@@ -162,6 +201,7 @@ useSchemaOrg([
     <section class="tulip-gradient w-full px-6 pt-16 md:pt-20 pb-20">
       <div class="max-w-screen-lg mx-auto grid md:grid-cols-[5fr_6fr] gap-12 items-center">
         <div class="max-md:text-center">
+          <Breadcrumbs :items="BREADCRUMB" class="mb-6 max-md:justify-center" />
           <p class="m-0 flex items-center gap-3 max-md:justify-center text-sm text-gray-500">
             <img src="/images/mes-logos/tulip-logo.svg" alt="Tulip" width="126" height="40" class="h-6 w-auto">
             <span aria-hidden="true" class="text-lg text-gray-400">+</span>
@@ -169,17 +209,18 @@ useSchemaOrg([
           </p>
           <p class="mt-8 mb-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">FlowFuse is Tulip native</p>
           <h1 class="mt-2 text-4xl md:text-5xl font-medium mb-0">
-            Industrial applications and agents
-            <span class="text-red-600">for Tulip</span>
+            The Tulip connector behind
+            <span class="text-red-600">your apps and agents</span>
           </h1>
           <p class="mt-6 mb-0 text-gray-700">
-            Get data from every machine into your Tulip apps, and update every Tulip Edge device from one place. FlowFuse
-            runs on the devices you already have, and our engineers build the first application with you.
+            Your Tulip apps and agents are only as good as the data behind them. FlowFuse brings in that data from every
+            machine and business system, and manages every Tulip Edge device from one place. It runs on hardware you already
+            own, and our engineers build the first application with your team.
           </p>
           <div class="mt-8 flex gap-4 items-center max-md:justify-center flex-wrap">
             <CtaBookDemo variant="highlight" position="hero" />
             <a href="#demo" class="inline-flex items-center gap-1.5 text-indigo-600 hover:underline">
-              See Tulip connect to FlowFuse
+              See the Tulip connector in action
               <UIcon name="i-heroicons-arrow-long-down" class="w-5 h-5 shrink-0" />
             </a>
           </div>
@@ -202,8 +243,9 @@ useSchemaOrg([
           <span class="text-indigo-600">better together</span>.
         </h2>
         <p class="mt-4 mb-0 max-w-3xl text-gray-600">
-          Tulip apps can only show operators the data that reaches them. Without FlowFuse, machines go unread, orders
-          get re-keyed and Edge devices are changed one at a time. FlowFuse closes that gap without tearing anything out.
+          Tulip apps can only show operators the data that reaches them. Tulip's built-in connectors cover APIs and
+          databases one app at a time. Without FlowFuse, machines go unread, orders get re-keyed and Edge devices are
+          changed one at a time. FlowFuse closes that gap without tearing anything out.
         </p>
         <ul class="md:hidden mt-10 mb-0 px-6 py-8 list-none flex flex-col gap-10 rounded-lg border border-gray-200 bg-white">
           <li v-for="row in COMPARISON" :key="row.area" class="m-0">
@@ -241,6 +283,28 @@ useSchemaOrg([
           <p class="m-0 text-lg text-gray-700">See what your Tulip apps are missing, and what it takes to connect them.</p>
           <CtaBookDemo variant="primary" position="comparison" class="shrink-0 max-md:mx-auto" />
         </div>
+      </div>
+    </section>
+
+    <section class="w-full px-6 pb-20">
+      <div class="max-w-screen-lg mx-auto">
+        <h2 class="max-w-3xl">
+          Everything the Tulip connector <span class="text-indigo-600">reaches</span>.
+        </h2>
+        <p class="mt-4 mb-0 max-w-3xl text-gray-600">
+          Tulip's built-in connectors call an API or a database when an app asks. FlowFuse runs next to your machines all
+          the time: it reads the line, cleans and labels the data, and keeps Tulip and your business systems in step.
+        </p>
+        <ul class="mt-10 mb-0 p-0 list-none grid md:grid-cols-3 gap-6">
+          <li v-for="group in CONNECTS" :key="group.title" class="m-0 flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-6">
+            <UIcon :name="group.icon" class="w-8 h-8 text-indigo-600" aria-hidden="true" />
+            <h3 class="m-0 text-xl font-medium text-gray-700">{{ group.title }}</h3>
+            <p class="m-0 text-gray-500">{{ group.description }}</p>
+            <ul class="m-0 mt-1 p-0 list-none flex flex-wrap gap-2">
+              <li v-for="name in group.items" :key="name" class="m-0 rounded-md bg-indigo-50 px-2.5 py-1 text-sm text-indigo-700">{{ name }}</li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -360,14 +424,14 @@ useSchemaOrg([
       <div class="max-w-screen-lg mx-auto">
         <p class="m-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">See it on a Tulip Edge device</p>
         <h2 class="mt-2 max-w-3xl">
-          Connect a Tulip Edge IO or Edge MC to FlowFuse <span class="text-indigo-600">in four steps</span>.
+          Set up the Tulip connector on an Edge IO or Edge MC <span class="text-indigo-600">in four steps</span>.
         </h2>
         <div class="mt-10 overflow-hidden rounded-xl border border-indigo-100 bg-white shadow-xl">
           <LiteYoutube
               videoid="At2U-BGB8y8"
               title="How to connect a Tulip Edge IO or Edge MC to FlowFuse"
               poster="/images/integrations/tulip/tulip-edge-devices-flowfuse-poster.webp"
-              class="!rounded-none"
+              class="!rounded-none !max-w-none !h-auto"
           />
         </div>
         <ol class="mt-10 mb-0 p-0 list-none grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -377,6 +441,10 @@ useSchemaOrg([
             <span class="text-sm text-gray-500">{{ step.description }}</span>
           </li>
         </ol>
+        <p class="mt-8 mb-0 text-sm text-gray-500">
+          Tulip documents the same setup in its knowledge base:
+          <a href="https://support.tulip.co/docs/edge-devices-and-flowfuse" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Edge Devices and FlowFuse</a>.
+        </p>
         <div class="mt-12 flex flex-col md:flex-row gap-6 md:items-center justify-between rounded-lg border border-indigo-100 bg-white px-6 py-6 max-md:text-center">
           <p class="m-0 text-lg text-gray-700">Our engineers set this up with your team and build the first application on it.</p>
           <CtaBookDemo variant="primary" position="demo" class="shrink-0 max-md:mx-auto" />
@@ -386,7 +454,7 @@ useSchemaOrg([
 
     <section class="w-full px-6 pt-20 pb-10">
       <div class="max-w-screen-lg mx-auto">
-        <h2 class="mb-1 text-center md:text-left">Tulip + FlowFuse: <span class="text-indigo-600">FAQs</span></h2>
+        <h2 class="mb-1 text-center md:text-left">Tulip connector <span class="text-indigo-600">FAQs</span></h2>
         <Faq :faq="FAQ" />
       </div>
     </section>

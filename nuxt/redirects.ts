@@ -123,6 +123,9 @@ export const redirects: Record<string, NitroRouteRules> = {
 
     '/handbook/development/contributing/': { redirect: { to: '/handbook/engineering/contributing/', statusCode: 301 } },
     '/changelog/2025/06/instance-performance-view/': { redirect: { to: '/changelog/2025/06/team-performance-view/', statusCode: 301 } },
+    // The Tulip page was reviewed at /integrations/tulip/ before launch.
+    '/integrations/tulip': { redirect: { to: '/integrations/tulip-connector/', statusCode: 301 } },
+    '/integrations/tulip/': { redirect: { to: '/integrations/tulip-connector/', statusCode: 301 } },
     '/integrations/node-red-contrib-abb-gofa': { redirect: { to: '/integrations/', statusCode: 301 } },
     '/integrations/node-red-contrib-opcua/PLC_1.xml': { redirect: { to: '/integrations/node-red-contrib-opcua/', statusCode: 301 } },
     '/handbook/engineering/product/product%20swimlanes/': { redirect: { to: '/handbook/engineering/product/product-swimlanes/', statusCode: 301 } },
