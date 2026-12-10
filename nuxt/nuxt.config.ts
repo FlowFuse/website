@@ -522,8 +522,7 @@ export default defineNuxtConfig({
                     // pages/industries/[slug].vue. /industries/automotive/ is its own .vue
                     // file, so Nuxt finds that itself.
                     '/industries/',
-                    // The four campaign pages with their own layout are .vue files, linked only from off-site campaigns.
-                    '/landing/tulip/',
+                    // The two campaign pages with their own layout are .vue files, linked only from off-site campaigns.
                     '/landing/plc/',
                     '/landing/factory-efficiency/',
                     // The partner pages are .vue files; only the listing is linked from the nav.
