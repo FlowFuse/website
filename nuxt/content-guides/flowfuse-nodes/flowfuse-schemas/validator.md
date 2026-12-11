@@ -31,7 +31,7 @@ A Catch node receives `msg.error`, with `msg.error.code` set to:
 | --- | --- |
 | `invalid_payload` | The value does not match the schema. `msg.error.cause` lists each problem with its `path`, `keyword` and `message`, such as `/reading must be number`. |
 | `invalid_property` | The property is missing or `null`. |
-| `schema_unavailable` | The schema cannot be loaded. `msg.error.cause.code` says why, see below. |
+| `schema_unavailable` | The schema cannot be loaded. `msg.error.cause.code` says why (see below). |
 
 For `schema_unavailable`, `msg.error.cause.code` is one of:
 
