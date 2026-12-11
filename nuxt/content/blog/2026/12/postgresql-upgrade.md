@@ -35,11 +35,11 @@ meta:
       answer: "Yes. Restore the database from the backup you take before upgrading. The [Restore from Backup](#restore-from-backup) section has the steps for Docker Compose and Kubernetes."
 ---
 
-PostgreSQL v14 passed it's End Of Supported Life at the start of November 2026, to ensure on going support we are migrating our Docker Compose and Kubernetes installs to PostgreSQL v16.
+PostgreSQL v14 reached end of life at the start of November 2026. To keep installs on a supported version, we are moving our Docker Compose and Kubernetes installs to PostgreSQL v16.
 
-As part of the FlowFuse v3.4.0 release we are shipping PostgreSQL v16, the following are the instructions for upgrading from any version greater than FlowFuse v2.10.0.
+FlowFuse v3.4.0 ships PostgreSQL v16. The instructions below cover upgrading from any FlowFuse version newer than v2.10.0.
 
-If you are starting with version v2.10.0 or older please follow [these instructons](https://github.com/FlowFuse/docker-compose/blob/main/UPGRADE.md) to move to v3.3.0 first.
+If you are on v2.10.0 or older, follow [these instructions](https://github.com/FlowFuse/docker-compose/blob/main/UPGRADE.md) to move to v3.3.0 first.
 
 <!--more-->
 
@@ -49,22 +49,22 @@ If you are starting with version v2.10.0 or older please follow [these instructo
 - Back up your database, and on Docker Compose your `docker-compose.yml` too.
 - On Docker Compose, run the one-off database upgrade (step 2 under [Upgrade](#upgrade)) before you start the new stack.
 - On Kubernetes, upgrade with v2.30.0 of the Helm chart, which upgrades the database when it starts.
-- On FlowFuse v2.10.0 or older on installed with Docker Compose, move to v3.3.0 first.
+- If you run FlowFuse v2.10.0 or older on Docker Compose, move to v3.3.0 first.
 ::
 
 ## Assumptions
 
-Through out this document the following assumptions will be made
+Throughout this document, we assume the following:
 
 ### Docker
 
 - Docker Compose commands include the `-p flowfuse` option to set the project name. Your project name can be found by running `docker compose ls`
-- The posgres service in the `docker-compose.yml` has not_ been edited (specifically the `POSTGRES_PASSWORD` and `POSTGRES_USER` environment variables)
+- The `postgres` service in `docker-compose.yml` has not been edited (specifically the `POSTGRES_PASSWORD` and `POSTGRES_USER` environment variables)
 - You are using the bundled PostgreSQL database and not an externally hosted version.
 
 ### Kubernetes
 
-- The FlowFuse helm chart was installed into the `flowfuse` namespace (if not explicitly set it will be in the `default` namespace)
+- The FlowFuse Helm chart was installed into the `flowfuse` namespace (if not explicitly set, it will be in the `default` namespace)
 - You are using the bundled PostgreSQL database, not an externally installed and configured install. Specifically the following Helm values are **not** set:
     - `postgresql.host`
     - `postgresql.auth.username`
@@ -74,13 +74,13 @@ Through out this document the following assumptions will be made
 
 ### External PostgreSQL Databases
 
-If you are using an external PostgreSQL database then you will need to consult your providers documentation for upgrading.
+If you are using an external PostgreSQL database, consult your provider's documentation for upgrading.
 
 ## Backup
 
 Before starting any migration it is important to ensure a full backup of the database is performed.
 
-The following commands will write 2 compressed database backup to a files called `flowfuse-db-backup-sql.bz2` and `ff-context-db-backup.sql.bz2` in the current directory.
+The following commands write two compressed database backups, `flowfuse-db-backup-sql.bz2` and `ff-context-db-backup-sql.bz2`, to the current directory.
 
 ### Docker
 
@@ -107,7 +107,7 @@ kubectl -n flowfuse exec -it flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD
 
 ### Docker
 
-Once the backup has completed the following steps need to be completed to upgrade the PostgreSQL instance. These instructions insert part 2 into the [normal upgrade instructions](https://flowfuse.com/docs/install/docker/#upgrade)
+Once the backup has completed, follow these steps to upgrade the PostgreSQL instance. They add step 2 to the [normal upgrade instructions](https://flowfuse.com/docs/install/docker/#upgrade).
 
 1. Stop the docker compose project
     ```bash
@@ -142,14 +142,14 @@ Once the backup has completed the following steps need to be completed to upgrad
 
 ### Kubernetes
 
-The Kubernetes upgrade is handled by the helm chart. Using v2.100.0 or newer of the helm chart will include an init container to the PostgreSQL subchart that will perform an inplace upgrade at startup (and no-op on subsequent restarts).
+The Kubernetes upgrade is handled by the Helm chart. Using v2.100.0 or newer of the Helm chart adds an init container to the PostgreSQL subchart that performs an in-place upgrade at startup (and does nothing on later restarts).
 
 The usual Kubernetes [upgrade instructions](https://flowfuse.com/docs/install/kubernetes/#upgrade) should be followed.
 
 
 ## Restore from Backup
 
-Should there be a problem the following instructions can be used to populate the PostgreSQL v16 database from the backup.
+If something goes wrong, use the following steps to repopulate the PostgreSQL v16 database from the backup.
 
 ### Docker
 
@@ -157,7 +157,7 @@ Should there be a problem the following instructions can be used to populate the
     ```bash
     docker compose -p flowfuse down --rmi all
     ```
-2. Delete PostgreSQL v16 database volume
+2. Delete the PostgreSQL v16 database volume
    ```bash
    docker volume rm flowfuse_db
    ```
@@ -185,19 +185,19 @@ Should there be a problem the following instructions can be used to populate the
 
 ### Kubernetes
 
-1. Scale the FlowFuse Deployment to 0 instance
+1. Scale the FlowFuse Deployment to 0 instances
     ```bash
     kubectl -n flowfuse --replicas=0 deployment flowforge
     ```
-2. Scale the FlowFuse FileServer to 0 instance
+2. Scale the FlowFuse FileServer to 0 instances
     ```bash
     kubectl -n flowfuse --replicas=0 deployment flowforge-file
     ```
-3. Scale the Postgres server to 0 instance
+3. Scale the Postgres server to 0 instances
     ```bash
     kubectl -n flowfuse --replicas=0 statefulsets flowfuse-postgresql
     ```
-4. Run an Ubuntu pod as a Job to delete the corupt data
+4. Run an Ubuntu pod as a Job to delete the corrupt data
     ```bash
     kubectl -n flowfuse apply -f - <<EOF
     apiVersion: batch/v1
@@ -231,7 +231,7 @@ Should there be a problem the following instructions can be used to populate the
 6. Restore backup
     ```bash
     PGPASSWORD=`kubectl -n flowfuse get secrets flowfuse-secrets -o json | jq -r '.data."postgres-password"' | base64 -d`
-    bzcat flowfuse-db-backup.sql.bz2 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d flowforge"
+    bzcat flowfuse-db-backup-sql.bz2 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d flowforge"
     ```
 7. Scale the FlowFuse FileServer to 1 instance (this recreates the database)
     ```bash
@@ -239,7 +239,7 @@ Should there be a problem the following instructions can be used to populate the
     ```
 8. Restore context backup
     ```bash
-    bzcat ff-context-db-backup.sql.bz2 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d ff-context"
+    bzcat ff-context-db-backup-sql.bz2 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d ff-context"
     ```
 9. Scale the FlowFuse Deployment to 1 instance
     ```bash
