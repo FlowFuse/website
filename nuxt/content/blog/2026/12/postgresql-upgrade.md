@@ -15,7 +15,7 @@ tags:
   - postgresql
   - postgres
 tldr:
-  - PostgreSQL v14 reached end of life in November 2026, so FlowFuse v3.4.0 moves self-hosted Docker Compose and Kubernetes installs to PostgreSQL v16.
+  - PostgreSQL v14 reached end of life in November 2026, so FlowFuse v3.34.0 moves self-hosted Docker Compose and Kubernetes installs to PostgreSQL v16.
   - Docker Compose installs upgrade the database in place with a one-off container. Kubernetes installs upgrade it automatically through v2.x of the Helm chart.
   - If something goes wrong, you can restore your database from the backup you take before starting, on Docker Compose or Kubernetes.
 cta:
@@ -25,7 +25,7 @@ cta:
 meta:
   faq:
     - question: "Why is FlowFuse moving from PostgreSQL 14 to 16?"
-      answer: "PostgreSQL v14 reached the end of its supported life in November 2026. To keep the database supported, FlowFuse v3.4.0 ships PostgreSQL v16 for Docker Compose and Kubernetes installs."
+      answer: "PostgreSQL v14 reached the end of its supported life in November 2026. To keep the database supported, FlowFuse v3.34.0 ships PostgreSQL v16 for Docker Compose and Kubernetes installs."
     - question: "Do these steps apply if I use an external PostgreSQL database?"
       answer: "The steps assume the PostgreSQL database that comes with FlowFuse's Docker Compose and Helm installs. If your setup is different, for example you run your own database, you'll need to update the commands to match your environment."
     - question: "What if I'm running FlowFuse v2.10.0 or older?"
@@ -36,18 +36,18 @@ meta:
 
 PostgreSQL v14 passed it's End Of Supported Life at the start of November 2026, to ensure on going support we are migrating our Docker Compose and Kubernetes installs to PostgreSQL v16.
 
-As part of the FlowFuse v3.4.0 release we are shipping PostgreSQL v16, the following are the instructions for upgrading from any version greater than FlowFuse v2.10.0.
+As part of the FlowFuse v3.34.0 release we are shipping PostgreSQL v16, the following are the instructions for upgrading from any version greater than FlowFuse v2.10.0.
 
 If you are starting with version v2.10.0 or older please follow [these instructons](https://github.com/FlowFuse/docker-compose/blob/main/UPGRADE.md) to move to v3.3.0 first.
 
 <!--more-->
 
 ::warning
-**Action required if you self-host FlowFuse on Docker Compose or Kubernetes.** FlowFuse v3.4.0 moves the bundled database from PostgreSQL v14 to v16. Before you upgrade:
+**Action required if you self-host FlowFuse on Docker Compose or Kubernetes.** FlowFuse v3.34.0 moves the bundled database from PostgreSQL v14 to v16. Before you upgrade:
 
 - Back up your database, and on Docker Compose your `docker-compose.yml` too.
 - On Docker Compose, run the one-off database upgrade (step 2 under [Upgrade](#upgrade)) before you start the new stack.
-- On Kubernetes, upgrade with v2.x of the Helm chart, which upgrades the database when it starts.
+- On Kubernetes, upgrade with v2.30.0 of the Helm chart, which upgrades the database when it starts.
 - On FlowFuse v2.10.0 or older on installed with Docker Compose, move to v3.3.0 first.
 ::
 
