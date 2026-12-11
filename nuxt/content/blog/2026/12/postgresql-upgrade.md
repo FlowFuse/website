@@ -69,6 +69,7 @@ Through out this document the following assumptions will be made
     - `postgresql.auth.username`
     - `postgresql.auth.password`
     - `postgresql.auth.database`
+- You have access to the cluster using the `kubectl` command
 
 ### External PostgreSQL Databases
 
@@ -78,12 +79,13 @@ If you are using an external PostgreSQL database then you will need to consult y
 
 Before starting any migration it is important to ensure a full backup of the database is performed.
 
-The following commands will write a compressed database backup to a file called `flowfuse-db-backp-sql.bz2` in the current directory.
+The following commands will write 2 compressed database backup to a files called `flowfuse-db-backup-sql.bz2` and `ff-context-db-backup.sql.bz2` in the current directory.
 
 ### Docker
 
 ```bash
-docker exec -it flowfuse-postgres-1 pg_dump flowforge | bzip2 > flowfuse-db-backup-sql.bz2 
+docker exec -it flowfuse-postgres-1 pg_dump flowforge | bzip2 > flowfuse-db-backup-sql.bz2
+docker exec -it flowfuse_postgres-1 pg_dump ff-context | bzip2 > ff-context-db-backup-sql.bz2
 ```
 
 You should also take a copy of your current `docker-compose.yml` file
@@ -97,6 +99,7 @@ cp docker-compose.yml docker-compose-backup.yml
 ```bash
 PGPASSWORD=`kubectl -n flowfuse get secrets flowfuse-secrets -o json | jq -r '.data."postgres-password"' | base64 -d`
 kubectl -n flowfuse exec -it flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD pg_dump -U postgres flowforge" | bzip2 > flowfuse-db-backup-sql.bz2
+kubectl -n flowfuse exec -it flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD pg_dump -U postgres ff-context" | bzip2 > ff-context-db-backup-sql.bz2
 ```
 
 ## Upgrade
@@ -191,7 +194,7 @@ Should there be a problem the following instructions can be used to populate the
     ```
 3. Scale the Postgres server to 0 instance
     ```bash
-    kubectl -n flwofuse --replicas=0 statefulsets flowfuse-postgresql
+    kubectl -n flowfuse --replicas=0 statefulsets flowfuse-postgresql
     ```
 4. Run an Ubuntu pod as a Job to delete the corupt data
     ```bash
@@ -227,13 +230,17 @@ Should there be a problem the following instructions can be used to populate the
 6. Restore backup
     ```bash
     PGPASSWORD=`kubectl -n flowfuse get secrets flowfuse-secrets -o json | jq -r '.data."postgres-password"' | base64 -d`
-    bzcat flowfuse-db-backup.sql.bz1 | kubectl -n flowfuse exec -it flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD pg_restore -U postgres flowforge"
+    bzcat flowfuse-db-backup.sql.bz1 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d flowforge"
     ```
-7. Scale the FlowFuse Deployment to 1 instance
+7. Scale the FlowFuse FileServer to 1 instance (this recreates the database)
+    ```bash
+    kubectl -n flowfuse --replicas=1 deployment flowforge-fil e
+    ```
+8. Restore context backup
+    ```bash
+    bzcat ff-context-db-backup.sql.bz1 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d ff-context"
+    ```
+9. Scale the FlowFuse Deployment to 1 instance
     ```bash
     kubectl -n flowfuse --replicas=1 deployment flowforge
-    ```
-8. Scale the FlowFuse FileServer to 1 instance
-    ```bash
-    kubectl -n flowfuse --replicas=1 deployment flowforge-file
     ```
