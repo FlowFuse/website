@@ -197,13 +197,16 @@ as evidenced by a PO or signed quote, is the sole determinant.
        [enter manual billing mode](/handbook/operations/accounts/#internal-teams-and-contracted-revenue)
      - Invite customer as owner to the team
      - Remove own email adress after sign up customer
+     - Request Certified nodes for the team via [Github](https://github.com/FlowFuse/CloudProject/issues)
    - _Self-Managed_
      - Generate a [license key](../sales/meetings/pov.md#generating-a-license)
      - Send the license key with the onboarding email to the customer, following
        this
-       [HubSpot Template](https://app-eu1.hubspot.com/templates/26586079/edit/135404737?q=welco&page=1).
+       [HubSpot Template](https://app-eu1.hubspot.com/templates/26586079/edit/135404737?q=welco&page=1)
+     - Request Certified nodes for the team via [Github](https://github.com/FlowFuse/CloudProject/issues)
+     - Send the Certfied nodes token to the customer per email, with the instructions provided by engineering.
 1. If Professional Services are included, inform the PS team of deal.
-1. Add customer to onboarding stage in the CSM tracking document.
+1. Add customer to onboarding stage in the CSM Platform.
 1. Set up the meeting structure via the handover call, document customer goals, use case and administration tasks.
 1. The **Deal Desk Assignee** reviews the **Closed Won request** and verifies the signed
    quote or qualifying PO, any required agreements and the HubSpot booking
