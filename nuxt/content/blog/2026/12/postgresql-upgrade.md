@@ -231,7 +231,7 @@ Should there be a problem the following instructions can be used to populate the
 6. Restore backup
     ```bash
     PGPASSWORD=`kubectl -n flowfuse get secrets flowfuse-secrets -o json | jq -r '.data."postgres-password"' | base64 -d`
-    bzcat flowfuse-db-backup.sql.bz1 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d flowforge"
+    bzcat flowfuse-db-backup.sql.bz2 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d flowforge"
     ```
 7. Scale the FlowFuse FileServer to 1 instance (this recreates the database)
     ```bash
@@ -239,7 +239,7 @@ Should there be a problem the following instructions can be used to populate the
     ```
 8. Restore context backup
     ```bash
-    bzcat ff-context-db-backup.sql.bz1 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d ff-context"
+    bzcat ff-context-db-backup.sql.bz2 | kubectl -n flowfuse exec -i flowfuse-postgresql-0 -- /bin/sh -c "env PGPASSWORD=$PGPASSWORD psql -U postgres -d ff-context"
     ```
 9. Scale the FlowFuse Deployment to 1 instance
     ```bash
