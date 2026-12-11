@@ -1,5 +1,6 @@
 ---
 title: "Task Management"
+navigation: false
 ---
 
 Tasks are the primary way to track work that needs to happen on behalf of the
