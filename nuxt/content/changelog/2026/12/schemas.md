@@ -9,10 +9,6 @@ tags:
   - changelog
 issues:
   - https://github.com/FlowFuse/flowfuse/issues/9216
-  - https://github.com/FlowFuse/flowfuse/issues/9217
-  - https://github.com/FlowFuse/flowfuse/issues/9222
-  - https://github.com/FlowFuse/flowfuse/issues/9229
-  - https://github.com/FlowFuse/flowfuse/issues/9318
 ---
 
 You can now define the shape of your team's data in FlowFuse, and have Node-RED check every message against it.
