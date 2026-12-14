@@ -9,7 +9,7 @@ meta:
 
 # FlowFuse Schemas
 
-> Available to Enterprise tier teams on FlowFuse Cloud, and to Enterprise licensed self-hosted installations from version 3.4.
+> Available to all Edge, Hub and Fleet teams on FlowFuse Cloud or self-hosted installations from version 3.4.
 
 A message with the wrong shape usually fails far from where it was sent, in a dashboard, a query or another system. FlowFuse Schemas nodes check messages against your team's data schemas in the flow that sends them.
 

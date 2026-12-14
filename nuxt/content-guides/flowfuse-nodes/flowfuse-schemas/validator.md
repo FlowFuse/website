@@ -9,7 +9,7 @@ meta:
 
 # Schema Validator
 
-> Available to Enterprise tier teams on FlowFuse Cloud, and to Enterprise licensed self-hosted installations from version 3.4.
+> Available to all Edge, Hub and Fleet teams on FlowFuse Cloud or self-hosted installations from version 3.4.
 
 Checks a message against a published version of one of your team's data schemas. A valid message is sent on unchanged. An invalid one is thrown to a Catch node.
 
