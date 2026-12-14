@@ -77,14 +77,14 @@ const PROOF = [
         stat: '130+',
         label: 'Node-RED instances, run by a seven-person IT team',
         line: 'One FlowFuse platform replaced five separate systems across Walter\'s locations.',
-        link: { to: '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/', label: 'Read the Walter story' },
+        link: { to: '/customer-stories/multi-plant-machine-data-collection/', label: 'Read the Walter story' },
     },
     {
         logo: { src: '/images/home-logos/energinet-logo.png', alt: 'Energinet', height: 'h-8' },
         stat: '7,000 km',
         label: 'of Denmark\'s power grid, monitored in real time',
         line: 'A small team connects SCADA systems and IoT sensors for the national grid operator, and every change goes through development before production.',
-        link: { to: '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/', label: 'Read the Energinet story' },
+        link: { to: '/customer-stories/asset-condition-monitoring-power-grid/', label: 'Read the Energinet story' },
     },
     {
         logo: { src: '/images/home-logos/arch-systems-logo.png', alt: 'Arch Systems', height: 'h-8' },

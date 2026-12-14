@@ -110,3 +110,133 @@
 }
 
 } /* end @layer utilities */
+/* ---------------------------------------------------------------
+   Blog article polish (blog posts only, via .ff-blog-article)
+   Unlayered so it wins over the prose and utility layers above.
+---------------------------------------------------------------- */
+.ff-prose .ff-blog-article {
+    --tw-prose-bullets: var(--color-indigo-400);
+    --tw-prose-counters: var(--color-indigo-600);
+}
+
+/* Body text: regular weight reads better than light on long posts */
+.ff-prose .ff-blog-article p,
+.ff-prose .ff-blog-article li {
+    font-weight: 400;
+    color: var(--color-gray-700);
+}
+
+.ff-prose .ff-blog-article h2 {
+    color: var(--color-gray-900);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+}
+.ff-prose .ff-blog-article h3 {
+    color: var(--color-gray-800);
+    font-weight: 500;
+}
+
+/* Bold lead-ins: darker than body, never heavier than semibold */
+.ff-prose .ff-blog-article p strong,
+.ff-prose .ff-blog-article li strong {
+    color: var(--color-gray-900);
+    font-weight: 600;
+}
+
+/* Links: brand indigo with a quiet underline that firms up on hover */
+.ff-prose .ff-blog-article :where(p, li, td) a {
+    color: var(--color-indigo-600);
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-indigo-200);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.ff-prose .ff-blog-article :where(p, li, td) a:hover {
+    color: var(--color-indigo-700);
+    text-decoration-color: var(--color-indigo-600);
+}
+
+/* Lists */
+.ff-prose .ff-blog-article :where(ul, ol) > li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding-left: 0.375rem;
+}
+.ff-prose .ff-blog-article ul > li::marker {
+    color: var(--color-indigo-400);
+}
+.ff-prose .ff-blog-article ol > li::marker {
+    color: var(--color-indigo-600);
+    font-weight: 600;
+}
+
+/* Tables */
+.ff-prose .ff-blog-article table {
+    border: 1px solid var(--color-gray-200);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    font-size: 0.925rem;
+    line-height: 1.5;
+}
+.ff-prose .ff-blog-article thead th {
+    background-color: var(--color-indigo-50);
+    color: var(--color-gray-900);
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-indigo-100);
+    padding: 0.75rem 1rem;
+}
+.ff-prose .ff-blog-article tbody td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--color-gray-100);
+    border-left: none;
+    border-right: none;
+    vertical-align: top;
+    color: var(--color-gray-700);
+    font-weight: 400;
+}
+.ff-prose .ff-blog-article :where(th, td) {
+    border-left: none !important;
+    border-right: none !important;
+}
+.ff-prose .ff-blog-article tbody tr:first-child td {
+    border-top: none;
+}
+.ff-prose .ff-blog-article tbody tr:nth-child(even) td {
+    background-color: var(--color-gray-50);
+}
+.ff-prose .ff-blog-article tbody td:first-child {
+    color: var(--color-gray-900);
+    font-weight: 500;
+}
+
+/* Screenshots and diagrams sit in soft cards */
+.ff-prose .ff-blog-article p > img[title] {
+    border: 1px solid var(--color-gray-200);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px -12px rgb(49 46 129 / 0.25);
+    margin-top: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+.ff-prose .ff-blog-article .mermaid-diagram {
+    border: 1px solid var(--color-indigo-100);
+    background-color: rgb(238 242 255 / 0.35);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1rem;
+    margin: 1.75rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Blockquotes */
+.ff-prose .ff-blog-article blockquote {
+    border-left: 4px solid var(--color-indigo-400);
+    background-color: var(--color-indigo-50);
+    border-radius: 0 0.75rem 0.75rem 0;
+    padding: 1rem 1.25rem;
+    font-style: normal;
+    color: var(--color-gray-800);
+}

@@ -119,7 +119,7 @@ const PAGE = {
             },
             {
                 question: 'Our plants all run different equipment. Will this work?',
-                answer: 'Yes. A Siemens line in one plant, Allen-Bradley in another and decades-old machines in a third is normal, and FlowFuse connects all of them through [industrial integrations](/integrations/). [Walter](/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/) uses the same approach to connect machines of every configuration across all its sites, and each plant still reports the same numbers the same way.',
+                answer: 'Yes. A Siemens line in one plant, Allen-Bradley in another and decades-old machines in a third is normal, and FlowFuse connects all of them through [industrial integrations](/integrations/). [Walter](/customer-stories/multi-plant-machine-data-collection/) uses the same approach to connect machines of every configuration across all its sites, and each plant still reports the same numbers the same way.',
             },
             {
                 question: 'Do we need to hire more engineers?',

@@ -191,9 +191,10 @@ export default defineContentConfig({
                 logo: z.string().nullable().optional(),
                 usecase: z.array(z.string()).optional(),
                 subtitle: z.string().optional(),
+                // Optional: a story without a form shows no "Download Case Study" block.
                 hubspot: z.object({
                     formId: z.string(),
-                }),
+                }).optional(),
                 // Story frontmatter writes "structuredData:" directly, unlike the blog and
                 // webinars, whose files still say "meta:" and go through the rewrite hook in
                 // nuxt.config.ts. The name matters either way: `meta` is reserved by
@@ -357,7 +358,7 @@ export default defineContentConfig({
         // through pages/landing/[slug].vue and told apart by `kind`:
         //  - abm         (layouts/abm-landing.njk) - problem/solution/how/features
         //  - comparison  (layouts/landing-comparison.njk) - two cards and a gated brief
-        // /landing/plc/, /tulip/ and /factory-efficiency/ had markup bodies and stay
+        // /landing/plc/ and /factory-efficiency/ had markup bodies and stay
         // hand-written Vue pages.
         landingPages: defineCollection({
             type: 'data',

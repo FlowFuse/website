@@ -25,7 +25,7 @@ metricsBridge:
   heading: "How Walter Tools scaled <span class='text-red-600'>machine connectivity</span>"
   description: "Walter Tools uses FlowFuse to standardize machine connectivity across its production network. Its seven-person IT team manages more than 130 Node-RED instances across multiple locations, connecting machine data with manufacturing and business systems."
   linkText: "See how Walter Tools scaled its industrial IoT operations"
-  linkHref: "/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/"
+  linkHref: "/customer-stories/multi-plant-machine-data-collection/"
 metrics:
   - number: "130+"
     text: "Node-RED instances managed at Walter Tools"

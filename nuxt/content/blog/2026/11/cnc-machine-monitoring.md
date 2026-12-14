@@ -48,7 +48,7 @@ CNC machine monitoring makes those losses visible. It records what each machine 
 
 Modern Machine Shop's [Top Shops benchmarking survey](https://www.mmsonline.com/articles/what-it-takes-to-be-a-top-shop) measures spindle utilization, the share of scheduled production time spent cutting. In a recent edition, the median shop cut for 65% of scheduled time, compared with 75% for leading shops.
 
-The gap comes from two kinds of loss. Planned losses, such as setups and tool changes, appear in the schedule. Unplanned ones, such as material shortages, short stops and breakdowns, often go unrecorded, yet a ten-minute wait for material, repeated across machines and shifts, adds up to hours.
+The gap comes from two kinds of loss. Planned losses, such as setups and tool changes, appear in the schedule. Unplanned ones, such as material shortages, short stops and breakdowns, [often go unrecorded](/blog/2026/12/machine-data-collection/), yet a ten-minute wait for material, repeated across machines and shifts, adds up to hours.
 
 ::cta-image{alt="Where do your CNC hours go? Capture every stop and its reason with FlowFuse. Chris Meyer, Wilson Tool International: it took a few days to build a monitoring tool with FlowFuse to track critical KPIs and reduce downtime - book a demo" cta="demo" src="/images/cta/cnc-downtime-logger-book-demo.png"}
 ::
@@ -147,6 +147,6 @@ Before the first review, agree on what each machine state means, for example whe
 
 The simplest way to put all of this to work is to start with one cell. Pick the one limiting your output, since every hour recovered there creates an opportunity to ship more parts. Agree on what success looks like before deployment. Collect data for two to four weeks to establish a baseline, then tackle the [biggest losses](/blog/2025/08/pareto-chart-manufacturing-guide/) one at a time and calculate the value of the recovered hours.
 
-If the results justify a wider rollout, use FlowFuse to scale the same application across more cells, production lines and plants, managed from one place. [Walter](/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/) started with a single FlowFuse instance and now runs more than 130 across its production units with the same seven-person IT team.
+If the results justify a wider rollout, use FlowFuse to scale the same application across more cells, production lines and plants, managed from one place. [Walter](/customer-stories/multi-plant-machine-data-collection/) started with a single FlowFuse instance and now runs more than 130 across its production units with the same seven-person IT team.
 
 Before investing in another CNC machine, find out how much capacity your existing equipment can recover. Start with the bottleneck cell, establish a baseline and use machine data to identify the stops costing you the most production time. Once you've proved the gains, you'll have measurable results to guide your next production investment.

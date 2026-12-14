@@ -114,7 +114,7 @@ const PAGE = {
             },
             {
                 question: 'Isn\'t this just another point solution?',
-                answer: 'No. It\'s the layer your point solutions plug into, so plants stop collecting one-off tools. [Walter](/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/) replaced five separate machine-connectivity systems with FlowFuse.',
+                answer: 'No. It\'s the layer your point solutions plug into, so plants stop collecting one-off tools. [Walter](/customer-stories/multi-plant-machine-data-collection/) replaced five separate machine-connectivity systems with FlowFuse.',
             },
             {
                 question: 'What should our first use case be?',
