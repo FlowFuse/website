@@ -44,7 +44,7 @@ Once the maintenance date is set, customers should be informed about the upcomin
 
 The e-mail template for all maintenance communication can be found in the [FlowFuse Cloud Maintenance Communication document](https://docs.google.com/document/d/1Pkd0qifjgs7xv96hfQ5OHnvX5n_WPHyA0AvPd9UUPL0). Create a copy of the template and link to from the CloudProject issue.
 
-The notification message should be sent to all FlowFuse Cloud Team Owners who have active instances in the FlowFuse Cloud and who are affected by the maintenance. To get the contact list, please refer to the [internal documentation](https://docs.google.com/document/d/1s0mXpuuPKl-1U-YVzoTEGBhllUd-UPJjFXTqa0O481c/#heading=h.hing87m0bsmu).
+The notification message should be sent to all FlowFuse Cloud Team Owners who have active instances in the FlowFuse Cloud and who are affected by the maintenance. To get the contact list, please refer to the [internal documentation](https://github.com/FlowFuse/engineering/wiki/FlowFuse-Cloud-common-tasks#get-list-of-owner-email-addresses-for-paying-teams).
 
 The Customer team will handle sending the email once the content is agreed with engineering and the target list of customers has been provided.
 
