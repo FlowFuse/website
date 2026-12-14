@@ -235,7 +235,7 @@ If something goes wrong, use the following steps to repopulate the PostgreSQL v1
     ```
 7. Scale the FlowFuse FileServer to 1 instance (this recreates the database)
     ```bash
-    kubectl -n flowfuse --replicas=1 deployment flowforge-fil e
+    kubectl -n flowfuse --replicas=1 deployment flowforge-file
     ```
 8. Restore context backup
     ```bash
