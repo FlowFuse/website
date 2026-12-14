@@ -1,6 +1,6 @@
-// Content for an MES or ERP "better together" connector page, rendered by
+// Content for a "better together" connector page, rendered by
 // components/integrations/ConnectorPage.vue. Each page under pages/integrations/ that uses it
-// (siemens-opcenter-connector.vue, sap-erp-connector.vue, ...) holds only its own copy.
+// (tulip-connector.vue, ...) loads its copy from data/connector-pages/.
 //
 // Strings marked "inline markdown" go through <InlineMarkdown>, so they may carry
 // [label](url) links, **bold** and *italic*. FAQ answers follow the Faq.vue rules.
@@ -37,9 +37,9 @@ export interface ConnectorApplication {
 }
 
 export interface ConnectorPageContent {
-    // Path of the page, with leading and trailing slash: '/integrations/siemens-opcenter-connector/'
+    // Path of the page, with leading and trailing slash: '/integrations/tulip-connector/'
     path: string
-    // The product, as people search for it: 'Siemens Opcenter', 'SAP S/4HANA'.
+    // The product, as people search for it: 'Tulip'.
     name: string
     // A shorter name where space is tight (table headers, the breadcrumb).
     shortName: string
@@ -58,7 +58,7 @@ export interface ConnectorPageContent {
         demoLinkLabel: string // the link next to the hero CTA that jumps to #how-it-works
     }
 
-    // One video per page. Every page starts on the MES intro until its own is recorded.
+    // The hero video.
     video: {
         id: string // YouTube id
         title: string
