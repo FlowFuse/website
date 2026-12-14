@@ -74,7 +74,7 @@ const MES_LOGOS = [
     { src: '/images/mes-logos/critical-manufacturing-logo.svg', alt: 'Critical Manufacturing MES', height: 'h-10' },
     { src: '/images/mes-logos/dassault-systemes-logo.svg', alt: 'Dassault Systèmes DELMIA Apriso', height: 'h-10' },
     { src: '/images/mes-logos/ge-vernova-logo.svg', alt: 'GE Vernova Proficy', height: 'h-7' },
-    { src: '/images/mes-logos/tulip-logo.svg', alt: 'Tulip', height: 'h-8' },
+    { src: '/images/mes-logos/tulip-logo.svg', alt: 'Tulip', height: 'h-8', to: '/integrations/tulip-connector/', linkLabel: 'Tulip connector' },
 ]
 
 const QUOTES = [
@@ -213,11 +213,22 @@ useSchemaOrg([
           <NuxtLink to="/docs/node-red/database/">databases</NuxtLink>, file exchange, and
           <NuxtLink to="/blog/2024/06/how-to-use-mqtt-in-node-red/">MQTT</NuxtLink>. Define who owns each record,
           <NuxtLink to="/blog/2025/06/structuring-storing-data-mes-integration/">validate payloads</NuxtLink>, and
-          control any write-back to production systems.
+          control any write-back to production systems. Running Tulip? FlowFuse runs natively on Tulip Edge devices:
+          see the <NuxtLink to="/integrations/tulip-connector/">Tulip connector</NuxtLink>.
         </p>
         <ul class="mt-12 mb-0 p-0 list-none grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-10 items-center">
           <li v-for="logo in MES_LOGOS" :key="logo.src" class="m-0 flex items-center justify-center">
+            <NuxtLink v-if="logo.to" :to="logo.to" :aria-label="logo.linkLabel" :title="logo.linkLabel" class="flex items-center justify-center">
+              <img
+                  :src="logo.src"
+                  :alt="logo.alt"
+                  loading="lazy"
+                  class="w-auto max-w-full mix-blend-luminosity opacity-70 saturate-0 hover:opacity-100 transition-opacity"
+                  :class="logo.height"
+              >
+            </NuxtLink>
             <img
+                v-else
                 :src="logo.src"
                 :alt="logo.alt"
                 :title="logo.alt"

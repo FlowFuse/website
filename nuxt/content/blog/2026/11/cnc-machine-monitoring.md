@@ -48,7 +48,7 @@ CNC machine monitoring makes those losses visible. It records what each machine 
 
 Modern Machine Shop's [Top Shops benchmarking survey](https://www.mmsonline.com/articles/what-it-takes-to-be-a-top-shop) measures spindle utilization, the share of scheduled production time spent cutting. In a recent edition, the median shop cut for 65% of scheduled time, compared with 75% for leading shops.
 
-The gap comes from two kinds of loss. Planned losses, such as setups and tool changes, appear in the schedule. Unplanned ones, such as material shortages, short stops and breakdowns, often go unrecorded, yet a ten-minute wait for material, repeated across machines and shifts, adds up to hours.
+The gap comes from two kinds of loss. Planned losses, such as setups and tool changes, appear in the schedule. Unplanned ones, such as material shortages, short stops and breakdowns, [often go unrecorded](/blog/2026/12/machine-data-collection/), yet a ten-minute wait for material, repeated across machines and shifts, adds up to hours.
 
 ::cta-image{alt="Where do your CNC hours go? Capture every stop and its reason with FlowFuse. Chris Meyer, Wilson Tool International: it took a few days to build a monitoring tool with FlowFuse to track critical KPIs and reduce downtime - book a demo" cta="demo" src="/images/cta/cnc-downtime-logger-book-demo.png"}
 ::

@@ -253,7 +253,7 @@ useKatexStyles()
         <div class="ff-prose min-w-0">
           <Breadcrumbs :items="breadcrumbItems" class="mb-4" />
 
-          <div class="prose w-full flex-grow">
+          <div class="prose ff-blog-article w-full flex-grow">
             <div class="mb-4 hero-img">
               <div v-if="page.video" class="w-full" style="margin-top: 20px; margin-bottom: 20px;">
                 <LiteYoutube :videoid="page.video" :title="page.title" />
