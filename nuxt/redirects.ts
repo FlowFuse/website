@@ -44,10 +44,9 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/platform/features/': { redirect: { to: '/product/', statusCode: 301 } },
     '/product/why-flowfuse/': { redirect: { to: '/product/', statusCode: 301 } },
     '/features/': { redirect: { to: '/product/', statusCode: 301 } },
-    '/blog/2024/03/flowfuse-self-hosted-starter-resource-limits/': { redirect: { to: '/blog/2024/03/flowfuse-self-hosted-open-source-resource-limits/', statusCode: 301 } },
+    '/blog/2024/03/flowfuse-self-hosted-starter-resource-limits/': { redirect: { to: '/pricing/', statusCode: 301 } },
     '/unified-namespace/': { redirect: { to: '/use-cases/uns/', statusCode: 301 } },
     '/solutions/manufacturing/': { redirect: { to: '/use-cases/it-ot-middleware/', statusCode: 301 } },
-    '/platform/cloud/': { redirect: { to: 'https://app.flowfuse.com/account/create/', statusCode: 301 } },
     '/solutions/device-management/': { redirect: { to: '/use-cases/remote-device-management/', statusCode: 301 } },
     '/blueprints/manufacturing/andon-task/': { redirect: { to: '/blueprints/manufacturing/andon-system/', statusCode: 301 } },
     '/email-signature/': { redirect: { to: '/handbook/design/branding/#email-signature', statusCode: 301 } },
@@ -57,7 +56,8 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/node-red/core-nodes/mqtt/': { redirect: { to: '/docs/node-red/core-nodes/network/mqtt-in/', statusCode: 301 } },
     '/blueprints/manufacturing/manufacturing-support-request/': { redirect: { to: '/blueprints/manufacturing/andon-system/', statusCode: 301 } },
     '/blueprints/other/remote-buffering/': { redirect: { to: '/blueprints/getting-started/store-and-forward/', statusCode: 301 } },
-    '/vs/tulip/': { redirect: { to: '/landing/tulip/', statusCode: 301 } },
+    '/vs/tulip/': { redirect: { to: '/integrations/tulip-connector/', statusCode: 301 } },
+    '/landing/tulip/': { redirect: { to: '/integrations/tulip-connector/', statusCode: 301 } },
     '/product/security/': { redirect: { to: '/platform/security/', statusCode: 301 } },
     '/product/features/': { redirect: { to: '/product/', statusCode: 301 } },
     '/product/device-agent/': { redirect: { to: '/platform/device-agent/', statusCode: 301 } },
@@ -97,13 +97,18 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/solutions/mes/': { redirect: { to: '/use-cases/mes/', statusCode: 301 } },
     '/solutions/scada/': { redirect: { to: '/use-cases/scada/', statusCode: 301 } },
     '/solutions/uns/': { redirect: { to: '/use-cases/uns/', statusCode: 301 } },
+    '/use-cases/production-monitoring/': { redirect: { to: '/use-cases/production-line-monitoring/', statusCode: 301 } },
+    '/use-cases/production-monitoring': { redirect: { to: '/use-cases/production-line-monitoring/', statusCode: 301 } },
     '/certified-nodes/': { redirect: { to: '/integrations/?certified=1', statusCode: 301 } },
     '/certified-nodes/**': { redirect: { to: '/integrations/?certified=1', statusCode: 301 } },
+    // 11ty copied every `images/` directory under src/ to the output, including the one in
+    // its template tree, so these industry illustrations were also served from this path.
+    // The same files are at /images/industries/.
+    '/_includes/images/industries/**': { redirect: { to: '/images/industries/**', statusCode: 301 } },
     '/docs/install/local/': { redirect: { to: '/docs/install/introduction/', statusCode: 301 } },
     '/docs/install/email_providers/': { redirect: { to: '/docs/install/email-providers/', statusCode: 301 } },
     '/docs/admin/user_management/': { redirect: { to: '/docs/admin/user-management/', statusCode: 301 } },
     '/docs/install/kubernetes/aws_terraform/': { redirect: { to: '/docs/install/kubernetes/aws-terraform/', statusCode: 301 } },
-    '/cloud/': { redirect: { to: 'https://app.flowfuse.com/account/create/', statusCode: 301 } },
     '/legal/terms/': { redirect: { to: '/terms/', statusCode: 301 } },
     '/book-a-demo/': { redirect: { to: '/book-demo/', statusCode: 301 } },
     '/roi/': { redirect: { to: '/resources/roi-calculator/', statusCode: 301 } },
@@ -115,7 +120,6 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/blog/2025/04/building-oee-dashboard-with-flowfuse-part-1/': { redirect: { to: '/blog/2025/04/what-is-an-oee-dashboard/', statusCode: 301 } },
     '/blog/2025/04/building-oee-dashboard-with-flowfuse-2/': { redirect: { to: '/blog/2025/04/build-manufacturing-oee-dashboard/', statusCode: 301 } },
     '/blog/2025/04/building-oee-dashboard-with-flowfuse-part-3/': { redirect: { to: '/blog/2025/04/design-and-scale-oee-dashboard/', statusCode: 301 } },
-    '/sign-up/': { redirect: { to: 'https://app.flowfuse.com/account/create', statusCode: 301 } },
     '/blog/2025/12/what-is-mttf/': { redirect: { to: '/blog/2025/12/mttf-vs-mtbf-vs-mttr/', statusCode: 301 } },
 
     '/handbook/development/contributing/': { redirect: { to: '/handbook/engineering/contributing/', statusCode: 301 } },
@@ -124,11 +128,37 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/integrations/node-red-contrib-opcua/PLC_1.xml': { redirect: { to: '/integrations/node-red-contrib-opcua/', statusCode: 301 } },
     '/handbook/engineering/product/product%20swimlanes/': { redirect: { to: '/handbook/engineering/product/product-swimlanes/', statusCode: 301 } },
     '/ingest': { redirect: { to: '/', statusCode: 301 } },
+    '/customer-stories/leveraging-node-red-and-flowfuse-to-automate-precision-manufacturing': { redirect: { to: '/customer-stories/precision-manufacturing-shop-floor-automation/', statusCode: 301 } },
+    '/customer-stories/leveraging-node-red-and-flowfuse-to-automate-precision-manufacturing/': { redirect: { to: '/customer-stories/precision-manufacturing-shop-floor-automation/', statusCode: 301 } },
+    '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge': { redirect: { to: '/customer-stories/multi-plant-machine-data-collection/', statusCode: 301 } },
+    '/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/': { redirect: { to: '/customer-stories/multi-plant-machine-data-collection/', statusCode: 301 } },
+    '/customer-stories/energinet-streamlining-critical-infrastructure-data-management': { redirect: { to: '/customer-stories/asset-condition-monitoring-power-grid/', statusCode: 301 } },
+    '/customer-stories/energinet-streamlining-critical-infrastructure-data-management/': { redirect: { to: '/customer-stories/asset-condition-monitoring-power-grid/', statusCode: 301 } },
     '/handbook/marketing/customer-stories': { redirect: { to: '/handbook/marketing/content-strategy/customer-stories/', statusCode: 301 } },
     '/handbook/marketing/customer-stories/': { redirect: { to: '/handbook/marketing/content-strategy/customer-stories/', statusCode: 301 } },
-    '/blog/2023/08/new-starter-tier/': { redirect: { to: '/blog/2023/08/flowfuse-1-11-release/', statusCode: 301 } },
-    '/handbook/peopleops/job-descriptions/technical-product-manager': { redirect: { to: '/handbook/peopleops/job-descriptions/product-manager/', statusCode: 301 } },
-    '/handbook/peopleops/job-descriptions/technical-product-manager/': { redirect: { to: '/handbook/peopleops/job-descriptions/product-manager/', statusCode: 301 } },
+    '/blog/2023/08/new-starter-tier/': { redirect: { to: '/pricing/', statusCode: 301 } },
+
+    // Posts that taught FlowFuse as self-serve hosted Node-RED, the old free and paid
+    // tiers, or professional services. Retired with the move to selling deployments
+    // (Foundation Partnership). 302 as agreed with marketing.
+    '/blog/2022/02/announcing-flowforge-cloud/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+    '/blog/2022/04/flowforge-accepting-customers/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+    '/blog/2022/05/sign-up-for-flowforge-cloud/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+    '/blog/2022/07/new-projecttype/': { redirect: { to: '/pricing/', statusCode: 302 } },
+    '/blog/2023/03/ibmcloud-starter-removed/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+    '/blog/2023/08/flowfuse-1-11-release/': { redirect: { to: '/pricing/', statusCode: 302 } },
+    '/blog/2023/08/open-source-is-a-tier-not-competition/': { redirect: { to: '/pricing/', statusCode: 302 } },
+    '/blog/2024/02/professional-services-for-node-red/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+    '/professional-services/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+    '/blog/2024/03/flowfuse-self-hosted-open-source-resource-limits/': { redirect: { to: '/pricing/', statusCode: 302 } },
+    '/blog/2024/05/product-strategy-updates/': { redirect: { to: '/platform/why-flowfuse/', statusCode: 302 } },
+    '/blog/2024/12/flowfuse-release-2-12/': { redirect: { to: '/pricing/', statusCode: 302 } },
+    '/blog/2025/08/flowfuse-why-pricing-matters/': { redirect: { to: '/build-with-us/', statusCode: 302 } },
+
+    '/handbook/peopleops/job-descriptions/technical-product-manager': { redirect: { to: '/handbook/peopleops/job-descriptions/product-manager-platform/', statusCode: 301 } },
+    '/handbook/peopleops/job-descriptions/technical-product-manager/': { redirect: { to: '/handbook/peopleops/job-descriptions/product-manager-platform/', statusCode: 301 } },
+    '/handbook/peopleops/job-descriptions/product-manager': { redirect: { to: '/handbook/peopleops/job-descriptions/product-manager-platform/', statusCode: 301 } },
+    '/handbook/peopleops/job-descriptions/product-manager/': { redirect: { to: '/handbook/peopleops/job-descriptions/product-manager-platform/', statusCode: 301 } },
     '/node-red/fundamentals/': { redirect: { to: '/blog/2023/01/getting-started-with-node-red/', statusCode: 301 } },
     '/webinars/mqtt-vs-opc-ua-industrial-data-showdown/': { redirect: { to: '/webinars/2026/mqtt-vs-opc-ua-industrial-data-showdown/', statusCode: 301 } },
     '/handbook/marketing/email/': { redirect: { to: '/handbook/marketing/', statusCode: 301 } },
@@ -138,9 +168,15 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/handbook/development/security/': { redirect: { to: '/handbook/engineering/security/', statusCode: 301 } },
     '/handbook/development/packaging/': { redirect: { to: '/handbook/engineering/packaging/', statusCode: 301 } },
     '/get-started/': { redirect: { to: '/', statusCode: 301 } },
+    // The self-serve free trial is retired. These used to send visitors straight to
+    // the app's sign-up form; they now land on the page explaining the new model.
+    '/sign-up/': { redirect: { to: '/build-with-us/', statusCode: 301 } },
+    '/cloud/': { redirect: { to: '/build-with-us/', statusCode: 301 } },
+    '/platform/cloud/': { redirect: { to: '/build-with-us/', statusCode: 301 } },
     '/blog/2024/07/calling-python-script-from-node-red/example.py': { redirect: { to: '/blog/2024/07/calling-python-script-from-node-red/', statusCode: 301 } },
     '/handbook/customer/sales/regions/': { redirect: { to: '/handbook/sales/regions/', statusCode: 301 } },
-    '/handbook/sales/v2/edge-connect-process/': { redirect: { to: '/handbook/sales/edge-connect-process/', statusCode: 301 } },
+    '/handbook/sales/v2/edge-connect-process/': { redirect: { to: '/handbook/sales/processes/', statusCode: 301 } },
+    '/handbook/sales/edge-connect-process/': { redirect: { to: '/handbook/sales/processes/', statusCode: 301 } },
     '/handbook/sales/v2/': { redirect: { to: '/handbook/sales/', statusCode: 301 } },
     '/handbook/development/ops/': { redirect: { to: '/handbook/engineering/ops/', statusCode: 301 } },
     '/handbook/development/ab-testing/': { redirect: { to: '/handbook/engineering/', statusCode: 301 } },
@@ -206,4 +242,22 @@ export const redirects: Record<string, NitroRouteRules> = {
     // /contact-us/ (the nearest live equivalent) for anyone with an old bookmark or an
     // indexed link.
     '/free-consultation/': { redirect: { to: '/contact-us/', statusCode: 301 } },
+    '/industries-legacy/renewables': { redirect: { to: '/industries/energy-utilities/', statusCode: 301 } },
+
+    // The Aerospace Components and Aviation & Aerospace industry pages were merged into
+    // one (two LPs for the same buyer didn't make sense): /industries/aviation-aerospace/
+    // is the surviving page, with component-manufacturing content folded into its
+    // Applications section.
+    '/industries/aerospace-components/': { redirect: { to: '/industries/aviation-aerospace/', statusCode: 301 } },
+
+    // Posts about tiers and prices that no longer exist (Starter, Pro, Team, the free tier,
+    // the old Enterprise package), retired once Edge, Hub and Fleet replaced them.
+    '/blog/2025/08/annual_billing/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/blog/2026/03/enterprise-packaging-updates/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/changelog/2025/07/team-to-pro-plan-rename/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/changelog/2025/03/free-tier/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/changelog/2025/01/free-tier-onboarding/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/changelog/2024/02/device-pricing-change/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/changelog/2024/04/pricing-change/': { redirect: { to: '/pricing/', statusCode: 301 } },
+    '/changelog/2023/09/introduction-enterprise-tier/': { redirect: { to: '/pricing/', statusCode: 301 } },
 }

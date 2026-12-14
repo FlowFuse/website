@@ -61,6 +61,8 @@ useSeoMeta({
     twitterCard: 'summary_large_image',
     twitterSite: '@FlowFuseinc',
 })
+
+useKatexStyles()
 </script>
 
 <template>
@@ -102,13 +104,13 @@ useSeoMeta({
             <h3 class="mb-3 pt-6 border-t-2">Recent Updates:</h3>
             <ul class="ml-6 list-disc">
               <li v-for="entry in otherRecentEntries" :key="entry.path" class="mb-3">
-                <NuxtLink :to="entry.path">{{ entry.title }}</NuxtLink>
+                <NuxtLink :to="withTrailingSlash(entry.path)">{{ entry.title }}</NuxtLink>
               </li>
             </ul>
 
             <div class="mt-3 pt-6 flex flex-col border-t-2">
               <h3>Sign up for updates</h3>
-              <HubSpotForm form-id="159c173d-dd95-49bd-922b-ff3ef243e90c" cta="cta-blog-subscribe" reference="changelog" />
+              <FooterNewsletter reference="changelog" title="" description="" />
             </div>
           </div>
         </div>

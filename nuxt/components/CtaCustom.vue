@@ -29,7 +29,7 @@
 // descriptive error" convention as CtaImage.vue's invalid-cta check (see
 // CLAUDE.md).
 import CtaButton from './cta/CtaButton.vue'
-import { CTA_DESTINATIONS, normalizeHref } from '../lib/cta-destinations'
+import { CTA_DESTINATIONS, ctaDestinationKey } from '../lib/cta-destinations'
 import { CUSTOM_CTA_DESTINATIONS } from '../lib/custom-cta-destinations'
 
 const props = withDefaults(defineProps<{
@@ -47,7 +47,7 @@ const props = withDefaults(defineProps<{
     // `external` prop. Unlike the five reserved components (which each know
     // their own destination), CtaCustom can't infer this, so it defaults to
     // the safer choice: a full page load always works, while defaulting to
-    // `false` could 404 a link to a still-11ty page via client-side routing.
+    // `false` could 404 a link to a path Nuxt has no page for via client-side routing.
     external?: boolean
     // For a link to an actual external site, where opening in the current
     // tab would navigate the visitor away - not needed for `external`, which
@@ -93,7 +93,10 @@ const HREF = computed(() => {
 
 const EVENT = computed(() => destination.value.event)
 
-const collision = computed(() => Object.values(CTA_DESTINATIONS).find(dest => normalizeHref(dest.href) === normalizeHref(HREF.value)))
+const collision = computed(() => {
+    const key = ctaDestinationKey(HREF.value)
+    return key && CTA_DESTINATIONS[key]
+})
 if (collision.value) {
     throw new Error(`CtaCustom cannot point at "${HREF.value}" - use <${collision.value.component}> instead, so PostHog keeps grouping this destination under one event name.`)
 }

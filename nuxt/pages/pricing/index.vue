@@ -2,6 +2,7 @@
 // Shared with the badge lookups, so "has a row here" and "may badge elsewhere" cannot drift.
 // @ts-ignore untyped module
 import { onPricing } from '../../lib/feature-catalog.mjs'
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
 
 const { data: plans } = await useAsyncData('plans', () => queryCollection('plans').order('order', 'ASC').all())
 const { data: featureCatalog } = await useAsyncData('featureCatalog', () => queryCollection('featureCatalog').first())
@@ -12,11 +13,6 @@ const tableTiers = computed(() => (plans.value ?? []).map(p => ({
   title: p.title,
   highlight: p.highlight,
   bestFitFor: p.bestFitFor,
-})))
-
-const faqAccordionItems = computed(() => (faq.value?.items ?? []).map(item => ({
-  label: item.question,
-  content: item.answer,
 })))
 
 const comparisonSections = computed(() => (featureCatalog.value?.sections ?? [])
@@ -42,10 +38,7 @@ useSeoMeta({
 
 useSchemaOrg([
   defineWebPage({ '@type': 'FAQPage' }),
-  ...(faq.value?.items ?? []).map(item => defineQuestion({
-    question: item.question,
-    answer: item.answer,
-  })),
+  ...(faq.value?.items ?? []).map(item => defineQuestion({ question: item.question, answer: faqAnswerText(item.answer) })),
 ])
 </script>
 
@@ -74,13 +67,13 @@ useSchemaOrg([
         </UPricingPlans>
 
         <section class="mt-16 rounded-lg border border-indigo-100 bg-radial-[at_bottom_right] from-indigo-50 to-white p-6 sm:p-8">
-            <h3 class="text-xl font-semibold text-gray-900">Self-hosted deployments</h3>
-            <p class="mt-2 text-gray-600 max-w-3xl">FlowFuse is available in two ways. Pick the hosting model that fits your environment - and start building immediately.</p>
+            <h3 class="font-semibold text-gray-900">Choose how to deploy FlowFuse</h3>
+            <p class="mt-2 text-gray-600 max-w-3xl">Start in minutes on FlowFuse Cloud, or self-host on your own infrastructure.</p>
             <div class="mt-6 grid gap-6 sm:grid-cols-2">
                 <div class="flex flex-col">
                     <div class="flex items-center gap-2">
                         <UIcon name="i-lucide-cloud" class="size-5 shrink-0 text-indigo-600" />
-                        <h4 class="text-lg font-semibold text-gray-900">FlowFuse Cloud</h4>
+                        <h4 class="text-lg font-medium text-gray-900 m-0">FlowFuse Cloud</h4>
                     </div>
                     <p class="mt-2 text-sm text-gray-600 grow">Fully managed and maintained by us. Nothing to install, nothing to patch - start building in minutes.</p>
                     <CtaSignUp variant="primary" position="pricing-hosting-cloud" class="mt-4 self-start" />
@@ -88,7 +81,7 @@ useSchemaOrg([
                 <div class="flex flex-col">
                     <div class="flex items-center gap-2">
                         <UIcon name="i-lucide-server" class="size-5 shrink-0 text-indigo-600" />
-                        <h4 class="text-lg font-semibold text-gray-900">Self-hosted / on-premise</h4>
+                        <h4 class="text-lg font-medium text-gray-900 m-0">Self-hosted / on-premise</h4>
                     </div>
                     <p class="mt-2 text-sm text-gray-600 grow">Run FlowFuse on your own infrastructure with Docker or Kubernetes - on-premise, in your private cloud, or fully air-gapped. See the <a href="/docs/install/introduction/" class="text-indigo-600 font-semibold hover:underline">installation docs</a>.</p>
                     <CtaContactUs variant="primary-outlined" position="pricing-hosting-self-hosted" class="mt-4 self-start" />
@@ -168,18 +161,7 @@ useSchemaOrg([
     <div class="max-w-5xl mx-auto pb-16 px-4">
         <div v-if="faq" class="mt-20 mx-auto">
         <h2 class="text-center mb-10" v-html="faq.title" />
-        <UAccordion
-            :items="faqAccordionItems"
-            :ui="{
-                trigger: 'text-lg font-medium text-gray-900 py-4 hover:text-indigo-600 transition-colors duration-200',
-                body: 'text-base text-gray-700 pb-4',
-                label: 'text-start break-words',
-            }"
-        >
-            <template #body="{ item }">
-            <div class="prose max-w-none" v-html="item.content" />
-            </template>
-        </UAccordion>
+        <Faq :faq="faq.items" />
         </div>
     </div>
   </div>

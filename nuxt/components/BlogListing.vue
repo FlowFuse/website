@@ -7,6 +7,7 @@ const props = defineProps<{
 const { entries, totalPages } = useBlogList(props.tag ?? null, props.page)
 
 const featured = computed(() => props.page === 1 ? entries.value[0] : null)
+const featuredPath = computed(() => featured.value ? withTrailingSlash(featured.value.path) : '')
 const rest = computed(() => props.page === 1 ? entries.value.slice(1) : entries.value)
 const basePath = computed(() => props.tag ? `/blog/${props.tag}` : '/blog')
 
@@ -27,7 +28,7 @@ const featuredDate = computed(() => featured.value ? new Date(featured.value.dat
     <BlogTagNav :active-tag="tag" />
     <ul class="flex flex-wrap">
       <li v-if="featured" class="w-full mt-2 px-2 pb-4">
-        <NuxtLink :to="featured.path" class="w-full flex flex-col group hover:no-underline">
+        <NuxtLink :to="featuredPath" class="w-full flex flex-col group hover:no-underline">
           <div class="md:w-3/4 pr-2">
             <time class="block text-xs text-gray-500">{{ featuredDate }}</time>
             <h2 class="mb-0 text-xl font-medium group-hover:underline">{{ featured.title }}</h2>
@@ -50,10 +51,11 @@ const featuredDate = computed(() => featured.value ? new Date(featured.value.dat
           </div>
         </NuxtLink>
       </li>
-      <li v-if="featured" class="w-full px-2 pt-2 pb-2 mb-2 flex flex-col border-t-2 border-b-2">
+      <li v-if="featured" class="w-full px-2 mt-2 mb-6">
         <a id="sign-up"></a>
-        <h3 class="mb-0 text-lg font-semibold">Sign up for our monthly email updates:</h3>
-        <HubSpotForm form-id="159c173d-dd95-49bd-922b-ff3ef243e90c" cta="cta-blog-subscribe" reference="blog" />
+        <div class="border-y border-gray-200 py-8">
+          <FooterNewsletter reference="blog" layout="row" title="Sign up for our monthly email updates:" />
+        </div>
       </li>
       <BlogListItem v-for="entry in rest" :key="entry.path" :entry="entry" />
     </ul>

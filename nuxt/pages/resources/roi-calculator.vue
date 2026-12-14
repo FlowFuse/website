@@ -2,6 +2,7 @@
 // The calculator itself lives in components/RoiCalculator.vue, shared with the
 // truncated embed on /pricing/. This page wraps it with the framing, the evidence
 // and the methodology.
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
 
 // window.capture is injected by the site's analytics script — guarded because it's absent outside production.
 function capture (eventName?: string, props?: Record<string, unknown>) {
@@ -10,8 +11,6 @@ function capture (eventName?: string, props?: Record<string, unknown>) {
     (window as any).capture(eventName, props)
   }
 }
-
-const DEMO_URL = '/book-demo/'
 
 const evidence = [
   { stat: '~20% of the work-week', claim: 'is lost searching for internal information.', source: 'McKinsey Global Institute — The Social Economy (2012)', url: 'https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-social-economy' },
@@ -36,7 +35,7 @@ const audiences = [
   {
     heading: 'Manufacturers & plant engineering teams',
     lead: 'One avoided outage pays for the platform',
-    description: 'A single <a class="text-indigo-600 hover:underline" href="/use-cases/production-monitoring/">unplanned line stop</a> can cost more than a year of licensing. <a class="text-indigo-600 hover:underline" href="/blog/2024/09/node-red-version-control-with-snapshots/">Snapshots, one-click rollback</a>, and remote deployment turn a multi-hour recovery into minutes. That is <b class="font-semibold text-gray-900">uptime</b> and recovery speed, and it is why the payback window in this calculator is usually measured in months rather than years.',
+    description: 'A single <a class="text-indigo-600 hover:underline" href="/use-cases/production-line-monitoring/">unplanned line stop</a> can cost more than a year of licensing. <a class="text-indigo-600 hover:underline" href="/blog/2024/09/node-red-version-control-with-snapshots/">Snapshots, one-click rollback</a>, and remote deployment turn a multi-hour recovery into minutes. That is <b class="font-semibold text-gray-900">uptime</b> and recovery speed, and it is why the payback window in this calculator is usually measured in months rather than years.',
     icon: 'i-lucide-factory',
   },
   {
@@ -72,7 +71,7 @@ const faqs = [
 ]
 
 useSeoMeta({
-  title: 'Industrial Automation ROI Calculator | FlowFuse',
+  title: 'Industrial Automation ROI Calculator',
   description: 'Calculate the ROI of industrial automation for your plant, integration business or machine fleet. Estimate recovered engineering time, faster deployment and avoided downtime — every assumption traced to published research, with net savings and payback period.',
   ogUrl: 'https://flowfuse.com/resources/roi-calculator/',
   twitterSite: '@FlowFuseinc',
@@ -80,7 +79,7 @@ useSeoMeta({
 
 useSchemaOrg([
   defineWebPage({ '@type': 'FAQPage' }),
-  ...faqs.map(item => defineQuestion(item)),
+  ...faqs.map(item => defineQuestion({ question: item.question, answer: faqAnswerText(item.answer) })),
 ])
 </script>
 
@@ -154,7 +153,7 @@ useSchemaOrg([
             <p><b>1 · Waste elimination.</b> Engineers lose ~20% of the week <a class="text-indigo-600 hover:underline" href="/use-cases/uns/">finding information</a> (McKinsey). We recover the share you set (default 30%): <code>engineers × salary × 0.20 × recovery</code>.</p>
             <p><b>2 · Speed to deploy.</b> Building from scratch and hand-deploying is labor you can reclaim with <a class="text-indigo-600 hover:underline" href="/blueprints/">reuse</a> and <a class="text-indigo-600 hover:underline" href="/blog/2024/10/how-to-build-automate-devops-pipelines-node-red-deployments/">pipelines</a>: <code>(apps × hrs/app × reuse% + deploys × hrs/deploy × pipeline%) × hourly rate</code>. Reuse gains are grounded in Lim (40–57%); deployment automation in DORA.</p>
             <p><b>3 · Fault tolerance.</b> <a class="text-indigo-600 hover:underline" href="/blog/2025/12/mttf-vs-mtbf-vs-mttr/">Slow recovery</a> means idle machines and engineers: <code>incidents × downtime hrs × cost/hr × avoided%</code>. The $125k/hr industry average (ABB) is the ceiling; we default far lower.</p>
-            <p><b>Net &amp; payback.</b> A representative FlowFuse package cost is subtracted from gross savings to show net savings, an ROI multiple, and a payback window. It’s an estimate for comparison — see <a href="/pricing/">FlowFuse pricing</a> for what each product includes, or <a :href="DEMO_URL">book a demo</a> for an exact quote.</p>
+            <p><b>Net &amp; payback.</b> A representative FlowFuse package cost is subtracted from gross savings to show net savings, an ROI multiple, and a payback window. It’s an estimate for comparison — see <CtaLink destination="pricing" position="methodology">FlowFuse pricing</CtaLink> for what each product includes, or <CtaLink destination="bookDemo" position="methodology">book a demo</CtaLink> for an exact quote.</p>
           </div>
         </div>
       </div>
@@ -164,7 +163,7 @@ useSchemaOrg([
     <section class="w-full px-6 pt-10">
       <div class="max-w-screen-lg mx-auto pb-18">
         <h2 class="mb-8"><span class="text-indigo-600">ROI questions</span> industrial teams ask</h2>
-        <BlogFaq :faq="faqs" />
+        <Faq :faq="faqs" />
       </div>
     </section>
 

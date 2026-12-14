@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Ported from src/platform/device-agent.njk (11ty).
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
 
 const FIXES = [
     {
@@ -100,7 +101,7 @@ const SUPPORTED = [
             { label: 'Modbus', href: '/docs/flowfuse-nodes/edge/modbus/' },
             { label: 'OPC UA', href: '/integrations/opcua/' },
             { label: 'MQTT', href: '/blog/2024/06/how-to-use-mqtt-in-node-red/' },
-            { label: 'S7', href: '/blog/2025/01/integrating-siemens-s7-plcs-with-node-red-guide/' },
+            { label: 'S7', href: '/docs/flowfuse-nodes/edge/s7/' },
             { label: 'EtherNet/IP', href: '/blog/2025/10/using-ethernet-ip-with-flowfuse/' },
             { label: 'Serial', href: '/blog/2025/07/connect-legacy-equipment-serial-flowfuse/' },
             { label: 'REST', href: '/docs/node-red/integration-technologies/rest/' },
@@ -171,7 +172,7 @@ const FAQ_DISPLAY = FAQ.map(item => ({
 
 useSchemaOrg([
     defineWebPage({ '@type': 'FAQPage' }),
-    ...FAQ.map(item => defineQuestion(item)),
+    ...FAQ.map(item => defineQuestion({ question: item.question, answer: faqAnswerText(item.answer) })),
 ])
 </script>
 
@@ -205,7 +206,7 @@ useSchemaOrg([
             avatar="/images/customer-headshots/felix-reck-walter-tools.png"
             result="Walter Tools scaled from 1 to 130+ instances with the same IT team."
             result-link-text="Walter Tools"
-            result-href="/customer-stories/scaling-industrial-iot-operations-while-maintaining-competitive-edge/"
+            result-href="/customer-stories/multi-plant-machine-data-collection/"
         />
 
         <!-- Install: /ai/ (AgentSetupTabs) -->
@@ -298,7 +299,7 @@ useSchemaOrg([
       </div>
     </section>
 
-    <!-- What sits behind it: /industries/aerospace-components/ ("Use Cases") -->
+    <!-- What sits behind it: /industries/aviation-aerospace/ ("Use Cases") -->
     <section class="w-full py-16 px-6 comparison-section-bg">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="max-md:text-center">OT Device Management and IoT Fleet Management</h2>
@@ -335,7 +336,7 @@ useSchemaOrg([
       <div class="max-w-screen-lg mx-auto">
         <h2 class="mb-1 text-center md:text-left">Frequently Asked <span class="text-indigo-600">Questions</span></h2>
         <div class="-mt-20">
-          <BlogFaq :faq="FAQ_DISPLAY" variant="page" />
+          <Faq :faq="FAQ_DISPLAY" variant="page" />
         </div>
       </div>
     </div>

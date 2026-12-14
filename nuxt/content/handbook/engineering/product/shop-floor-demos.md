@@ -97,6 +97,7 @@ The settings to work with:
 - Microphone on a separate audio track, if you're narrating.
 - Check free disk space is above 20 GB before starting.
 - Record, do not stream.
+- If you add a webcam video source to record yourself, it sits on top of the screen capture. Move or resize it so it does not hide anything important on screen, such as the input box of FlowFuse Expert or any other AI assistant you use: every prompt you type must be readable in the recording. Check the layout in the OBS preview with the assistant open before you start.
 
 ## Demo Candidates
 The following is an outstanding list of wanted demos - if you claim a demo on this page, make sure to drop a message in **#proj-flowfuse-demos**. Each demo builds one of the following use cases. They are stretch goals: you will probably not deliver the full spec in an hour, and where you stop is part of the result. If you record more than one demo, cover all three use cases before you record a second demo of the same one.

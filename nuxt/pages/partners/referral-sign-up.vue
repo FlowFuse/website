@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Ported from src/partners/referral-sign-up.njk (11ty), which this replaces. Same page,
-// same copy, same classes from src/css/style.css.
+// same copy, same classes from nuxt/assets/css/style.css.
 //
 // What the port changes on purpose:
 //  - hs-form.njk becomes <HubSpotForm>, keeping the same form id, cta event and
@@ -20,6 +20,7 @@ const BENEFITS = [
 
 useSeoMeta({
     title: 'Partnership program',
+    description: 'Join the FlowFuse Referral Program: recommend FlowFuse to teams building with Node-RED and get rewarded for spreading the word about FlowFuse.',
     ogUrl: 'https://flowfuse.com/partners/referral-sign-up/',
     twitterSite: '@FlowFuseinc',
 })

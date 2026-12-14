@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BLOG_TAG_TOPICS, BLOG_TAGS, isFuturePost } from '../../composables/useBlogList'
+import { BLOG_TAG_TOPICS, BLOG_TAGS, useIsFuturePost } from '../../composables/useBlogList'
 import { getAllBlogPosts } from '../../utils/sharedContent'
 // Handed to ContentRenderer explicitly below. Nuxt Content resolves a markdown component tag
 // against a registry it builds while parsing, and reaches it through an async loader. These
@@ -7,10 +7,13 @@ import { getAllBlogPosts } from '../../utils/sharedContent'
 // even though it works in dev. Passing the components directly skips the registry entirely.
 import FeatureTierBadges from '../../components/content/FeatureTierBadges.vue'
 import FeatureReleaseLinks from '../../components/content/FeatureReleaseLinks.vue'
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
+import blogTagButtons from '../../data/blogTags.json'
 
 definePageMeta({ layout: 'default' })
 
 const route = useRoute()
+const isFuturePost = useIsFuturePost()
 const slugParts = computed(() => (Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]).filter(Boolean))
 
 const routeInfo = computed(() => {
@@ -55,7 +58,8 @@ const { data: allPosts } = await useAsyncData(
         const all = await getAllBlogPosts()
         // Only the fields this page needs travel into its payload; the shared cache
         // itself holds the wider field set other pages (listing, author) need.
-        return all.map(post => ({ path: post.path, title: post.title, date: post.date, tags: post.tags }))
+        return all.filter(post => !isFuturePost(post.date))
+            .map(post => ({ path: post.path, title: post.title, date: post.date, tags: post.tags }))
     }
 )
 
@@ -119,17 +123,25 @@ const listingDescription = computed(() => {
         ? `Explore FlowFuse articles about ${topic}, with practical guides, technical insights, examples, and updates for industrial teams.`
         : `Browse page ${pageNumber} of FlowFuse's ${topic} articles for practical guidance, product insights, technical tutorials, and industry updates.`
 })
-const seoTitle = computed(() => page.value?.metaTitle || pageTitle.value)
+const BLOG_TAG_LABELS: Record<string, string> = Object.fromEntries(
+    [...blogTagButtons.map(b => [b.value, b.label]), ['tips', 'Tips']],
+)
+const listingTitle = computed(() => {
+    const { tag, page: pageNumber } = routeInfo.value
+    const base = tag ? (BLOG_TAG_LABELS[tag] || tag) : 'Blog'
+    return pageNumber > 1 ? `${base}, Page ${pageNumber}` : base
+})
+const seoTitle = computed(() => routeInfo.value.kind === 'listing' ? listingTitle.value : (page.value?.metaTitle || pageTitle.value))
 const canonicalUrl = computed(() => `https://flowfuse.com${route.path}`)
 const absoluteImage = computed(() => heroImage.value.startsWith('http') ? heroImage.value : `https://flowfuse.com${heroImage.value}`)
 
-// Posts get the "Blog" qualifier on the brand name; the listing doesn't (its own
-// title already says "Blog"). og:title infers from the resolved title. Needs an
+// Posts and topic listings get the "Blog" qualifier on the brand name; the main listing
+// doesn't (its own title already says "Blog"). og:title infers from the resolved title. Needs an
 // explicit high tagPriority in its own useHead call — nuxt-seo-utils pushes its own
 // global siteName with tagPriority: 'low', and that otherwise wins over a
 // page-level override regardless of registration order.
 useHead({
-    templateParams: { siteName: () => routeInfo.value.kind === 'post' ? 'FlowFuse Blog' : 'FlowFuse' },
+    templateParams: { siteName: () => (routeInfo.value.kind === 'post' || routeInfo.value.tag) ? 'FlowFuse Blog' : 'FlowFuse' },
 }, { tagPriority: 1000 })
 
 useSeoMeta({
@@ -159,7 +171,7 @@ if (routeInfo.value.kind === 'post') {
         }),
         computed(() => page.value?.structuredData?.faq?.length ? {
             '@type': 'FAQPage',
-            mainEntity: page.value.structuredData.faq.map(item => defineQuestion({ name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+            mainEntity: page.value.structuredData.faq.map(item => defineQuestion({ name: item.question, acceptedAnswer: { '@type': 'Answer', text: faqAnswerText(item.answer) } })),
         } : undefined),
         computed(() => page.value?.structuredData?.howto ? defineHowTo({
             name: page.value.structuredData.howto.name || pageTitle.value,
@@ -170,13 +182,16 @@ if (routeInfo.value.kind === 'post') {
         }) : undefined),
     ])
 }
+
+useKatexStyles()
 </script>
 
 <template>
   <BlogListing v-if="routeInfo.kind === 'listing'" :tag="routeInfo.tag" :page="routeInfo.page" />
 
   <div v-else-if="page" class="w-full page post">
-    <div class="post-title container m-auto text-center max-lg:px-6 flex mt-6 mb-6 md:max-w-screen-lg md:mt-12">
+    <!-- z-index 3: above the article container (every .container is 2), so the byline tooltip isn't covered -->
+    <div class="post-title container m-auto text-center max-lg:px-6 flex mt-6 mb-6 md:max-w-screen-lg md:mt-12" style="z-index: 3">
       <div class="text-left md:pr-32">
         <label>Article</label>
         <h1>{{ page.title }}</h1>
@@ -223,6 +238,12 @@ if (routeInfo.value.kind === 'post') {
               class="hover:underline"
               title="Every FlowFuse article is reviewed by a subject-matter expert before publishing."
           >Expert Reviewed</NuxtLink>
+          <div class="ml-2 max-sm:hidden">
+            <PreferredSourceButton position="byline" tooltip="side" />
+          </div>
+          <div class="basis-full mt-3 sm:hidden">
+            <PreferredSourceButton position="byline" variant="bar" />
+          </div>
         </div>
       </div>
     </div>
@@ -232,7 +253,7 @@ if (routeInfo.value.kind === 'post') {
         <div class="ff-prose min-w-0">
           <Breadcrumbs :items="breadcrumbItems" class="mb-4" />
 
-          <div class="prose w-full flex-grow">
+          <div class="prose ff-blog-article w-full flex-grow">
             <div class="mb-4 hero-img">
               <div v-if="page.video" class="w-full" style="margin-top: 20px; margin-bottom: 20px;">
                 <LiteYoutube :videoid="page.video" :title="page.title" />
@@ -259,7 +280,7 @@ if (routeInfo.value.kind === 'post') {
 
           <div v-if="page.structuredData?.faq?.length" class="prose mt-12">
             <h2 class="mb-1">Frequently Asked Questions</h2>
-            <BlogFaq :faq="page.structuredData.faq" />
+            <Faq :faq="page.structuredData.faq" />
           </div>
 
           <BlogAuthorCard v-for="(author, i) in authorMembers" :key="i" :author="author" />
@@ -268,22 +289,12 @@ if (routeInfo.value.kind === 'post') {
         <div class="w-72 max-w-full flex-shrink-0">
           <div class="mt-6 flex flex-col">
             <HandbookToc :links="page?.body?.toc?.links" :ui="{ root: 'static' }" />
-            <div class="mb-6 pt-6 border-t-2">
-              <h3 class="mb-3">Like what you're reading?</h3>
-              <a
-                  class="text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline"
-                  href="https://www.google.com/preferences/source?q=flowfuse.com"
-                  target="_blank"
-                  rel="noopener"
-              >Add FlowFuse as a preferred source</a>
-              <p class="text-xs text-gray-500 mt-1 mb-0">On the page that opens, check the box next to flowfuse.com to see more of our articles in your Google Search results.</p>
-            </div>
           </div>
           <div class="sticky top-20">
             <h3 class="mb-3 pt-6 border-t-2">{{ relatedHeading }}</h3>
             <ul class="ml-6 list-disc">
               <li v-for="post in postsToShow" :key="post.path" class="mb-3">
-                <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
+                <NuxtLink :to="withTrailingSlash(post.path)">{{ post.title }}</NuxtLink>
               </li>
             </ul>
             <div class="mb-6 pb-6 pt-6 border-t-2">
@@ -291,7 +302,7 @@ if (routeInfo.value.kind === 'post') {
             </div>
             <div class="mt-3 pt-6 flex flex-col border-t-2">
               <h3>Sign up for updates</h3>
-              <HubSpotForm form-id="159c173d-dd95-49bd-922b-ff3ef243e90c" cta="cta-blog-subscribe" reference="article" />
+              <FooterNewsletter reference="article" title="" description="" />
             </div>
           </div>
         </div>

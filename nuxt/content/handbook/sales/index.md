@@ -1,10 +1,10 @@
 ---
-title: "Commercial Organization"
+title: "Sales"
 ---
 
-# Commercial Organization
+# Sales
 
-The Commercial Organization owns how FlowFuse turns product capability into
+The Sales organization owns how FlowFuse turns product capability into
 realized customer value — from the first commercial conversation through
 adoption, expansion, and long-term success. It is more than a revenue function:
 it is a unified commercial team responsible for building customer relationships,
@@ -45,7 +45,7 @@ sustainably.
 
 ## Organizational structure
 
-The Commercial Organization is led by the **VP of Sales**, who oversees the five
+The Sales organization is led by the **VP of Sales**, who oversees the five
 functions. Each function has distinct responsibilities, but we operate as a
 single, collaborative department aligned around customer value and commercial
 growth, with strong cross-functional collaboration across Product, Marketing,
@@ -84,7 +84,7 @@ rules.
 - [Forecast Review](./forecast-review.md)
 - [Sales Deck](./sales-deck.md) and [Pricing Decks](./pricing-decks.md)
 - [HubSpot](./hubspot.md) — CRM lifecycle stages and conventions
-- [Legal](./legal.md) and [Sales Compensation Plan](./commission-plan/)
+- [Legal](./legal.md) and [Sales Compensation Plan](./commission-plan/) ([how commissions are paid out](/handbook/operations/commission-payment/#processing-sales-commission))
 - [Deal Board](https://app-eu1.hubspot.com/contacts/26586079/objects/0-3/views/all/board)
 - [Sales playbook (internal)](https://docs.google.com/document/d/1Jrt5sNg46wngQ5UAii8sbN94PTlIAscOWrFcOhSVNPE/edit){rel="nofollow"}
 - [SPICED Sales Framework](https://docs.google.com/spreadsheets/d/1WKz_ll6bLxkkRlZ4K94Va1laGksHXleo8Pnv0aB08lU)

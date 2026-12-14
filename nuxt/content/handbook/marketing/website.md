@@ -16,7 +16,7 @@ sitemap:
 
 The event banner at the top of the website can display more than one event or announcement.
 
-To add or update an event, you'll need to modify the [following file](https://github.com/FlowFuse/website/blob/main/src/_data/events.yaml). The information should be formatted as follows for each banner:
+To add or update an event, you'll need to modify the [following file](https://github.com/FlowFuse/website/blob/main/nuxt/data/events.yaml). The information should be formatted as follows for each banner:
 
 ```text
 - type: "Webinar"
@@ -73,7 +73,7 @@ Guidelines for including images:
 
 If you need to include things other than images, e.g. Video or resource bundles (zip files), these should be uploaded to the `website-data` S3 bucket in the Production AWS account. The exceptions are YouTube videos and short WebM clips (see below) — both are embedded without an S3 upload.
 
-This can be done by [Ben](/about#ben-hardill), [Nick](/about#nick-oleary), [Piotr](/about#piotr-pawlowski) or [ZJ](/about#zeger-jan-van-de-weg).
+This can be done by the FlowFuse engineering team.
 
 A URL will be made available to include in the post.
 
@@ -101,32 +101,7 @@ For short, silent, looping animations that would otherwise be a GIF, check a `.w
 
 Meta keywords are a type of HTML metadata that describe the topics covered by a page. **Major search engines (Google, Bing) have not used meta keywords as a ranking signal since 2009** — setting them has no effect on search visibility or rankings.
 
-They are still output in the HTML on 11ty-served pages and may be used by site-search tools (such as Algolia) or other non-Google indexers, but they should not be treated as an SEO lever.
-
-### Default Keywords
-
-By default, each 11ty-served webpage on the FlowFuse website includes a set of predefined keywords: :site-value{path="messaging.keywords"}. These default keywords are relevant to the overall theme of the website.
-
-### Priority of Keywords
-
-On 11ty-served pages, meta keywords are populated in this priority order:
-
-1. **Meta Keywords:** Keywords specified in the front matter under `meta.keywords`.
-2. **Keywords:** If no `meta.keywords` are found, the `keywords` front matter field is used.
-3. [**Tags:**](/handbook/marketing/content-strategy/blog/#tags) If neither field is set, the page's tags are used.
-4. **Default Keywords:** Always appended as a fallback.
-
-### Adding Meta Keywords
-
-To specify meta keywords for a page, include them in the front matter:
-
-```yaml
----
-title: Example Page
-meta:
-  keywords: flowfuse, flows, manufacturing
----
-```
+A few pages still set them, in the page's own `.vue` file (`keywords` in its `useSeoMeta` call), and they may be used by site-search tools (such as Algolia) or other non-Google indexers, but they should not be treated as an SEO lever. A `keywords` or `meta.keywords` field in a markdown page's front matter is not read.
 
 ## Call-to-Action Buttons
 
@@ -134,17 +109,19 @@ The site has five main call-to-action destinations, each with **fixed copy** —
 
 | Component        | Goes to                           | Button text                                          |
 | ---------------- | --------------------------------- | ---------------------------------------------------- |
-| `<CtaSignUp>`    | `app.flowfuse.com/account/create` | "Free Trial" (nav) or "Try it out" (everywhere else) |
+| `<CtaSignUp>`    | `/build-with-us/` | "Build With Us" |
 | `<CtaSignIn>`    | `app.flowfuse.com`                | "Sign In"                                            |
 | `<CtaContactUs>` | `/contact-us/`                    | "Contact Us"                                         |
-| `<CtaBookDemo>`  | `/book-demo/`                     | "Book a Demo"                                        |
+| `<CtaBookDemo>`  | `/book-demo/`                     | "Talk to Us"                                         |
 | `<CtaPricing>`   | `/pricing/`                       | "View Pricing"                                       |
 
-Contact Us vs. Book a Demo: these two CTAs carry different intent signals and should be treated accordingly. Contact Us is for general inquiries — support questions, partnership asks, anything that isn't a sales-ready request. Book a Demo is a high-intent motion: someone clicking it has effectively raised their hand to buy, so the path from click to booked call should have as little friction as possible. This is why Book a Demo needs to be visible from the main nav and not buried.
+Contact Us vs. Talk to Us: these two CTAs carry different intent signals and should be treated accordingly. Contact Us is for general inquiries — support questions, partnership asks, anything that isn't a sales-ready request. Talk to Us is a high-intent motion: someone clicking it has effectively raised their hand to buy, so the path from click to booked call should have as little friction as possible. This is why Talk to Us needs to be visible from the main nav and not buried.
 
 If a page needs different wording than what's listed above, that's a sign the destination needs a sixth CTA, not a new prop on these five or custom inline code.
 
-**These components only exist on Nuxt-rendered pages** (`nuxt/pages/`, `nuxt/content/`), part of the site is still served by Eleventy and doesn't have access to them yet. On an Eleventy page, a CTA is still a hand-written `<a class="ff-btn ...">` link.
+They are available on every page: in `.vue` pages under `nuxt/pages/`, and in markdown under `nuxt/content/`.
+
+**Inline links are tracked too.** A link inside a sentence can use whatever wording fits the text: "sign up for a free trial", "contact us", and so on. If it points at one of the five destinations above, it reports the same analytics event as the matching button, with `inline-link` as its position, on every page. To avoid typing the URL, write the destination's name instead: `[try it for free](cta:signUp)`, with parameters if the link needs them: `[contact us](cta:contactUs?subject=Certified%20Nodes)`. The names are `signUp`, `signIn`, `contactUs`, `bookDemo` and `pricing`. In a `.vue` page, the same link is `<CtaLink destination="signUp" position="...">try it for free</CtaLink>`.
 
 ### Choosing a style
 
@@ -187,7 +164,7 @@ Every component takes the same `variant` prop, which controls the look. Click "S
   :::
 ::
 
-There's also a `nav-text` variant — the plain, no-underline treatment used for "Free Trial" (main nav) and "Sign In" (utility bar). It's not meant for general use in page content, so it's not in this gallery; stick to the five variants above for anything outside the nav.
+There's also a `nav-text` variant — the plain, no-underline treatment used for "Sign In" (utility bar). It's not meant for general use in page content, so it's not in this gallery; stick to the five variants above for anything outside the nav.
 
 There's a sixth variant, `ghost`, for a button that reads like a solid one (bold, uppercase, same padding) but has no background or border. Because it has no background of its own, it needs a `color` to know what text color to use, and an `icon` to add a trailing icon:
 
@@ -231,6 +208,7 @@ The dark card above is just to make the white text visible in this doc, use `col
 | `plan`     | No       | Which pricing plan the button belongs to, if relevant (e.g. `edge`, `hub`, `fleet`) — also shows up in analytics                              |
 | `color`    | No       | Only for `variant="ghost"`: `primary`, `highlight`, or `white` — which text color to use, since a ghost button has no background to imply one |
 | `icon`     | No       | An icon name to show after the button text, e.g. `i-lucide-arrow-right`                                                                       |
+| `query`    | No       | URL parameters added to the link, e.g. `:query='{"subject": "Certified Nodes"}'` or utm properties. The destination, button text and tracking stay the same |
 
 ### One-off links (`CtaCustom`)
 
@@ -275,17 +253,9 @@ In many cases, this helps keep changes focused and iterations small when the pag
 
 For design-related considerations, see the [Design Review process](/handbook/design/process/#design-review).
 
-## New Pages Must Be Built in Nuxt
+## Where Files Go
 
-The site is migrating from Eleventy (11ty) to Nuxt, section by section, as 11ty is phased out. Any brand-new page (a landing page, a campaign page, etc.) needs to be built in Nuxt, never as a new page in the old 11ty system, even if it looks like the fastest way to copy an existing 11ty page's pattern.
-
-A test in the site's automated test suite catches this automatically: a pull request that adds any brand-new `.njk` file (the file type 11ty page templates are built with) fails the PR's required checks until it's moved to Nuxt. Editing an existing `.njk` page is unaffected; this only catches genuinely new pages.
-
-This only looks at `.njk` files, so it never affects the markdown and images you add day to day. New blog posts, webinars, blueprints, changelog entries, and customer stories are all `.md` files (plus their images), not `.njk`. Keep publishing those as normal.
-
-That also means a brand-new page built as a `.md` file reusing an existing 11ty layout (rather than a new `.njk`) will not fail this check. The rule above still applies to it: build it in Nuxt. The test is a safety net for the most common case, not a substitute for following the rule.
-
-If a page truly needs to ship on 11ty before its Nuxt equivalent exists, a member of the GitHub "admin" team can merge anyway via "Merge without waiting for requirements to be met".
+The whole site is built with Nuxt. Markdown content lives in `nuxt/content/` (blog posts in `nuxt/content/blog/`, changelog entries in `nuxt/content/changelog/`), and everything served as a file, images included, lives in `nuxt/public/` at the path it is served from. The old `src/` folder is gone: a file added there is never published, and the site's automated tests fail a pull request that adds one.
 
 ## Pull Request Scope
 
