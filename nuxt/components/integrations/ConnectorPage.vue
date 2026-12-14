@@ -2,10 +2,9 @@
 import { faqAnswerText } from '../../lib/faq-answer.mjs'
 import type { ConnectorPageContent } from '../../types/connector-page'
 
-// The "better together" connector pages: /integrations/tulip-connector/ and the MES and ERP
-// pages beside it (/integrations/siemens-opcenter-connector/, /integrations/sap-erp-connector/,
-// ...). Same building blocks as /use-cases/mes/ (gradient bands, comparison table, framed
-// capability rows, Faq, IndustryPageCta).
+// The "better together" connector pages under /integrations/, starting with
+// /integrations/tulip-connector/. Same building blocks as /use-cases/mes/ (gradient bands,
+// comparison table, framed capability rows, Faq, IndustryPageCta).
 //
 // The argument is FlowFuse's Better Together message: the plant doesn't need fewer systems, it
 // needs the one it already runs and the rest to work together. Nothing is torn out, and the gap
