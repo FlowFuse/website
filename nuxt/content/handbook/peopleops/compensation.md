@@ -1,5 +1,5 @@
 ---
-navTitle: Compensation
+title: "Compensation"
 ---
 
 # Compensation
@@ -42,10 +42,24 @@ accompanied by an [exhibit](https://docs.google.com/document/d/1kYxnzVR0lh0GIZ1F
 When the terms of the next years compensation plan are signed they should be put
 into this [private Google Drive directory](https://drive.google.com/drive/folders/1yVryN4Kir7n8TLbM_cEttXb_rDC2ORn2) by managment.
 
+### Submitting Compensation & Role Change Requests
+
+Whether an adjustment is part of the regular annual cycle or a separate off-cycle event, all changes must be formally logged for People Ops review.
+
+Managers must submit a request via this asana [form](https://form.asana.com/?k=1T6oZY_UfQOImFXcimRoIQ&d=1213818720452348), for any of the following actions:
+
+- Annual & Off-Cycle Raises: Any adjustments to base salary or commissions.
+- Promotions: Moving a team member to a higher level or new title.
+- Transfers: Moving a team member laterally to a different team or department.
+
+Important Note: To maintain equity and budget alignment across FlowFuse, no compensation or role adjustments should be communicated to the team member until People Ops has reviewed the submission and final leadership approval is secured. 
+
 ## Sales Commissions
 
 FlowFuse pays out commissions to sales reps, the terms of which are to be found
-in the [Sales Compensation Plan](/handbook/sales/commission-plan/).
+in the [Sales Compensation Plan](/handbook/sales/commission-plan/). The process
+and tasks for paying them out are described in the Operations handbook, under
+[Processing Sales Commission](/handbook/operations/commission-payment/#processing-sales-commission).
 
 ## Performance Review
 
@@ -97,7 +111,9 @@ account. You'll need to link your family, see also [their docs](https://support.
 
 ##### Launch Lunch
 
-A lunch is organized to celebrate every release, and team members participating in a social Zoom call are encouraged to order a meal. You can [expense](./expenses) the lunch, up to a maximum of $25, and all reimbursements must be processed through Deel.
+A lunch is organized to celebrate every release, and team members participating in a launch's social call are encouraged to order a meal. You can [expense](./expenses) the lunch, up to a maximum of $25 USD, and all reimbursements must be processed through Deel under the 'Launch Lunch' expense category.
+
+Reimbursement is capped at $25. If the receipt is higher, upload the full receipt but enter $25 as the requested amount in Deel. The employee will cover the difference from the cap.
 
 ##### Dinner Bonus
 
@@ -158,14 +174,26 @@ Each manager is responsible for ensuring the BizzOps team is informed timely, be
 ## Quarterly & Period-Based Bonuses (MBOs)
 For bonuses tied to quarterly or period-based MBOs:
 * MBOs must be defined at the start of the period.
+* MBOs must be measurable: a specific target, metric, or deliverable with a clear threshold for attainment. 
 * MBOs must be communicated in writing (email is sufficient) between:
 * The manager
 * The employee
 * The CEO (cc)
 
+Confirmation means each party has explicitly agreed to the objectives as written.
+
 Bonuses will not be processed if MBOs are defined or changed after the period has started.
 
 ### Bonus Calculation (MBO Attainment)
+
+Roles with a bonus or commission plan of their own have its formula on their
+role's page:
+
+* Sales reps: [Sales Compensation Plan](/handbook/sales/commission-plan/)
+* Customer Success: [NRR Bonus Formula](/handbook/sales/customer-success/#nrr-bonus-formula)
+* SDR: [First Meetings Bonus Formula](/handbook/marketing/sdr/#first-meetings-bonus-formula)
+
+Bonuses based on MBOs are calculated as described below.
 
 When an MBO is defined as a growth target, attainment is measured based on the proportion of growth achieved, not the absolute value reached.
 
@@ -188,17 +216,21 @@ The baseline is only used to determine the growth and is not included in the att
 
 * Being close to the target in absolute terms does not imply high attainment
 * All growth-based MBOs follow this approach unless explicitly defined otherwise
+* Any changes to a bonus structure mid-cycle must be confirmed in writing to the employee, manager, and CEO. Verbal discussions are not sufficient.
+  Without written confirmation, the original bonus structure remains in effect
 
 
 ## Bonus Review (End of Period)
-* Within 5 business days after period end, the employee sends a final MBO summary to the Manager covering:
+The process and tasks for paying out bonuses are described in the Operations
+handbook, under [Processing Bonuses](/handbook/operations/commission-payment/#processing-bonuses).
+
+* Within 5 business days after period end, the Chief of Staff and the Operations team verify the results against the agreed MBOs, covering:
   * Bonus period (quarter or dates)
   * Agreed MBO goals
   * Results achieved per goal
   * Completion status
   * Supporting artifacts or links
-* The Manager sends reminders at period end and 2 business days before the deadline, if needed.
-* The Manager reviews the submission and confirms:
+* The Manager reviews the verified results and confirms:
   * Thresholds met
   * Attainment percentage (if applicable)
   * Final bonus amount for CEO approval
@@ -215,15 +247,15 @@ Only results achieved within the defined period are considered, even if reportin
 
 ## Processing the Bonus Payment
 Once approved in writing by the CEO:
-* Process the bonus in Deel:
-  * Contractors: add as Bonuses and Incentives
-  * EOR employees: add under Payments and Submissions
+* Process the bonus in Deel, as described in
+  [Wiring the money](/handbook/operations/commission-payment/#wiring-the-money)
 
 * Clearly label the payment as a Bonus, including:
   * Performance period (e.g. “Q4 2025”)
   * Reason for payment (e.g. “Quarterly MBO attainment”)
 
-Bonuses are paid in the next payroll cycle after approval.
+Bonuses are paid out in the next payroll cycle after approval, in the
+[payout currency](/handbook/operations/commission-payment/#currency-of-payout).
 
 ## Template Email — Bonus Confirmation to Employee
 

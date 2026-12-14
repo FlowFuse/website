@@ -1,66 +1,20 @@
 name: Build Site
 on:
+  # FlowFuse/flowfuse's `Publish Documentation` workflow dispatches this by name after a
+  # docs PR merges to main, since a docs change there doesn't push anything to this repo
+  # for Netlify to notice on its own.
   workflow_dispatch:
-  push:
-    branches:
-      - main
   schedule:
+    # Blueprint-library changes don't push here either, so rebuild periodically to pick
+    # those up even if nothing else triggers a deploy in between.
     - cron: "30 9 * * *"
     - cron: "5 16 * * 3,4"
 jobs:
-  build_deploy:
+  trigger_rebuild:
     if: ${{ github.repository == 'FlowFuse/website' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out website repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          path: 'website'
-      - name: Check out FlowFuse/flowfuse repository (to access the docs)
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: 'FlowFuse/flowfuse'
-          ref: main
-          path: 'flowfuse'
-      - name: Generate a token
-        id: generate_token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        with:
-          client-id: ${{ secrets.GH_BOT_APP_ID }}
-          private-key: ${{ secrets.GH_BOT_APP_KEY }}
-          owner: ${{ github.repository_owner }}
-      - name: Check out FlowFuse/blueprint-library repository (to access the blueprints)
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: 'FlowFuse/blueprint-library'
-          ref: main
-          path: 'blueprint-library'
-          token: ${{ steps.generate_token.outputs.token }}
-      - name: Install jq
-        run: sudo apt-get -qy install jq
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-        with:
-          node-version: 24
-          cache: 'npm'
-          cache-dependency-path: './website/package-lock.json'
-      - run: npm run docs
-        working-directory: 'website'
-      - run: npm run blueprints
-        working-directory: 'website'
-      - name: Commit Latest Docs
-        run: |
-          cd ./website
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add src/docs/* -A -f
-          git commit -a -m "Bot: update docs"
-      - name: Commit Latest Blueprints
-        run: |
-          cd ./website
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add src/blueprints/* -A -f
-          git commit -a -m "Bot: update blueprints"
-      - name: Push to 'live' branch
-        run: git push --force origin HEAD:live
-        working-directory: './website'
+      - name: Trigger a Netlify production rebuild
+        run: curl --fail --silent --show-error -X POST "$NETLIFY_BUILD_HOOK"
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}

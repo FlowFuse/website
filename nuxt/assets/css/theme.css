@@ -1,0 +1,104 @@
+/* Skips the preflight reset (unlike the "tailwindcss" shorthand) — it would
+   duplicate the one assets/css/style.css already serves as /css/style.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@nuxt/ui";
+
+/* Utility classes for the nav and footer live in this data file rather than in
+   a template, so name it explicitly: automatic source detection skips JSON. */
+@source "../../data/chrome.json";
+
+/* FlowFuse brand red scale — overrides Tailwind's default so Nuxt UI's
+   primary color tokens match the palette from the branding handbook. */
+@theme {
+    --font-sans: 'Heebo', system-ui, sans-serif;
+
+    --color-red-50:  #FFE8E5;
+    --color-red-100: #FFBFB5;
+    --color-red-200: #FF8A7B;
+    --color-red-300: #FF604F;
+    --color-red-400: #FF3B27;
+    --color-red-500: #FF2400;
+    --color-red-600: #DA3D0B;
+    --color-red-700: #B32E09;
+    --color-red-800: #8D1F06;
+    --color-red-900: #671506;
+    --ui-primary: var(--color-indigo-600);
+    --ui-highlight: var(--color-red-600);
+    --ui-text-highlighted: var(--color-gray-700);
+}
+
+/* Same base heading sizes as assets/css/style.css. Declared here, not just
+   there, because Tailwind v4's Preflight (imported above) loads after that
+   legacy stylesheet in <head> and wins equal-specificity ties on h1-h5.
+   Wrapped in @layer base so inline inline classes (which
+   Tailwind puts in @layer utilities) can still override these: unlayered
+   CSS always beats every @layer regardless of specificity. */
+@layer base {
+    h1 {
+        font-size: 2.75rem;
+        line-height: 3.1rem;
+    }
+
+    h2 {
+        font-size: 2.25rem;
+        line-height: 2.65rem;
+    }
+
+    h3 {
+        font-size: 1.85rem;
+        line-height: 2.3rem;
+    }
+
+    h4 {
+        font-size: 1.4rem;
+        line-height: 1.9rem;
+    }
+
+    h5 {
+        font-size: 1.1rem;
+        line-height: 1.85rem;
+        font-weight: 600;
+    }
+}
+
+/* Wrapped in @layer base, same reasoning as the h1-h5 sizing above: unlayered
+   CSS beats every @layer regardless of specificity, which flattened any
+   component embedded in handbook prose (e.g. the Cta* examples, which render
+   as <a> tags) down to plain blue text. :where(a) additionally zeroes out the
+   extra specificity the element selector would otherwise add over a bare
+   utility class like `.text-inverted`, so any component's own classes win
+   without having to special-case which components to exclude. */
+@layer base {
+    .handbook-content :is(h1, h2, h3, h4, h5, h6) {
+        @apply text-gray-700;
+    }
+
+    .handbook-content :where(a) {
+        @apply text-blue-700 no-underline border-none hover:underline;
+    }
+}
+
+@layer base {
+    *, ::before, ::after {
+        border-color: var(--color-gray-200);
+    }
+}
+
+/* Nuxt UI's own colors runtime plugin (@nuxt/ui/dist/runtime/plugins/colors.js)
+   injects a SEPARATE <style id="nuxt-ui-colors"> tag, regenerated on every
+   page load, with `@layer theme { :root, :host, .light { --ui-primary:
+   var(--ui-color-primary-500); ... } }` - shade 500 is hardcoded in that
+   plugin for light mode (400 for dark), not something app.config can change.
+   The handbook page wraps its content in a `.light` div (see
+   pages/handbook/[...slug].vue), which that rule matches DIRECTLY - a direct
+   match always wins over an inherited value, so it silently downgrades every
+   Cta* button rendered inside handbook prose from indigo-600/red-600 (the
+   brand colors set on :root above, in this file's own @theme block) to
+   indigo-500/red-500. Unlayered here so this can't lose regardless of which
+   layer Nuxt UI's rule ends up in; .handbook-content.light (two classes)
+   also beats a bare .light on specificity alone either way. */
+.handbook-content, .handbook-content.light {
+    --ui-primary: var(--color-indigo-600);
+    --ui-highlight: var(--color-red-600);
+}

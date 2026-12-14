@@ -1,8 +1,16 @@
 ---
-navTitle: Customer Success
+title: "Customer Success"
+navigation:
+  order: 3
 ---
 
 # Customer Success
+
+The Customer Success function owns the customer relationship after the commercial
+close: onboarding, adoption, renewals, and expansion. The **Customer Success
+Manager (CSM)** is the role within Customer Success, accountable for account
+health and for the value customers realize from FlowFuse — measured by customer
+outcomes, not just retention.
 
 FlowFuse CSMs are to drive adoption and expansion within accounts. Customers
 should be provided help and support to connect their assets, build applications
@@ -30,7 +38,9 @@ onboarding progress and completing this process, managing and tracking what's
 being built on our platform and the strategic significance, and ensuring
 inspiration to build new things right after. Throughout having customers achieve
 value and Return on Investment (ROI), cultivating internal champions, and
-driving strategic expansion (horizontal and vertical). CSMs are also the primary
+driving strategic expansion (horizontal and vertical) — see
+[Expansion Deals](/handbook/sales/hubspot/#expansion-deals) for when a CSM
+owns an expansion deal directly versus when the AE does. CSMs are also the primary
 FlowFuse contact that can establish and accelerate the pace of replacing or
 augmenting legacy MES/SCADA systems with our product. In turn resulting in
 higher net revenue retention (NRR) rates, and the development of strong customer
@@ -53,8 +63,6 @@ as follows:
 | Cohort     | Key Traits                                                     |
 | ---------- | -------------------------------------------------------------- |
 | Trial      | Not paying for services                                        |
-| Starter    | Low number of Node-RED instances                               |
-| Pro        | Smaller applications, collaboration on applications            |
 | Enterprise | Large scale applications, extensive use of FlowFuse's features |
 
 You can view our current customer-base and their cohorts in
@@ -71,7 +79,7 @@ however important to consider that some customers would not benefit from our
 broadest offerings of services. Appropriate resources should be put into
 customers who have found lasting value further up the cohorts table.
 
-To ensure a smooth onboarding experience and long-term success for our customers, we follow a structured [Customer Success Playbook](https://docs.google.com/document/d/1LqttB5AWueJfahdCciqloS4MSRhDZQRVHjla5xR4toU/edit?tab=t.0#heading=h.rwalcx5xuqez) for our Pro and Enterprise customers. This playbook outlines key activities, engagement points, and best practices that guide our Customer Success team in supporting each customer’s goals throughout their journey with FlowFuse.
+To ensure a smooth onboarding experience and long-term success for our customers, we follow a structured [Customer Success Playbook](https://docs.google.com/document/d/1LqttB5AWueJfahdCciqloS4MSRhDZQRVHjla5xR4toU/edit?tab=t.0#heading=h.rwalcx5xuqez) for our Enterprise customers. This playbook outlines key activities, engagement points, and best practices that guide our Customer Success team in supporting each customer’s goals throughout their journey with FlowFuse.
 
 ## Playbooks
 
@@ -226,17 +234,22 @@ customer direct to a repo for a 3rd party node question.
 
 #### SLA
 
-Support availability and response times are defined by the customer’s subscription level:
+All paying customers get a Standard Support SLA by default. A faster, Enterprise-level SLA can be purchased and negotiated as an upgrade.
 
-- Pro (Standard Support) 
+- Standard Support (Legacy -- Pro  Tier Support)
   - Support available 24 × 5 (Monday to Friday, UTC-2 timezone)
-  - First Response SLA: Next business day (within 24 hours)  
-  - Support tickets can be submitted at [our Support Form](https://flowfuse.com/support/)
+  - First Response SLA: Next business day (within 24 hours)
+  - Support tickets can be submitted at [our Support Form](/support/)
 
-- Enterprise (Enterprise Support)
+- Enterprise Support (default for all paying customers)
   - Support available 24 × 5 (Monday to Friday, UTC-2 timezone)
-  - First Response SLA: 4 hours  
-  - Support tickets can be submitted at [https://flowfuse.com/support/](https://flowfuse.com/support/)
+  - First Response SLA: 4 hours
+  - Support tickets can be submitted at [https://flowfuse.com/support/](/support/)
+ 
+- Premium Support (purchasable/negotiable upgrade)
+  - Support available 24 × 5 (Monday to Friday, UTC-2 timezone)
+  - First Response SLA: 2 hours
+  - Support tickets can be submitted at [https://flowfuse.com/support/](/support/)
 
 #### Escalation
 
@@ -349,7 +362,7 @@ should happen without customers even noticing.
    providing personalized help to ensure a smooth process.
 
 ## Handling Requests from Self-Hosted Customers to Enable FlowFuse Assistant
-The [FlowFuse Assistant](https://flowfuse.com/docs/user/expert/#flowfuse-assistant-plugin) is enabled by default for Cloud customers. Self-hosted customers can use it, too, but must request access through support. 
+The [FlowFuse Assistant](/docs/user/expert/) is enabled by default for Cloud customers. Self-hosted customers can use it, too, but must request access through support. 
 
 When a customer requests access to the FlowFuse Assistant, do the following:
 1. Route the request to Engineering
@@ -359,3 +372,49 @@ When a customer requests access to the FlowFuse Assistant, do the following:
    On the deadline day, go through the remaining instances and restart them.
    Check that each one comes back online properly, and assist customers with any
    issues that come up.
+
+## Customer Success Bonus Structure
+
+The Customer Success team is compensated under a quarterly bonus plan that
+rewards the retention and growth of their total portfolio. This is a bonus, not a
+commission: it's based on the performance of the whole portfolio, rather than a
+percentage of the value of individual deals.
+
+### Bonus Components
+Payouts are based on one goal. Note that specific targets are subject to review at the start of each fiscal year or quarter.
+
+- Net Retention Revenue (NRR): Measured against a 115% NRR goal. (100% NRR = 0% payout; 115% NRR = 100% payout).
+**_Note: overachieving the NRR goal comes with a proportional upside bonus._**
+
+#### NRR Bonus Formula
+
+The NRR portion of the payout is calculated on a linear scale between the baseline and goal:
+
+Variables
+- $X$: Achievement (Actual Net Retention Rate)
+- $Y$: Baseline (The 100% minimum threshold)
+- $G$: Goal (The target NRR for a standard 100% bonus payout)
+- $B_{\text{target}}$: Target Bonus (The dollar amount paid if the CSM exactly hits goal $G$)
+
+**Formula**
+
+$$
+\text{Bonus} = \max \left( 0, B_{\text{target}} \times \frac{X - Y}{G - Y} \right)
+$$
+
+The process and tasks for paying out this bonus, including timelines and
+currency, are described in the Operations handbook, under
+[Processing the CSM Bonus](/handbook/operations/commission-payment/#processing-the-csm-bonus).
+
+### When Transactions are Credited
+Transactions are credited towards the bonus based on the date the transaction is signed, or notice is given, ensuring CSMs are recognized in the quarter the outcome is determined.
+
+| Metric                | Credit Date for Bonus        |
+| ----------------------| -----------------------------|
+| Churn                 | Notice/Cancellation Date     |
+| Expansion (In-Term)   | Signing Date                 |
+| Expansion (Renewal)   | Signing Date                 |
+| Renewal               | Signing Date                 |
+| Contraction           | Notice Date                  |
+
+**Example: If a renewal is signed in Q4 but the Effective Start Date is in Q1, it counts towards the Q4 bonus.**

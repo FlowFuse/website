@@ -1,0 +1,5 @@
+title: "Sales"
+navigation:
+  group: "Sales"
+  icon: i-lucide-trending-up
+  order: 7

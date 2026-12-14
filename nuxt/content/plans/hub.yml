@@ -1,0 +1,16 @@
+title: Hub
+tierId: hub
+order: 2
+description: Integrate and orchestrate data across enterprise systems, APIs and databases with centralised governance.
+badge: For IT teams
+features:
+  - Git Integration
+  - High Availability
+  - BAA for HIPAA
+  - Protected Instances
+  - Certified Nodes - IT
+  - Blueprints - IT Apps
+bestFitFor:
+  - IT teams moving data between ERPs, databases, and cloud APIs.
+  - Complex data sets that need governed integration and orchestration.
+  - Custom deployments at the data and orchestration level.

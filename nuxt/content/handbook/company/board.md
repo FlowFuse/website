@@ -1,34 +1,59 @@
 ---
-navTitle: Board & Investors
+title: "Board & Investors"
 ---
 
 # Board meetings
 
 There are Board Meeting Cadence with 4 official 120-minute meetings per year
-(once per quarter) about 1 month after the quarter closes, interspersed with 4
-60-minute informal meetings that are focused on metrics and cover one strategic
-topic for a deep dive.
+(once per quarter) about 1 month after the quarter closes.
 
 Scheduling is done by sending out a [Doodle](https://doodle.com/en/) to ensure
 it's low friction for all participants.
 
-Board meeting dates are planned and communicated at the beginning of each calendar year. Before confirming dates, ensure there are no major conflicts (e.g. company events, holidays, or key stakeholder unavailability). One (1) month prior to each Board meeting, reconfirm the scheduled date and check for any new conflicts. Any changes or cancellations must be communicated to the Board at least one (1) month in advance, and if a meeting is cancelled, all Board members must be notified.
+Board meeting dates are scheduled and communicated at the beginning of each
+calendar year. Before confirming dates, ensure there are no major conflicts
+(e.g. company events, holidays, or key stakeholder unavailability). One (1) month
+prior to each Board meeting, reconfirm the scheduled date and check for any new
+conflicts. Any changes or cancellations must be communicated to the Board at least
+one (1) month in advance, and if a meeting is cancelled, all Board members must
+be notified.
 
 ## Calendar invites
 
-Since some of the folks invited alternate meetings they attend, we have two
-sequences of invites scheduled to recur at 26 weeks (instead of one sequence at
-13 weeks). This is important to note since this means that if you want to link
-something in the meeting invite (e.g. a doc or slides), it must be edited in two
-places. This is more reasonable than manually adding folks to the meeting in
-alternating succession.
+Calendar invites include:
+* Board members
+* Board observers
+* (optional) smaller, follow-on investors
+* including our legal counsel.
+* Chief of Staff
+* VP of Sales
 
-Calendar invites include all the folks expected to be at the board meeting,
-including our legal counsel.
+For a full and up-to-date list of board members, observers, legal counsel, and
+key stakeholders to include, refer to the [FF Executive Assistant Guide](https://docs.google.com/document/d/1dkQaHjTDs8OIKQaUcPZe5RVliu-yY6RjmBnJXnfhr0U/edit?tab=t.0#heading=h.xtkvy2qm8i83)
+specifically the Name Familiarity & Relationship table, which includes all BoD members, observers, and legal contacts.
 
-COS and VP of Sales should be included on all board meeting calendar invites. When sending the calendar invite, attach the board deck (as a PDF) so attendees have it ahead of time.
+When creating the calendar invite, attach the board deck (as a Google Slides link)
+so attendees have it ahead of time. The deck will be empty a few months out,
+but allows the company to iterate on the deck as the meeting comes closer. Ensure
+that all participants of the meeting have access to the presentation slides.
 
-For a full and up-to-date list of board members, observers, legal counsel, and key stakeholders to include, refer to the [FF Executive Assistant Guide](https://docs.google.com/document/d/1dkQaHjTDs8OIKQaUcPZe5RVliu-yY6RjmBnJXnfhr0U/edit?tab=t.0#heading=h.xtkvy2qm8i83) — specifically the Name Familiarity & Relationship table, which includes all BoD members, observers, and legal contacts.
+Confirm attendance of all participants of the invite, or their respective
+representatives prior to the scheduled meeting.
+
+For Cota Capital, keep Allison Chapman, the venture firm's administrator, in the loop on all board meetings and board requests.
+
+## Board Meeting Attendees
+
+Each quarterly board meeting should include the following representatives. Before sending invites,
+verify that all firms below have a confirmed attendee on the calendar.
+
+Senovo — 1 representative
+We Start the Company / Open Core Ventures — 1 representative
+Cota Capital — 1 representative
+Bright Pixel — 1 representative (board observer)
+Cooley - 1 legal representative
+West Wave Capital — optional
+Uncorrelated — optional
 
 ## The Strategic Timeline
 
@@ -88,7 +113,12 @@ It would be highly appreciated if topics to be discussed are shared in advance w
 It is the CEO's responsibility to manage time in the meeting.
 
 #### Stock Options Approval
-Board approval is required for every new employee's options grant. For each applicable employee, the slide must include:
+Board approval is required for every new employee's options grant. Grants can only be approved when:
+
+- The employee is active.
+- The company has a valid 409A valuation. If the current valuation has expired, a new one must be obtained, and Legal circulates a board consent to approve the new 409A before any grants can proceed.
+
+For each applicable employee, the slide must include:
 
 - Employee name
 - Title
@@ -98,7 +128,7 @@ Board approval is required for every new employee's options grant. For each appl
 - Vesting schedule
 All information must be based on the final, executed offer letter. Employees included on this slide must have completed onboarding prior to the board meeting.
 
-To note: Stock Options cannot be approved when the company's 409A Valuation is expired. 
+Approval of proposed option grants happens either at the board meeting or via written consent circulated to the Board of Directors. Legal manages the Board UWC (unanimous written consent) process to approve the grants. Once approved, Legal updates Carta.
 
 ## Metrics
 
@@ -198,15 +228,40 @@ under the correct year.
 
 ## Monthly Investor Updates
 
-FlowFuse investors get a monthly update sent to them through Carta, which
-contains the KPIs we track and editorialized information from the CEO on company
-performance. For transparency, the company includes financial performance data
-from QuickBooks, and reports on 3 key metrics: ARR, Burn, and Runway.
+FlowFuse investors get a monthly update sent by email, which contains the KPIs
+we track and editorialized information from the CEO on company performance.
+For transparency, the company includes financial performance data from
+QuickBooks, and reports on 3 key metrics: ARR, Burn, and Runway.
 
-The subject is structured as: `FlowFuse <Month> <Year> Update`, for example:
-`FlowFuse May 2025 Update`.
+Additional metrics available to report on and can be found [here](https://docs.google.com/spreadsheets/d/1Ur6GUTlzMPZbWsQGcrsn-OSY1zuFwm54u0dkwXeTtoI/edit?gid=1094745051#gid=1094745051):
+- State of the Union metrics
+- ARR numbers broken down by stage
+- Funnel metrics on pipeline 
+- MQL and program spend
+- Product metrics
+You can find the KPIs updated here on a monthly basis (LINK TBC)
 
-This update should be sent on the 10th of every month, unless there is a delay in the financial review with the controller.
+The subject is structured as: `FlowFuse investor update — <Month> <Year>`, for example:
+`FlowFuse investor update — May 2025`.
+
+This update is sent once the month's financials have closed.
+
+KPIs come from the "Ops Plan FlowFuse" Google Sheet, actuals rows, in the
+column for the closed month:
+- ARR = Total cARR = Self-Service ARR + Sales-Led ARR
+- Burn 3m AVG = the 3mo AVG Burn row for that month
+- Runway until = Cash at Hand / 3m AVG burn, as the sheet computes it
+
+The 3-month average can be distorted by a single cash-positive or cash-heavy
+month. When it is, call out the monthly components (not just the 3m average)
+in the KPI line.
+
+If a previously reported ARR figure has since been restated (e.g. after the
+books close), say so explicitly in the update rather than leaving investors
+to reconcile two different numbers for the same month.
+
+Full-year and quarterly financials are available on request by replying to
+the update.
 
 The template to use:
 
@@ -224,9 +279,11 @@ KPIs (Per end of May)
 [Topic two]
 [Topic three]
 
+Full-year and quarterly financials are available on request — just reply to this email.
+
 Best,
 
-ZJ
+[CEO name]
 ```
 
 ## Major Investors
@@ -243,3 +300,11 @@ The company must deliver the following deliverables to all Major Investors:
 
 One investor in particular wants [this worksheet](https://docs.google.com/spreadsheets/d/10K12_RdNOu81-Ooxh1Vca6dF_EN3VWl2/edit?gid=1113941930#gid=1113941930) to be updated
 every quarter. It's set up to be mostly automatically imported from the Ops Plan.
+
+## Board Member Replacement 
+
+When a board member is replaced:
+
+1. Legal drafts a stockholder consent and circulates it to preferred stockholders for signature.
+2. Legal drafts a form of Indemnification Agreement between FlowFuse and the new board member, and shares it with the CEO and the new board member for signing.
+3. Once both documents are signed, Legal shares copies with us to keep for our records.

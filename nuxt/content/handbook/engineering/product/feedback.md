@@ -1,5 +1,5 @@
 ---
-navTitle: Feedback
+title: "Feedback"
 ---
 
 # Product Feedback
@@ -56,6 +56,10 @@ Users who delete their FlowFuse account are automatically sent a survey through 
 LinkedIn provides a valuable platform for gathering feedback. Creating polls on LinkedIn can provide us with quick, quantitative feedback on specific features or proposed changes. This method also helps us to reach out to a wider network that includes not just our customers, but also industry peers and influencers.
 
 The Product Manager should set up a minimum of one poll every six months, to collect feedback based on the upcoming strategic issues.
+
+### Shop-Floor Demos
+
+Recorded, unedited demos of the platform being used end to end on real shop-floor hardware, filmed by selected engineers and non-engineers from across the company. Every point of friction found becomes a GitHub issue. See [Shop-Floor Demos](./shop-floor-demos.md) for the recording rules and the application scripts to build.
 
 ### Node-RED Community
 

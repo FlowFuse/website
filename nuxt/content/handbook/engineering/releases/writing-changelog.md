@@ -1,5 +1,5 @@
 ---
-navTitle: Changelog Posts
+title: "Changelog Posts"
 ---
 
 # Writing Changelog Posts
@@ -29,10 +29,10 @@ This ensures the team plans changelog work alongside delivery, rather than remem
 
 ## Creating the file
 
-Posts live in the [website repository](https://github.com/FlowFuse/website/tree/main/src/changelog). Navigate to the correct year and month folder for when the feature shipped, and create a new `.md` file. If the folder for that month does not exist yet, create it.
+Posts live in the [website repository](https://github.com/FlowFuse/website/tree/main/nuxt/content/changelog). Navigate to the correct year and month folder for when the feature shipped, and create a new `.md` file. If the folder for that month does not exist yet, create it.
 
 ```
-src/changelog/YYYY/MM/your-post-slug.md
+nuxt/content/changelog/YYYY/MM/your-post-slug.md
 ```
 
 The slug should be short, lowercase, and hyphen-separated, describing the feature you are announcing.
@@ -45,8 +45,9 @@ Every post requires the following fields at the top of the file:
 |---|---|
 | `title` | The name of the feature or change. Title case. Keep it short. |
 | `description` | One sentence summarising the change. This appears in link previews and search results, so it should make sense without any surrounding context. |
-| `date` | The date and time the feature shipped, in `YYYY-MM-DD HH:mm:ss` format (e.g., `2026-03-24 17:00:00`). The timestamp ensures correct sorting when you add multiple features on the same day. |
-| `authors` | Your handle from `src/_data/team`. Leave it out if there is no single clear author. |
+| `date` | The date and time the feature shipped, in `YYYY-MM-DD HH:mm:ss` format (e.g., `2026-03-24 17:00:00`). Zero-pad the month and day. The timestamp ensures correct sorting when you add multiple features on the same day. |
+| `release` | The release this ships in for Self Hosted users, quoted, as `MAJOR.MINOR` (e.g. `"2.33"`). This is the same version you name in the availability note, and the changelog page groups entries by it. Your change is live on FlowFuse Cloud already, so this is the next release that has not shipped yet: take the version from the current [milestone](https://github.com/FlowFuse/flowfuse/milestones). Quote it, or `2.30` is read as the number `2.3`. |
+| `authors` | Your handle from `nuxt/data/team`. Leave it out if there is no single clear author. |
 | `tags` | Always include `changelog`. |
 | `issues` | A list of related GitHub issue URLs. Link any issues that tracked the work this post announces. |
 
@@ -59,6 +60,7 @@ You can start a new changelog post with the following template:
 title: Short Feature Title
 description: One sentence summarising the change, written for a user, not an engineer.
 date: YYYY-MM-DD HH:mm:ss
+release: "X.Y"
 authors: your-handle
 tags:
   - changelog
@@ -93,9 +95,9 @@ To get started:
 ![Alt text describing the UI shown](./images/your-image.png)
 *Caption describing what is shown in context.*
 
-<!-- AVAILABILITY — Include if this is plan- or version-gated. Delete if available to everyone. -->
+<!-- AVAILABILITY — Name the products from the feature's `tiers` in feature-catalog.yml. -->
 
-This feature is available to [plan/tier] users of FlowFuse Cloud and [licence type] Self Hosted users from [vX.Y].
+This feature is available in [Edge / Hub / Fleet] from [vX.Y].
 ```
 
 ## Writing the post
@@ -114,7 +116,7 @@ That said, every post should answer four questions:
 
 ### Screenshots
 
-Include a screenshot for any visual change. Reference images from `src/img/` like this:
+Include a screenshot for any visual change. Put it in `nuxt/public/changelog/YYYY/MM/images/`, the same year and month as the post, and reference it like this:
 
 ```markdown
 ![Alt text](./images/image.png)
@@ -127,14 +129,11 @@ Screenshots should ideally be **1408px wide**. Height can vary depending on what
 
 ### Screen recordings and videos
 
-Use a video or GIF when the change is easier to show than describe.
+Use a video when the change is easier to show than describe.
 
-**GIFs** work well for short, simple interactions where a video would be overkill. If you use one:
+For short, silent, looping interactions, use a [WebM video](/handbook/marketing/content-strategy/blog/#video) — small file size, autoplays on load, and needs no YouTube upload.
 
-- It must be sharp and legible. No blurred or low-resolution captures.
-- It must be under 1MB. If it is larger, use a video instead.
-
-**Videos** are the recommended way to show screen recordings. To add one:
+**Videos** are the recommended way to show longer or narrated screen recordings. To add one:
 
 1. Ask in [#dev-marketing](https://flowfuse.slack.com/archives/C02TG4WH5PC) to have the recording uploaded to YouTube. Give them the video title. They publish it as **unlisted** by default. If the recording has voiceover and refined editing, flag it for public publishing.
 
@@ -158,9 +157,9 @@ Replace the following:
 
 ### Feature catalog and availability
 
-Ideally, tie each changelog post to a feature defined in [`featureCatalog.yaml`](https://github.com/FlowFuse/website/blob/main/src/_data/featureCatalog.yaml). The catalog is the single source of truth for tier availability across FlowFuse.
+Ideally, tie each changelog post to a feature defined in [`feature-catalog.yml`](https://github.com/FlowFuse/website/blob/main/nuxt/content/feature-catalog.yml). The catalog is the single source of truth for plan availability across FlowFuse, and it drives the pricing page, the docs badges and the changelog badges from one file.
 
-When you ship a changelog post for a catalogued feature, update the feature's entry in `featureCatalog.yaml` to include the changelog `url` and `release` number:
+When you ship a changelog post for a catalogued feature, add the changelog `url` and `release` number to that feature's entry:
 
 ```yaml
 changelog:
@@ -168,15 +167,19 @@ changelog:
     release: "2.29"
 ```
 
-Once that entry is in place, the build injects tier availability badges into the changelog post automatically. You need no additional markup in the post itself.
+Once that entry is in place, the post renders "Available in Edge / Hub / Fleet" badges from the feature's `tiers`. You need no additional markup in the post itself. A post that is not tied to a catalog feature renders no badges, which is the safe default.
 
-If the feature does not yet exist in the catalog, add it or flag it for someone to add before the post goes live. If the feature's tier availability has changed alongside this release, update the relevant fields in the catalog too. Product must review any additions or availability changes in `featureCatalog.yaml` before merging.
+If the feature does not yet exist in the catalog, add it or flag it for someone to add before the post goes live. A feature that only exists to carry a changelog link, rather than to be sold, gets `showOnPricing: false` so it stays off the pricing page. Give it `tiers` all the same, so its badges still state where it is available. If availability is genuinely undecided, leave `tiers` off the entry entirely: no badge is better than a wrong one. Product must review any additions or availability changes before merging.
 
-Always write an availability note in the post as well. Tier badges communicate the tier, but prose tells the user what it means for them. Write it like this:
+Always write an availability note in the post as well. Badges name the products, but prose tells the user what it means for them. Write it like this:
 
-> This feature is available to Enterprise tier users of FlowFuse Cloud and Enterprise Licensed Self Hosted users from vX.Y.
+> This feature is available in the Edge and Fleet products from vX.Y.
 
 Put it at the end of the post, or immediately after the main announcement if it affects whether the user can access the feature at all.
+
+### Interlinking
+
+Link to related docs pages, other changelog posts, or a blog post covering the same feature whenever there's a genuine opportunity — a changelog post is short by design, and a link is how a user gets to the depth it doesn't have room for. See [Interlinking](/handbook/marketing/content-strategy/blog/#interlinking) for the rule on when a link is warranted.
 
 ## Writing style
 
@@ -212,7 +215,7 @@ Paste the following prompt into your tool of choice along with your PR descripti
 > - Focuses on what the user can now do (use “you” where possible)
 > - Explains the user benefit in one or two sentences
 > - Includes a 'getting started' section only if the user needs to take action
-> - Ends with an availability note: "This feature is available to [tier] users of FlowFuse Cloud and [licence type] Self Hosted users from vX.Y."
+> - Ends with an availability note naming the products, as in feature-catalog.yml: "This feature is available in [Edge / Hub / Fleet] from vX.Y."
 >
 > Do not use PR titles or commit message language. Write for someone who just opened FlowFuse and wants to know what’s new.
 >
@@ -248,8 +251,6 @@ Instead of describing the feature abstractly, this shows exactly how a user will
 ### Translating a technical change into a user benefit
 
 > Any action that triggers a restart of the Node-RED instance will now restart them in sequence rather than in parallel. This means there should be no downtime for this instance.
->
-> This feature is available to Enterprise Licensed Self Hosted users and Enterprise tier users of FlowFuse Cloud.
 
 *Source: [HA Hosted Instance Rolling Restart](/changelog/2026/02/ha-instance-rolling-restart/)*
 

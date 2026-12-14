@@ -1,6 +1,5 @@
 ---
-navTitle: Engineering
-navGroup: Engineering & Design Practices
+title: "Engineering"
 ---
 
 # Engineering
@@ -22,18 +21,20 @@ This includes, but is not limited to:
 The product function defines what we build and why.
 
 - [Product Overview](./product/) - how product management works
-- [Strategy](./product/strategy.md) - where the product is headed
 - [Feedback](./product/feedback.md) - how we collect and process feedback
+- [Shop-Floor Demos](./product/shop-floor-demos.md) - recording rules and scripts for shop-floor monitoring demos
 - [Pricing Principles](./product/pricing.md) - how we decide feature tiers
 
 ## General
 
 - [Security Policy](./security.md)
+- [Feature Flags](./feature-flags.md) - how to create, enable, and use PostHog feature flags in code
 - [Packaging](./packaging.md) - how we manage repos and npm packaging
 - [Contributing](./contributing) - tips & details on how to set up a local development environment.
 - [Dependency Updates](./dependency-updates.md) - how we triage Dependabot PRs each week
+- [Rotations](./rotations.md) - the recurring duties engineers pick up each sprint
 - [Project Management](./project-management.md) - details the processes we use to guide product development.
-- [Tools](./tools.md) - the tools we use
+- [Tools](./tools) - the tools we use, including [AI Assisted Development](./tools/ai-assisted-development) walkthroughs for your local dev environment
 
 ## Releases
 
@@ -48,11 +49,13 @@ These pages help you setup additional infrastructure for local development.
 
 ## Front-End
 
-A collection of how-to's and best practice guides for FlowFuse's front-end development.
+A collection of how-tos and best practice guides for FlowFuse's front-end development.
 
+- [UI Conventions and Style Guide](./frontend/ui-conventions/) - the conventions we follow when building platform UI
 - [Data Attributes](./frontend/data-attributes.md)
 - [Services](./frontend/services.md)
 - [Testing](./frontend/testing.md)
+- [Layouts](./frontend/layouts.md)
 
 ## Operations
 

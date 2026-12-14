@@ -1,5 +1,5 @@
 ---
-navTitle: Expenses
+title: "Expenses"
 ---
 
 # Expenses
@@ -72,7 +72,7 @@ company, you can claim back the money through
 Before approving an expense in Deel, please verify:
 - The receipt is a final Proof of Payment (not a quote)
 - That the attachment is an invoice and not a screenshot
-- Asset purchases >$500 are logged in the [Asset](https://docs.google.com/spreadsheets/d/1sHJmUGG-m7y9TGrFrtqiZ6ubioLf1ySSam_cL-cmiRo/edit?gid=0#gid=0) Tracker. If not, flag with operations
+- Asset purchases >$500 are logged in the [Asset](https://docs.google.com/spreadsheets/d/1sHJmUGG-m7y9TGrFrtqiZ6ubioLf1ySSam_cL-cmiRo/edit?gid=0#gid=0) Tracker. Demo, evaluation, and testing hardware is logged at any value. If not, flag with operations
 - The description clearly states the business justification
 - For expenses >$250, ensure the CEO is looped in for co-approval
 
@@ -81,15 +81,15 @@ Before approving an expense in Deel, please verify:
 As an all-remote company, FlowFuse provides a budget to cover the cost of
 equipment for a home office environment.
 
-The budget is available for essential items needed to perform your role at
-FlowFuse.
+The budget is available for essential items needed to perform your role at FlowFuse. 
+Expenses should be reasonable, the budget exists to set up a functional home office.
 
-For most team members, essential items include: chair, desk, monitor, headset,
-keyboard, and mouse. Items such as an external microphone, external webcam,
-additional monitors, laptop stands, lighting or laptop bag/case can also be
-considered, depending on your role. For example, if 100% of your role is
-internal-facing, you probably don't need an external microphone, especially if
-you have a new laptop with high-quality audio and headphones.
+For most team members, essential items include: monitor, headset, keyboard, and mouse. 
+Chairs and desks are covered in specific cases, see the Chairs and Desk section below. 
+Items such as an external microphone, external webcam, additional monitors, laptop stands,
+lighting or laptop bag/case can also be considered, depending on your role. For example, 
+if 100% of your role is internal-facing, you probably don't need an external microphone,
+especially if you have a new laptop with high-quality audio and headphones.
 
 Any items outside this will fall under an exception to the policy and require
 management review and approval. The following items are not reimbursable:
@@ -101,6 +101,17 @@ line approval before making any purchases.
 Existing team members should also ask their manager for approval for any items
 that might need to be upgraded or replaced as part of their home office
 maintenance. Existing team members can spend up to $500 per year.
+
+### Chairs and Desk
+
+Chairs and desks are covered when you join FlowFuse and don't yet have them for your
+home office, or when your existing chair or desk is broken and needs to be replaced.
+
+Use IKEA pricing as the general benchmark for a reasonable expense. Chairs and desks 
+don't need to be from IKEA, but the cost should be in line with a comparable IKEA item 
+(we suggest the [Markus Office Chair](https://www.ikea.com/ca/en/p/markus-office-chair-vissle-dark-gray-50588804/)). 
+Anything above this level will fall under an exception to the policy and require management review and
+approval before making any purchases.
 
 ### Laptops
 
@@ -151,7 +162,7 @@ misunderstandings and the need for us to repeat ourselves.
 
 #### Suggested Setup
 
-- [FiFine USB Microphone](https://fifinemicrophone.com/collections/usb-mics/products/fifine-k669-669b)
+- [FiFine USB Microphone](https://fifinemicrophone.com/products/fifine-k669-669b-usb-microphone)
   (~$30)
 - [Microphone Stand](https://www.amazon.co.uk/Aokeo-AK-35-Microphone-Suspension-Scissor/dp/B01MZ99Y67)
   (~$25)
@@ -173,6 +184,13 @@ recorded. This is done in
 and shared with the Finance team. Send details of the purchase to your manager
 so it can be recorded.
 
+Company-purchased hardware that is not home office equipment is recorded in the
+same sheet regardless of its value. This includes devices used for demos and 
+testing Certified Nodes. Hardware you buy personally
+is not a company asset and is not recorded. See the
+[Asset Management Policy](/handbook/company/security/asset-management/) for how
+the inventory is maintained.
+
 ### Return of equipment
 
 When a team member leaves the company, they will be required to return any
@@ -188,8 +206,8 @@ Laptop deprecation is considered to be 25% per calendar year from purchase. The
 buy-back price is calculated as the original cost paid by FlowFuse price minus
 the deprecation. The buy-back price is subject to approval by the CEO.
 
-For example, if you have a laptop that was purchased for $2,000 and you have had
-it for 1.5 years (1 full calendar year), the buy-back price would be $1,500.
+For example, if you have a laptop that was purchased for \$2,000 and you have had
+it for 1.5 years (1 full calendar year), the buy-back price would be \$1,500.
 
 ## Education & Conferences
 
@@ -199,20 +217,20 @@ particular material you would like to study, or an event you would like to
 attend. FlowFuse will help cover reasonable costs associated with the activity -
 such as travel and ticket fees.
 
+Get pre-approval from your manager before you book or pay for anything. Share
+the activity, the dates and the expected total cost (ticket, travel and
+accommodation) so the full amount can be approved up front. Without
+pre-approval there is no guarantee the expense will be reimbursed.
+
 ## Software Licenses
 
 Licenses and software assets can be purchased for third-party software will be
 useful for particular tasks, efforts and processes at FlowFuse.
 
-If you are seeking a license of software that we do not currently use, put
-together a short summary as to the costs associated with the licenses and
-describe the value that the software would provide. If it would modify the way
-in which the company operates, then the best place to present this is as a PR to
-the Handbook. With approval from the CEO and CTO you can proceed with the
-acquisition of the licenses.
+If you are seeking a license for software we do not currently use, file an issue in the [flowfuse/admin](https://github.com/FlowFuse/admin/issues/new?template=vendor-process.md) project summarizing the costs associated with the license and the value the software would provide. Assign this issue to the CEO or CTO, and follow the steps in the issue to get the necessary approvals before proceeding with the acquisition. If the new software would modify the way in which the company operates, also raise this as a PR to the Handbook.
 
-When seeking an additional license for existing software we pay for, file an
-issue in the [flowfuse/admin][gh-admin]{rel="nofollow"} project to request it
+When seeking an additional license for existing software we pay for, or renewing existing software, file an
+issue in the [flowfuse/admin](https://github.com/FlowFuse/admin/issues/new?template=vendor-process.md) project to request it
 to be provisioned with a justification on the expenditure. Assign this issue to
 the CEO or CTO.
 
@@ -239,7 +257,7 @@ before making such arrangements.
 ### Coworking space allowance
 
 If you want to occasionally use a separate workspace to your home, the company
-will cover up to $150 a month in charges for renting a desk in a co-working
+will cover up to $250 a month in charges for renting a desk in a co-working
 space after manager approval.
 
 ### Mileage

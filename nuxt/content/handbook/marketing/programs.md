@@ -1,5 +1,5 @@
 ---
-navTitle: Marketing Programs
+title: "Marketing Programs"
 ---
 
 # Marketing Programs
@@ -16,14 +16,14 @@ This area focuses on creating pipeline by attracting new prospects and capturing
 qualified leads.
 
 - **Paid Advertising Campaigns**: We run targeted digital ad campaigns (e.g.,
-  ABM on LinkedIn, Google Ads) to reach specific audiences, drive traffic to our
+  [ABM](/handbook/marketing/account-based-marketing/) on LinkedIn, Google Ads) to reach specific audiences, drive traffic to our
   key content, and generate MQLs (Marketing Qualified Leads). See [Lead
   Activation](/handbook/marketing/lead-activation/) for definitions of inbound
   vs. outbound lead sources.
 - **[Gated Resources](/handbook/marketing/leads/)**: We create and promote
   in-depth content such as whitepapers, ebooks, and guides. This content is
   gated, serving as a key tool for capturing new marketing qualified leads.
-- **[Monthly Webinars](/handbook/marketing/webinars/)**: We host regular
+- **[Monthly Webinars](/handbook/marketing/content-strategy/webinars/)**: We host regular
   webinars to educate our audience, showcase our product, and generate new
   leads. They also serve as a valuable touchpoint for existing prospects and
   customers.
@@ -34,21 +34,21 @@ qualified leads.
 ## 2. Content & Community Marketing
 
 This area focuses on building our brand's authority and fostering a loyal
-community through valuable content and engagement.
+community through valuable content and engagement. All content is planned and
+scheduled according to the [Content Strategy](/handbook/marketing/content-strategy/),
+which defines how we approach TOFU, MOFU, and BOFU content and how we operate
+the two-week rolling content calendar.
 
-- **[Content Marketing (Blog)](/handbook/marketing/blog/)**: Our blog is the
+- **[Content Marketing (Blog)](/handbook/marketing/content-strategy/blog/)**: Our blog is the
   engine of our content strategy, focused on providing educational and
   insightful articles to drive organic traffic, establish thought leadership,
   and support our other marketing initiatives.
-- **[Monthly Newsletters](/handbook/marketing/email/#community-email)**: We
+- **Monthly Newsletters**: We
   engage our community and customer base with regular email updates, sharing
   product news, valuable content, and upcoming events.
 - **[Social Media](/handbook/marketing/social-media/)**: We maintain an active
   presence on key social platforms to engage with our community, amplify our
   content, and build our [brand's voice](/handbook/marketing/brand-voice/).
-- **Podcast "Industrial Visionaries"**: Our podcast features conversations with
-  industry leaders to explore key trends, provide unique insights, and expand
-  our brand's reach to new audiences.
 - **[Community Engagement & Sponsorships](/handbook/marketing/community/)**:
   We actively support and participate in the broader community, including
   sponsoring key events like the Node-RED conference, to strengthen our
@@ -72,11 +72,11 @@ the value of our product.
     an excellent in-app experience.
   - **Sales-Led Proof of Concept (PoC)**: For larger or more complex
     deployments, prospective customers may engage in a structured Proof of
-    Concept. This is a [sales-led process](/handbook/sales/meetings/poc/)
+    Concept. This is a [sales-led process](/handbook/sales/meetings/pov/)
     designed to validate specific use cases. Marketing supports this motion by
     providing relevant content and materials like customer stories and technical
     documentation.
-- **[Customer Stories](/handbook/marketing/customer-stories/)**: This program
+- **[Customer Stories](/handbook/marketing/content-strategy/customer-stories/)**: This program
   focuses on creating compelling case studies and stories that provide social
   proof, showcase real-world use cases, and demonstrate the value of FlowFuse to
   prospects.
@@ -108,7 +108,7 @@ When evaluating co-marketing opportunities, we consider:
 - Relevance: Alignment with FlowFuse’s editorial calendar, strategic themes, and target audience.
 - Value exchange: Clear deliverables such as published articles, videos, webinars, or social media posts, with measurable outcomes (reach, engagement, leads).
 - Ownership: The Product Marketing Manager leads assessment and planning of co-marketing initiatives, in collaboration with the Marketing team and Sales as needed.
-- Execution: DevRel validates externally created content to ensure quality, accuracy and consistency of deliverables.
+- Execution: The Product Marketing Manager validates externally created content to ensure quality, accuracy and consistency of deliverables.
 - Measurement: Success is measured through defined KPIs such as reach, engagement, and lead generation.
 
 All inbound proposals for co-marketing or sponsored content must be shared with the Product Marketing Manager for assessment before any commitments are made.
@@ -206,6 +206,7 @@ Use this sequence every time you create or update a tag:
 |---|---|
 | Analytics (e.g. Google Analytics, HubSpot, PostHog) | `analytics_storage` |
 | Advertising & remarketing (e.g. Google Tag AW (Google Ads base tag), LinkedIn InsightTag, Conversion Linker, Meta Pixel) | `ad_storage` |
+| Website visitor identification / web intent (e.g. Clay) | `ad_storage` |
 | Functional tools (non-essential UX features that do not perform analytics/advertising tracking) | `functionality_storage` |
 | Personalization & A/B testing (e.g. tools that remember user preferences or show tailored content) | `personalization_storage` |
 | Security (e.g. fraud prevention, bot detection) | `security_storage` — typically strictly necessary; no consent required in most cases |

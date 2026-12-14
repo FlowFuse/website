@@ -1,5 +1,5 @@
 ---
-navTitle: Social Media
+title: "Social Media"
 ---
 
 # Social Media Channels
@@ -9,7 +9,7 @@ Each content type has channels which are appropriate, this table sets out which 
 |Content              |LinkedIn |Facebook |Youtube  |Discord |Reddit |Node-RED Slack|Node-RED Discourse|
 |---                  |---      |---      |---      |---     |---    |---           |---               |
 |Blog Posts           |*        |*        |         |        |       |              |                  |
-|Release Post         |*        |*        |         |*       |       |*             |*                 |
+|Release Post         |*        |*        |*        |*       |*      |*             |*                 |
 |Product updates      |*        |*        |         |        |*      |*             |*                 |
 |Curated content      |*        |*        |         |        |       |              |                  |
 |Events               |*        |*        |*        |*       |*      |*             |*                 |
@@ -45,7 +45,6 @@ Each content type has channels which are appropriate, this table sets out which 
 
 - **Own content:** 2-3x week. Mondays, Wednesdays, and Thursdays.
     - **Fresh blogs:** Every new piece of content will be shared on social media as a link to the article.
-    - **Clips form our podcast:** Industrial Visionaries, announcing new episodes.
     - **Product updates:** Release announcement every four weeks on Thursdays. Additionally, we’ll share quick, dev-driven product highlights whenever available. These are:
         - Faster to publish: Engineers or other team members can send a short video or screenshot with a quick explanation. The marketing team will handle editing and posting.
         - Less polished: Raw demos, internal tools, experiments, early features — even work-in-progress — are welcome. These should feel more like dev logs than polished announcements.
@@ -69,13 +68,20 @@ Each content type has channels which are appropriate, this table sets out which 
 
 #### Planning and posting
 
+Social posts are planned as part of the broader [content strategy](/handbook/marketing/content-strategy/#content-planning-scheduling). The two-week rolling schedule and weekly review apply here too — social posts for the next two weeks should always be planned and ready.
+
 - We'll plan **two weeks ahead**, to give us time to prepare content and the associated materials.
 - We'll keep the planning on our [Social Content Calendar project in Asana](https://app.asana.com/1/1213818720452348/project/1214069528696432/calendar/1214069573785519) and handle scheduling through the [HubSpot social calendar](https://app-eu1.hubspot.com/social/26586079/manage/calendar).
     - Each assignee will get reminders to post in the `#social-post-reminders` Slack channel starting two days before the scheduled date and continuing until one day after if it hasn’t been scheduled.
     - Make sure to mark the Asana task as done once the post is scheduled. Otherwise, you’ll keep getting reminders, or it will show up as a missed deadline.
 - **Posting hours:** Aligned with USA Eastern Time before work hours and during lunch, aiming to coincide with Germany's lunch and after work hours.
-    - USA before work (6:00 am EDT - 12 pm CEST).
-    - USA lunch hours (11:30 am EDT -  5:30 pm CEST).
+
+| Release Window | Pacific — Los Angeles | Central — Chicago | Eastern — New York | Central European — Berlin/Amsterdam | India — New Delhi | Japan — Tokyo |
+|---|---|---|---|---|---|---|
+| **Window 1** — USA before work | 3:00 AM | 5:00 AM | 6:00 AM | 12:00 PM (noon) | 3:30 PM | 7:00 PM |
+| **Window 2** — USA lunch | 8:30 AM | 10:30 AM | 11:30 AM | 5:30 PM | 9:00 PM | 12:30 AM (+1 day) |
+
+    > **Note:** Always set the scheduled time manually to match one of the two time slots above. HubSpot's default suggested posting time is not reliable and often does not align with our defined posting hours — don't rely on it.
 - While we have a planned schedule, it's crucial to remain flexible. If more impactful or relevant content emerges, we'll adapt our plan accordingly to ensure the best possible engagement.
 - If the post is part of a campaign, add it as a campaign asset in HubSpot. If the campaign doesn't exist yet, create it with a descriptive name for easy identification.
 
@@ -134,6 +140,8 @@ You can be granted temporary admin access once a month to send your invites.
 
 LinkedIn's algorithm currently rewards **comments** over reposts or likes. Team members are encouraged to leave **insightful comments** on FlowFuse posts — this significantly increases visibility and helps us reach new audiences through personal networks.
 
+Make sure your personal LinkedIn profile reflects that you work at FlowFuse — see [Branding: LinkedIn Profile](/handbook/design/branding/#linkedin-profile) for how to set your position and banner image.
+
 **Company account actions**
 
 We'll share a [new hire post](/handbook/marketing/social-media/#new-hire) when new members join the team and encourage them to share, comment, and engage with responses. This aims to welcome them, expand reach through their networks, and showcase company culture.
@@ -145,17 +153,15 @@ We'll share a [new hire post](/handbook/marketing/social-media/#new-hire) when n
 - This is to ensure we never block or delay a post that could be urgent or highly relevant in the moment. While our handbook provides structure, it should not prevent us from responding quickly to breaking news or important events.
 - When an author posts to social media, posts do not need to be reviewed by another person before posting.
 - The [Social Media Manager](https://github.com/Yndira-E) remains ultimately responsible for both the distribution and the content published across FlowFuse channels.
-- Any publication made by someone outside the marketing team must always be communicated to the Social Media Manager. This allows them to keep the post in the established (https://app-eu1.hubspot.com/social/26586079/manage/calendar) and review it if any stylistic adjustments are needed to align with [our tone and brand voice](https://flowfuse.com/handbook/marketing/brand-voice/#brand-personality) — something they may do whenever considered necessary.
+- Any publication made by someone outside the marketing team must always be communicated to the Social Media Manager. This allows them to keep the post in the established (https://app-eu1.hubspot.com/social/26586079/manage/calendar) and review it if any stylistic adjustments are needed to align with [our tone and brand voice](/handbook/marketing/brand-voice/#brand-personality) — something they may do whenever considered necessary.
 
 
 ## Requesting a social post
 
-If you’d like something shared on FlowFuse’s social channels, please follow this process:
-
-1. Create an issue in the [customer GitHub repository](https://github.com/FlowFuse/marketing/issues).
-1. Use the Social Post Request template to make sure all relevant information is included.
-1. Assign the issue to the social media manager.
-1. Provide as much context as possible, including links, visual ideas, and deadlines if applicable.
+If you would like the marketing team to create or publish a social post, use the
+[Promo & Artwork Request Form](https://form.asana.com/?k=rkrkpLHIiK60ZKI4xgixLA&d=1213818720452348).
+See [Requesting Work from Marketing](/handbook/marketing/content-strategy/#requesting-work-from-marketing)
+for full details.
 
 This process helps ensure we can create content that matches your intent and our audience’s expectations.
 

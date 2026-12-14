@@ -1,6 +1,5 @@
 ---
-navTitle: Branding
-templateEngineOverride: njk,md
+title: "Branding"
 ---
 
 # FlowFuse Branding Guidelines
@@ -140,91 +139,8 @@ The following fonts are used across the FlowFuse platform, website, and branded 
 
 ## Color Palette
 
-<script>
-function ffCopyHex(hex, el) {
-    navigator.clipboard.writeText(hex);
-    var c = el.querySelector('.cc-copy'), k = el.querySelector('.cc-check');
-    c.style.display = 'none';
-    k.style.display = 'block';
-    setTimeout(function() { c.style.display = 'block'; k.style.display = 'none'; }, 1500);
-}
-</script>
-
-{% set colorPalette = [
-  [
-    { name: "Black",   hex: "#000000" },
-    { name: "White",   hex: "#FFFFFF", light: true }
-  ],
-  [
-    { name: "Grey 50",  hex: "#F9FAFB", light: true },
-    { name: "Grey 100", hex: "#F3F4F6", light: true },
-    { name: "Grey 200", hex: "#E5E7EB", light: true },
-    { name: "Grey 300", hex: "#D1D5DB" },
-    { name: "Grey 400", hex: "#9CA3AF" },
-    { name: "Grey 500", hex: "#6B7280" },
-    { name: "Grey 600", hex: "#4B5563" },
-    { name: "Grey 700", hex: "#374151" },
-    { name: "Grey 800", hex: "#1F2937" },
-    { name: "Grey 900", hex: "#111827" }
-  ],
-  [
-    { name: "Red 50",  hex: "#FFE8E5", light: true },
-    { name: "Red 100", hex: "#FFBFB5", light: true },
-    { name: "Red 200", hex: "#FF8A7B", light: true },
-    { name: "Red 300", hex: "#FF604F" },
-    { name: "Red 400", hex: "#FF3B27" },
-    { name: "Red 500", hex: "#FF2400" },
-    { name: "Red 600", hex: "#DA3D0B" },
-    { name: "Red 700", hex: "#B32E09" },
-    { name: "Red 800", hex: "#8D1F06" },
-    { name: "Red 900", hex: "#671506" }
-  ],
-  [
-    { name: "Indigo 50",  hex: "#EEF2FF", light: true },
-    { name: "Indigo 100", hex: "#E0E7FF", light: true },
-    { name: "Indigo 200", hex: "#C7D2FE", light: true },
-    { name: "Indigo 300", hex: "#A5B4FC" },
-    { name: "Indigo 400", hex: "#818CF8" },
-    { name: "Indigo 500", hex: "#6366F1" },
-    { name: "Indigo 600", hex: "#4F46E5" },
-    { name: "Indigo 700", hex: "#4338CA" },
-    { name: "Indigo 800", hex: "#3730A3" },
-    { name: "Indigo 900", hex: "#312E81" }
-  ],
-  [
-    { name: "Blue 50",  hex: "#EFF6FF", light: true },
-    { name: "Blue 100", hex: "#DBEAFE", light: true },
-    { name: "Blue 200", hex: "#BFDBFE", light: true },
-    { name: "Blue 300", hex: "#93C5FD" },
-    { name: "Blue 400", hex: "#60A5FA" },
-    { name: "Blue 500", hex: "#3B82F6" },
-    { name: "Blue 600", hex: "#2563EB" },
-    { name: "Blue 700", hex: "#1D4ED8" },
-    { name: "Blue 800", hex: "#1E40AF" },
-    { name: "Blue 900", hex: "#1E3A8A" }
-  ]
-] %}
-
-<div class="space-y-6">
-{% for group in colorPalette %}
-<div class="ff-color-grid">
-{% for color in group %}
-<div class="ff-color-card" onclick="ffCopyHex('{{ color.hex }}', this)">
-    <div class="cc-swatch" style="background:{{ color.hex }}{% if color.light %};border-bottom:1px solid #E5E7EB{% endif %}">
-        <span class="cc-btn">
-            <span class="cc-copy" style="display:block">{% include "components/icons/clipboard-copy.svg" %}</span>
-            <span class="cc-check" style="display:none">{% include "components/icons/check.svg" %}</span>
-        </span>
-    </div>
-    <div class="cc-info">
-        <p class="cc-name">{{ color.name }}</p>
-        <p class="cc-hex">{{ color.hex }}</p>
-    </div>
-</div>
-{% endfor %}
-</div>
-{% endfor %}
-</div>
+::color-palette
+::
 
 ### Text Color & Contrast
 
@@ -265,15 +181,34 @@ Always include it in external emails (clients, partners, vendors, community memb
 
 If you're using Gmail in your browser:
 
-1. Go to [flowfuse.com/email-signature/](/email-signature/)
-2. Copy the signature displayed on the page
-3. Paste it into your Gmail signature settings following [these instructions](https://support.google.com/mail/answer/8395?hl=en&co=GENIE.Platform%3DDesktop)
-4. Update the placeholder text with your personal information
- 
+1. Select and copy the signature below
+2. Paste it into your Gmail signature settings following [these instructions](https://support.google.com/mail/answer/8395?hl=en&co=GENIE.Platform%3DDesktop)
+3. Update the placeholder text with your personal information
+
+:::email-signature-example
+```html
+<table cellpadding="0" cellspacing="0" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:14px; color:#333; width:auto; margin-top:0; margin-bottom:0">
+    <tr>
+        <td style="padding-right:10px; vertical-align:middle;">
+            <img src="https://flowfuse.com/images/flowfuse-icon.png" alt="FlowFuse icon" width="48" height="48" style="display:block;border:0;border-radius:0;outline:none;width:65px;height:65px;">
+        </td>
+        <td style="padding-left:4px; vertical-align:middle;">
+            <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:15.6px;color:#1F2937;line-height:1.1;">Full Name</div>
+            <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;font-size:13.2px;color:#6B7280;line-height:1.2;margin-top:2px;">Job Title – FlowFuse</div>
+            <!-- spacer -->
+            <div style="height:8px;font-size:1px;line-height:1px;">&nbsp;</div>
+            <div style="font-size:12px;line-height:14px;">
+                <a href="https://flowfuse.com/" style="color:rgb(17,85,204);text-decoration:none;">https://flowfuse.com/</a>
+            </div>
+        </td>
+    </tr>
+</table>
+```
+:::
 
 #### Apple Mail
 
-If you're using the Apple Mail app, you can follow [this video tutorial](https://www.youtube.com/watch?v=Gb4dbik1YPI) which covers most of the steps below. The main difference is that we're providing you with the [signature code](https://github.com/FlowFuse/website/blob/main/src/email-signature.njk) directly, so you can skip the HTML generation part.
+If you're using the Apple Mail app, you can follow [this video tutorial](https://www.youtube.com/watch?v=Gb4dbik1YPI) which covers most of the steps below. The main difference is that we're providing you with the signature code directly (click "Show code" above), so you can skip the HTML generation part.
 
 Here are the detailed steps:
 
@@ -285,7 +220,7 @@ Here are the detailed steps:
 
 4. Find the file with the `*.mailsignature` extension and open it in a text editor.
 
-5. Replace everything below the line `Mime-Version: [version]` with the code from [email-signature.njk](https://github.com/FlowFuse/website/blob/main/src/email-signature.njk).
+5. Replace everything below the line `Mime-Version: [version]` with the code shown above.
 
 6. Save the file, then press **Command + I** to open the Info window and check **Locked**.
 
@@ -317,3 +252,12 @@ Clicking the template will create an editable copy in your Drive — just like w
 ### Video Call Backgrounds
 
 As part of our design assets, we have [branded images](https://drive.google.com/open?id=1B0-m5L_X2dvLqbQXvW9RqpMvSDC_FM_0&usp=drive_fs) in our company drive that can be used as backgrounds for video calls. Both regular and mirrored versions are available to suit the platform and view mode you have set up.
+
+### LinkedIn Profile
+
+Setting up your personal LinkedIn profile to reflect that you work at FlowFuse helps reinforce our brand and makes it easy for your network to recognize the connection.
+
+1. Set your current position to FlowFuse, using the official [FlowFuse LinkedIn Page](https://www.linkedin.com/company/flowfuse-inc/) as the associated company. This ensures your role shows up under FlowFuse's "People" tab and links back to the company page.
+2. Update your profile banner image to the [official FlowFuse LinkedIn banner](https://drive.google.com/file/d/16xKY0Gewt7CUxIm_kXJy6dp1Ie_xN1lr/view?usp=drive_link). Download the image, then upload it under **Edit profile > Edit background image**.
+
+> **Note:** Please use the banner image as provided, without modification, to maintain a consistent, recognizable look across the team's profiles.

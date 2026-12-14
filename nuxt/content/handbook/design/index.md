@@ -1,6 +1,5 @@
 ---
-navTitle: Design
-navGroup: Engineering & Design Practices
+title: "Design"
 ---
 
 # Design

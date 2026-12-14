@@ -1,5 +1,5 @@
 ---
-navTitle: Hiring
+title: "Hiring"
 ---
 
 # Hiring
@@ -84,15 +84,9 @@ Team members are invited to share the job posting within their personal networks
 When advertising for a role on Social Media, engagement is improved (and therefore,
 we reach a higher audience) with custom social tiles.
 
-We can add URLs to our site that provide a nice tile, whilst then redirecting to
-the job advert on Greenhouse. This was introduced [here](https://github.com/FlowFuse/website/pull/728).
+Share the direct Greenhouse/[job board](https://boards.greenhouse.io/flowfuse) link for the role.
 
-### Adding a new role to the website
-
-1. Add the job as a redirect in `src/_data/site.json` under "openings"
-1. Add a new `<job-short-title>.njk` file to the `/src/jobs` directory (use an existing job as a template)
-1. Update the redirect URL in the `njk` file to match that added in Step 1.
-1. Open an [Art Request](/handbook/design/art-requests/) to have a new Social Tile designed & attach it to the relevant page
+Open an [Art Request](/handbook/design/art-requests/) to have a new Social Tile designed & attach it to the relevant job posting.
 
 #### Welcome to the Jungle Integration
 
@@ -108,8 +102,7 @@ referral amount donated to that organization.
 
 ### Sharing an Existing Role
 
-The URLs for the existing roles we have on the website are any files found in [here](https://github.com/FlowFuse/website/tree/main/src/jobs).
-The URL will be structured accordingly: `/jobs/<job-short-title>`
+Share the role's direct Greenhouse posting link, or the general [job board](https://boards.greenhouse.io/flowfuse) if you don't have the specific posting link to hand.
 
 ## Interviews
 
@@ -210,9 +203,7 @@ Our partnership with Deel as an Employer of Record involves a standard security 
 
 ## Onboarding
 
-Before your first day of work at FlowFuse, you will receive an email requesting your GitHub username
-and preferred company email address. An issue will be created on our [internal issue tracker](https://github.com/FlowFuse/admin/issues/new/choose){rel="nofollow"} with steps for you and
-the team to complete once you start.
+Before your first day of work at FlowFuse, you will receive an email requesting your GitHub username and preferred company email address. An `Onboarding` task will be created in our [BizOps Departmental Project](https://app.asana.com/1/1213818720452348/project/1213831710817565/list/1213834635476859) in Asana with steps for you and the team to complete once you start.
 
 On the day you start, a message will be sent to your personal email address to grant you access to your FlowFuse email address.
 This process ensures that all new joiners receive access either on their first day or up to 24 hours before their official start date.
@@ -283,10 +274,10 @@ If they would prefer to send a check instead of a wire transfer, mail the check 
 If the employee chooses to return the device:
 - This should be discussed with their manager.
 
-### Offboarding Issue
+### Offboarding Task
 
-After announcing the departure in Slack, the manager will create a new offboarding issue for each instance of a team member leaving.
-The template maintained on GitHub, create a new issue though [this link](https://github.com/FlowFuse/admin/issues/new/choose).
+For each team member who is leaving, the manager creates a new offboarding task from the template maintained in our [BizOps Departmental Project](https://app.asana.com/1/1213818720452348/project/1213831710817565/list/1213834635476859) in Asana. The template is currently accessible only to
+the BizOps team, so managers should reach out to BizOps to have the offboarding task set up.
 
 Final pay consists of the statutory minimal payment dictated by our payroll provider Deel, and an optional extra severance package.
 Such a package might be dependent on business requirements, standing of the employee, among other factors.

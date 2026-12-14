@@ -1,5 +1,7 @@
 ---
-navTitle: Website
+title: Website
+sitemap:
+  loc: /handbook/marketing/website
 ---
 
 # Marketing Website
@@ -14,15 +16,16 @@ navTitle: Website
 
 The event banner at the top of the website can display more than one event or announcement.
 
-To add or update an event, you'll need to modify the [following file](https://github.com/FlowFuse/website/blob/main/src/_data/events.yaml). The information should be formatted as follows for each banner:
+To add or update an event, you'll need to modify the [following file](https://github.com/FlowFuse/website/blob/main/nuxt/data/events.yaml). The information should be formatted as follows for each banner:
 
-```
+```text
 - type: "Webinar"
   title: "Deploy FlowFuse on Industrial IoT with NCD.io"
   buttonText: "Learn more"
   link: "/webinars/2024/deploy-flowfuse-on-industrial-iot-with-ncd-io/"
   expire: "2024-05-29T16:00:00Z"
 ```
+
 The `expire` field is used to set the date and time when the event should stop being displayed on the banner. The date and time are set in the ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`, and the time is in Coordinated Universal Time (UTC).
 
 For example, `expire: "2024-05-29T15:00:00Z"` means that the event will stop being displayed on the banner at 16:00 UTC on May 29, 2024.
@@ -31,7 +34,7 @@ Please note that the website is built once a day at 9:30 AM UTC, and also on Wed
 
 If there were more than one event, then duplicating that and updating the info will create the second banner for rotation. It would look like this:
 
-```
+```text
 - type: "Webinar"
   title: "Deploy FlowFuse on Industrial IoT with NCD.io"
   buttonText: "Learn more"
@@ -59,17 +62,18 @@ Guidelines for including images:
 - Downsize the image to at maximum two times the width it will be displayed (1300px for blog prose)
 - Ideally use JPEG for lossy ok images, and PNG for others (they will be converted to AVIF and WebP regardless)
 - Wherever possible use:
-  - The markdown image include tag in blog prose: `![Name of Image](../relative-path-to-image.jpeg)` 
+
+  - The markdown image include tag in blog prose: `![Name of Image](../relative-path-to-image.jpeg)`
     - You can use the `@skip` tag to disable the image pipeline entirely for an image `![Name of Image](../relative-path-to-image.jpeg "@skip")`
-  - The NJK shortcode in website body: {% raw %} `{% image "./relative-path-to-image.png", "Image alt tag for screen readers", [150] %}`{% endraw %}
-    - Where 150 is the maximum width the image will be displayed on the page (source image should be two times this width)
-- GIFs can grow incredibly large, consider using a video in a modern format if the animation is longer than a few seconds
+  - The MDC image component in page body: `<NuxtImg src="./relative-path-to-image.png" alt="Image alt tag for screen readers" width="150" />`
+    - Where `width` is the maximum width the image will be displayed on the page (source image should be two times this width)
+- GIFs can grow incredibly large, consider using a video in a modern format if the animation is longer than a few seconds — a silent looping WebM (see [Embedding Videos in Article Body](/handbook/marketing/content-strategy/blog/#embedding-videos-in-article-body)) works well for short screen-recording style animations, while YouTube is better suited to longer or narrated videos
 
 ## Non-Image Assets
 
-If you need to include things other than images, e.g. Video or resource bundles (zip files), these should be uploaded to the `website-data` S3 bucket in the Production AWS account.
+If you need to include things other than images, e.g. Video or resource bundles (zip files), these should be uploaded to the `website-data` S3 bucket in the Production AWS account. The exceptions are YouTube videos and short WebM clips (see below) — both are embedded without an S3 upload.
 
-This can be done by [Ben](/about#ben-hardill), [Nick](/about#nick-oleary), [Piotr](/about#piotr-pawlowski) or [ZJ](/about#zeger-jan-van-de-weg).
+This can be done by the FlowFuse engineering team.
 
 A URL will be made available to include in the post.
 
@@ -81,47 +85,167 @@ YouTube videos can be embedded directly in pages using the `<lite-youtube>` web 
 <lite-youtube videoid="VIDEO_ID" params="rel=0" style="width: 704px; height: 100%;" title="Video title"></lite-youtube>
 ```
 
-> **Do not use raw `<iframe>` tags** to embed YouTube videos. Iframes load YouTube's scripts and set tracking cookies on page load, before any user consent, which is not GDPR-compliant. The `<lite-youtube>` component only loads the YouTube player when the user explicitly clicks play. See [Embedding Videos in Article Body](/handbook/marketing/blog/#embedding-videos-in-article-body) for more detail.
+> **Do not use raw** **`<iframe>`** **tags** to embed YouTube videos. Iframes load YouTube's scripts and set tracking cookies on page load, before any user consent, which is not GDPR-compliant. The `<lite-youtube>` component only loads the YouTube player when the user explicitly clicks play. See [Embedding Videos in Article Body](/handbook/marketing/content-strategy/blog/#embedding-videos-in-article-body) for more detail.
+
+### WebM Videos
+
+For short, silent, looping animations that would otherwise be a GIF, check a `.webm` file into the post's own `images/` folder (same as any other image asset — no S3 upload needed) and embed it directly:
+
+```html
+<video autoplay loop muted playsinline aria-label="Description of what the video shows" width="1280" height="720" preload="none"><source src="./images/example.webm" type="video/webm" /></video>
+```
+
+`width`/`height` should match the WebM's actual pixel dimensions so the browser can reserve layout space before the video loads, and `preload="none"` stops it from buffering until it scrolls into view. See [Embedding Videos in Article Body](/handbook/marketing/content-strategy/blog/#embedding-videos-in-article-body) for more detail.
 
 ## Meta Keywords
 
-Meta keywords are a type of metadata that provide information about the content of a webpage. They are commonly used by search engines to understand the topics covered in a page and improve its visibility in search results.
+Meta keywords are a type of HTML metadata that describe the topics covered by a page. **Major search engines (Google, Bing) have not used meta keywords as a ranking signal since 2009** — setting them has no effect on search visibility or rankings.
 
-### Default Keywords
+A few pages still set them, in the page's own `.vue` file (`keywords` in its `useSeoMeta` call), and they may be used by site-search tools (such as Algolia) or other non-Google indexers, but they should not be treated as an SEO lever. A `keywords` or `meta.keywords` field in a markdown page's front matter is not read.
 
-By default, each webpage on the FlowFuse website includes a set of predefined keywords: **{{ site.messaging.keywords }}**. These default keywords are relevant to the overall theme of the website and help categorize the content.
+## Call-to-Action Buttons
 
-### Priority of Keywords
+The site has five main call-to-action destinations, each with **fixed copy** — you cannot write new button text for these, only choose how the button looks and where it sits on the page:
 
-When adding meta keywords to the website pages, a specific priority order is followed:
+| Component        | Goes to                           | Button text                                          |
+| ---------------- | --------------------------------- | ---------------------------------------------------- |
+| `<CtaSignUp>`    | `/build-with-us/` | "Build With Us" |
+| `<CtaSignIn>`    | `app.flowfuse.com`                | "Sign In"                                            |
+| `<CtaContactUs>` | `/contact-us/`                    | "Contact Us"                                         |
+| `<CtaBookDemo>`  | `/book-demo/`                     | "Talk to Us"                                         |
+| `<CtaPricing>`   | `/pricing/`                       | "View Pricing"                                       |
 
-1. **Meta Keywords:** These are the keywords specified in the front matter of the webpage. They are specifically defined for each page and offer additional context.
+Contact Us vs. Talk to Us: these two CTAs carry different intent signals and should be treated accordingly. Contact Us is for general inquiries — support questions, partnership asks, anything that isn't a sales-ready request. Talk to Us is a high-intent motion: someone clicking it has effectively raised their hand to buy, so the path from click to booked call should have as little friction as possible. This is why Talk to Us needs to be visible from the main nav and not buried.
 
-2. **Keywords:** If no `meta.keywords` are found, the `keywords` specified in the front matter of the webpage are used.
+If a page needs different wording than what's listed above, that's a sign the destination needs a sixth CTA, not a new prop on these five or custom inline code.
 
-3. [**Tags:**](/handbook/marketing/blog/#tags) If neither `meta.keywords` nor `keywords` are assigned, the `tags` assigned to the content are included as meta keywords. These tags are used to categorize the content and provide relevant context.
+They are available on every page: in `.vue` pages under `nuxt/pages/`, and in markdown under `nuxt/content/`.
 
-4. **Default Keywords:** These are always included and provide general information about the website's content. They can be appended to the keywords obtained from previous points, or, if neither of the previous conditions are met, the default keywords are used as a fallback option.
+**Inline links are tracked too.** A link inside a sentence can use whatever wording fits the text: "sign up for a free trial", "contact us", and so on. If it points at one of the five destinations above, it reports the same analytics event as the matching button, with `inline-link` as its position, on every page. To avoid typing the URL, write the destination's name instead: `[try it for free](cta:signUp)`, with parameters if the link needs them: `[contact us](cta:contactUs?subject=Certified%20Nodes)`. The names are `signUp`, `signIn`, `contactUs`, `bookDemo` and `pricing`. In a `.vue` page, the same link is `<CtaLink destination="signUp" position="...">try it for free</CtaLink>`.
 
-### Adding Meta Keywords
+### Choosing a style
 
-To specify meta keywords for a webpage, include them in the front matter of the Markdown file. Here's an example:
+Every component takes the same `variant` prop, which controls the look. Click "Show code" under any example to see (and copy) the exact syntax:
 
-```yaml
----
-title: Example Page
-meta:
-  keywords: flowfuse, flows, manufacturing
----
+::div{.grid.grid-cols-2.gap-4.my-10}
+  :::cta-example{component="CtaBookDemo" variant="primary"}
+  ```mdc
+  ::CtaBookDemo{variant="primary" position="hero"}
+  ::
+  ```
+  :::
+
+  :::cta-example{component="CtaContactUs" variant="primary-outlined"}
+  ```mdc
+  ::CtaContactUs{variant="primary-outlined" position="hero"}
+  ::
+  ```
+  :::
+
+  :::cta-example{component="CtaBookDemo" variant="highlight"}
+  ```mdc
+  ::CtaBookDemo{variant="highlight" position="hero"}
+  ::
+  ```
+  :::
+
+  :::cta-example{component="CtaContactUs" variant="highlight-outlined"}
+  ```mdc
+  ::CtaContactUs{variant="highlight-outlined" position="hero"}
+  ::
+  ```
+  :::
+
+  :::cta-example{component="CtaPricing" variant="primary-outlined"}
+  ```mdc
+  ::CtaPricing{variant="primary-outlined" position="hero"}
+  ::
+  ```
+  :::
+::
+
+There's also a `nav-text` variant — the plain, no-underline treatment used for "Sign In" (utility bar). It's not meant for general use in page content, so it's not in this gallery; stick to the five variants above for anything outside the nav.
+
+There's a sixth variant, `ghost`, for a button that reads like a solid one (bold, uppercase, same padding) but has no background or border. Because it has no background of its own, it needs a `color` to know what text color to use, and an `icon` to add a trailing icon:
+
+::div{.grid.grid-cols-2.gap-4.my-10}
+  :::cta-example
+  ---
+  component: CtaSignUp
+  variant: ghost
+  color: white
+  icon: i-lucide-arrow-right
+  dark: true
+  ---
+  ```mdc
+  ::CtaSignUp{variant="ghost" color="white" position="hero" icon="i-lucide-arrow-right"}
+  ::
+  ```
+  :::
+
+  :::cta-example
+  ---
+  component: CtaSignUp
+  variant: ghost
+  color: primary
+  icon: i-lucide-arrow-right
+  ---
+  ```mdc
+  ::CtaSignUp{variant="ghost" color="primary" position="hero" icon="i-lucide-arrow-right"}
+  ::
+  ```
+  :::
+::
+
+The dark card above is just to make the white text visible in this doc, use `color="white"` on an actual dark background (like the homepage hero photo), and `color="primary"` or `color="highlight"` on a light one.
+
+### Props reference
+
+| Prop       | Required | What it does                                                                                                                                  |
+| ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`  | Yes      | Visual style: `primary`, `primary-outlined`, `highlight`, `highlight-outlined`, or `ghost` — plus `nav-text`, reserved for the main nav/utility bar |
+| `position` | Yes      | Where the button sits on the page (e.g. `hero`, `pricing-card`, `footer`) — shows up in analytics, so use a short, descriptive label          |
+| `plan`     | No       | Which pricing plan the button belongs to, if relevant (e.g. `edge`, `hub`, `fleet`) — also shows up in analytics                              |
+| `color`    | No       | Only for `variant="ghost"`: `primary`, `highlight`, or `white` — which text color to use, since a ghost button has no background to imply one |
+| `icon`     | No       | An icon name to show after the button text, e.g. `i-lucide-arrow-right`                                                                       |
+| `query`    | No       | URL parameters added to the link, e.g. `:query='{"subject": "Certified Nodes"}'` or utm properties. The destination, button text and tracking stay the same |
+
+### One-off links (`CtaCustom`)
+
+Occasionally a page needs a button-styled link that genuinely isn't one of the five destinations above — a link to a HubSpot meeting scheduler, an external community forum, and so on. There's a `CtaCustom` component for that, with its own copy and destination, still using the same look and tracking system as everything else on this page.
+
+Using it takes two steps:
+
+1. Register the destination in `nuxt/lib/custom-cta-destinations.ts` — a short list of entries, each just a name, a URL, and a PostHog event name (no coding beyond typing those three things in). This is what keeps the same URL from accidentally getting tracked under two different event names if it's ever linked from more than one place.
+2. Reference that name from `<CtaCustom>` in the page, along with the button's copy and style — same as any other `Cta*` component.
+
+Both steps are plain text edits — no different in spirit from adding a new entry to `events.yaml` or a new industry page's frontmatter.
+
+**Example.** The support page's link to the Node-RED community forum works like this. First, an entry in `nuxt/lib/custom-cta-destinations.ts`:
+
+```ts
+communityForum: {
+    href: 'https://discourse.nodered.org/c/vendors/flowfuse/24/',
+    event: 'cta-community-forum',
+},
 ```
+
+Then, in the page itself:
+
+```mdc
+::CtaCustom{label="Community Forum" destination-key="communityForum" variant="primary" position="community"}
+::
+```
+
+`destination-key` must match the name chosen in step 1 exactly (`communityForum` in both places above) - that's the link between the button and the destination it's registered to.
+
 ## Requesting New Website Pages
 
-New pages or significant page updates should start with a [Website Page Request](https://github.com/FlowFuse/website/issues/new/choose) issue in the website repository.
-
-The request should include a draft (Google Doc) with:
-- full copy for all sections  
-- CTA destinations and links  
-- any relevant context for the page  
+If you would like the marketing team to create a new page, landing page, or apply website
+changes, use the
+[Web Pages/Changes Request Form](https://form.asana.com/?k=nYxAzsUL57HCyN3W8IYh9w&d=1213818720452348).
+See [Requesting Work from Marketing](/handbook/marketing/content-strategy/#requesting-work-from-marketing)
+for full details.
 
 Starting with a draft copy is often the fastest way to get feedback and move into implementation.
 
@@ -129,14 +253,17 @@ In many cases, this helps keep changes focused and iterations small when the pag
 
 For design-related considerations, see the [Design Review process](/handbook/design/process/#design-review).
 
+## Where Files Go
+
+The whole site is built with Nuxt. Markdown content lives in `nuxt/content/` (blog posts in `nuxt/content/blog/`, changelog entries in `nuxt/content/changelog/`), and everything served as a file, images included, lives in `nuxt/public/` at the path it is served from. The old `src/` folder is gone: a file added there is never published, and the site's automated tests fail a pull request that adds one.
 
 ## Pull Request Scope
 
 To support fast iteration:
 
-- prefer small, focused PRs  
-- avoid mixing content updates with layout or functional changes  
-- split larger changes into separate PRs where possible  
+- prefer small, focused PRs
+- avoid mixing content updates with layout or functional changes
+- split larger changes into separate PRs where possible
 
 This makes changes easier to review, test, and iterate on, and helps keep iterations small.
 

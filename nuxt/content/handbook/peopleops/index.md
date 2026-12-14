@@ -1,6 +1,5 @@
 ---
-navTitle: People Ops
-navGroup: Internal Operations
+title: "People Ops"
 ---
 
 # People Operations

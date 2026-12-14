@@ -1,0 +1,18 @@
+<script setup lang="ts">
+defineProps<{ error: { statusCode: number; statusMessage: string } }>()
+</script>
+
+<template>
+  <NuxtLayout>
+    <div class="w-full h-full ff-full-bg">
+      <div class="flex flex-col justify-center px-6 pt-10 pb-24 md:py-16 max-w-sm md:max-w-lg m-auto text-center h-full">
+        <div class="w-full mx-auto md:-mt-6">
+          <img :src="'/images/pictograms/404_blue.png'" alt="404" width="465" />
+        </div>
+        <h1 class="mb-0 text-[2.75rem] leading-[3.1rem] font-normal text-gray-700">Ooops!</h1>
+        <h5 class="text-[1.1rem] leading-[1.85rem] font-semibold text-gray-700">Page not found</h5>
+        <CtaCustom label="Return to homepage" destination-key="homepage" variant="primary" position="hero" class="mt-4" />
+      </div>
+    </div>
+  </NuxtLayout>
+</template>

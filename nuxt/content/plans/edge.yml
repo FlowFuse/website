@@ -1,0 +1,15 @@
+title: Edge
+tierId: edge
+order: 1
+description: Deploy, manage, and scale industrial applications across your sites with centralized governance and certified industrial connectivity.
+badge: For OT teams
+features:
+  - Edge Instances
+  - Device Fleet Updates
+  - Device Group Management
+  - "Certified Nodes: OT"
+  - Blueprints - OT Apps
+bestFitFor:
+  - OT teams connecting PLCs, machines, and systems
+  - Businesses standardising and deploying automation across multiple sites
+  - Standard deployments across multiple sites.
