@@ -2744,8 +2744,6 @@ lite-youtube::before {
     .prose picture { margin-top: 0; margin-bottom: 0; margin-left: auto; margin-right: auto; }
     .prose figcaption { text-align: center; margin-bottom: 1rem; }
     .prose code { font-weight: 500; padding-right: 0.25rem; }
-    .prose .zoomable-image { text-align: center; }
-    .prose .zoomable-image + em,
     .prose img + em,
     .prose picture + em {
         display: block;
