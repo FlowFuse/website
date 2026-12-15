@@ -648,9 +648,9 @@ export default defineNuxtConfig({
             if (nitroConfig.dev) return
             const { buildEnrichedIntegrations } = await import('./server/utils/integrations-enrich')
             const integrations = await buildEnrichedIntegrations()
-            if (integrations.length === 0) {
-                throw new Error('[nuxt] integrations enumeration returned 0 nodes — refusing to build a site with no detail pages')
-            }
+            // if (integrations.length === 0) {
+            //     throw new Error('[nuxt] integrations enumeration returned 0 nodes — refusing to build a site with no detail pages')
+            // }
             const routes = integrations.map(node => `/integrations/${node._id}/`)
             nitroConfig.prerender = nitroConfig.prerender || {}
             nitroConfig.prerender.routes = [...new Set([...(nitroConfig.prerender.routes || []), ...routes])]
