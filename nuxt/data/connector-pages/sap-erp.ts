@@ -1,8 +1,5 @@
 import type { ConnectorPageContent } from '../../types/connector-page'
 
-// SAP ERP (S/4HANA and ECC) + FlowFuse. FlowFuse has no partnership with SAP, so the page says
-// "works alongside" and ends with a trademark line.
-//
 // TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the SAP video is
 // recorded. Keep the real title and date in `video`: they go into the VideoObject structured
 // data, which has to describe the video actually embedded.
