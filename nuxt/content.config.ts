@@ -741,6 +741,9 @@ export default defineContentConfig({
                     cta: z.string().optional(),
                     reference: z.string().optional(),
                 }),
+                // Search and browser-tab title; falls back to title
+                metaTitle: z.string().optional(),
+                imageAlt: z.string().optional(),
                 heroTitle: z.string(),
                 heroContent: z.string(),
                 whitepaperTitle: z.string(),
