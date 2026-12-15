@@ -1,11 +1,11 @@
 ---
 title: Subprocessors
-description: The third-party service providers FlowFuse uses to deliver FlowFuse Cloud and FlowFuse Expert, what each one does, and the data it processes.
+description: The third-party service providers FlowFuse uses to deliver FlowFuse Cloud and FlowFuse Self-Hosted, what each one does, and the data it processes.
 ---
 
 # List of Subprocessors
 
-We work with trusted third-party service providers (subprocessors) to deliver our services. This page lists all subprocessors that may process your personal data when you use FlowFuse Cloud or FlowFuse Expert.
+We work with trusted third-party service providers (subprocessors) to deliver our services. This page lists the subprocessors that process customer personal data when we provide and support FlowFuse Cloud, FlowFuse Self-Hosted, and FlowFuse Expert. It does not cover the tools we use for our website, sales, and marketing. Our [Privacy Policy](/privacy-policy/) explains how we handle that data.
 
 **Last updated:** December 15, 2026
 
@@ -13,10 +13,12 @@ We work with trusted third-party service providers (subprocessors) to deliver ou
 
 ### Amazon Web Services (AWS)
 
-- **Scope:** FlowFuse Cloud only
+- **Scope:** FlowFuse Cloud, FlowFuse Self-Hosted
 - **Location:** Ireland (EU)
 - **Purpose:** Cloud hosting, data storage, backups, and email delivery for FlowFuse Cloud
 - **Data types:** All platform data, including account details, flows, snapshots, credentials, environment variables, files, and logs
+
+When FlowFuse Expert has been enabled for FlowFuse Self-Hosted, requests are sent to the FlowFuse Expert service that is hosted within AWS. This includes: Prompts, conversation history, and the flow or instance context needed to answer a request. Some of this data is relayed to another Subprocessor, [OpenAI](#openai).
 
 ### Stripe
 
