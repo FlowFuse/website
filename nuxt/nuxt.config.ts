@@ -268,6 +268,7 @@ export default defineNuxtConfig({
                     { title: 'Build With Us', href: `${site.baseURL}/build-with-us/`, description: 'Build your first industrial application with FlowFuse engineers' },
                     { title: 'Terms of Service', href: `${site.baseURL}/terms/` },
                     { title: 'Privacy Policy', href: `${site.baseURL}/privacy-policy/` },
+                    { title: 'Subprocessors', href: `${site.baseURL}/subprocessors/` },
                 ],
             },
         ],
@@ -433,6 +434,7 @@ export default defineNuxtConfig({
     routeRules: {
         '/terms': { robots: false },
         '/privacy-policy': { robots: false },
+        '/subprocessors': { robots: false },
         '/thank-you/**': { robots: false },
         // The handbook is internal company content, not something we want ranking in
         // search. @nuxtjs/robots turns this into a `noindex, follow` meta tag and
@@ -500,6 +502,7 @@ export default defineNuxtConfig({
                 return [
                     '/terms',
                     '/privacy-policy',
+                    '/subprocessors',
                     '/integrations',
                     '/integrations/opcua',
                     '/integrations/tulip-connector',
