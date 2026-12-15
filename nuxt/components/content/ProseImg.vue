@@ -1,5 +1,17 @@
 <template>
-    <NuxtImg v-bind="$attrs" :src="src" :alt="alt" :title="title" :class="{ 'cursor-zoom-in': zoomable }" @click="open" />
+    <NuxtImg
+        ref="image"
+        v-bind="$attrs"
+        :src="src"
+        :alt="alt"
+        :title="title"
+        :class="{ 'cursor-zoom-in': interactive }"
+        :tabindex="interactive ? 0 : undefined"
+        :role="interactive ? 'button' : undefined"
+        @click="open"
+        @keydown.enter.prevent="open"
+        @keydown.space.prevent="open"
+    />
     <Teleport v-if="zoomable && isOpen" to="body">
         <div
             ref="overlay"
@@ -10,8 +22,10 @@
             tabindex="-1"
             @click="close"
             @keydown.esc.stop="close"
+            @keydown.enter.prevent="close"
+            @keydown.space.prevent="close"
         >
-            <img :src="src" :alt="alt" class="max-h-full max-w-full object-contain">
+            <img :src="fullSrc" :alt="alt" class="max-h-full max-w-full object-contain">
         </div>
     </Teleport>
 </template>
@@ -30,10 +44,20 @@ const props = defineProps<{
 const attrs = useAttrs()
 // A bare `{data-zoomable}` arrives as `true` (or ''); `data-zoomable="false"` opts out.
 const zoomable = computed(() => 'data-zoomable' in attrs && ![false, 'false', null, undefined].includes(attrs['data-zoomable'] as any))
+const img = useImage()
+// Resolve the path the same way <NuxtImg> does, but skip the image provider so the overlay shows the original file.
+const fullSrc = computed(() => props.src ? img(props.src, {}, { provider: 'none' }) : undefined)
+const image = ref<{ $el?: HTMLElement } | null>(null)
+// An image inside a link keeps acting as the link, so it gets no zoom cursor and isn't focusable.
+const inLink = ref(false)
+onMounted(() => {
+    inLink.value = !!image.value?.$el?.closest('a')
+})
+const interactive = computed(() => zoomable.value && !inLink.value)
 const isOpen = ref(false)
 const overlay = ref<HTMLElement | null>(null)
 
-function open (event: MouseEvent) {
+function open (event: Event) {
     if (!zoomable.value || !props.src) return
     // An image inside a link keeps acting as the link.
     if ((event.target as HTMLElement).closest('a')) return
@@ -44,10 +68,14 @@ function close () {
     isOpen.value = false
 }
 
-// The overlay is teleported to <body>, so focus it on open to make Escape reach it.
+// The overlay is teleported to <body>, so focus it on open to make Escape reach it,
+// and hand focus back to the image on close.
 watch(isOpen, async (value) => {
-    if (!value) return
     await nextTick()
-    overlay.value?.focus()
+    if (value) {
+        overlay.value?.focus()
+    } else {
+        image.value?.$el?.focus()
+    }
 })
 </script>
