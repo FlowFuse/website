@@ -74,7 +74,7 @@ const CAPABILITIES = [
 ]
 
 const SCADA_LOGOS = [
-    { src: '/images/scada-logos/inductive-automation-ignition-logo.svg', alt: 'Inductive Automation Ignition', height: 'h-10' },
+    { src: '/images/scada-logos/inductive-automation-ignition-logo.svg', alt: 'Inductive Automation Ignition', height: 'h-10', to: '/integrations/ignition-connector/', linkLabel: 'Ignition connector' },
     { src: '/images/mes-logos/siemens-logo.svg', alt: 'Siemens WinCC', height: 'h-6' },
     { src: '/images/mes-logos/rockwell-automation-logo.svg', alt: 'Rockwell Automation FactoryTalk View', height: 'h-10' },
     { src: '/images/mes-logos/aveva-logo.svg', alt: 'AVEVA System Platform', height: 'h-6' },
@@ -105,7 +105,7 @@ const QUOTES = [
 const FAQ = [
     {
         question: 'Does FlowFuse work with Ignition?',
-        answer: 'Yes. Ignition is the SCADA we see most often alongside FlowFuse. Teams use FlowFuse to move data from Ignition to MES, ERP, historians, and the cloud, to connect devices Ignition has no native driver for and pass that data back to it, and to run the same applications across plants, including plants that don\'t run Ignition. Ignition keeps the HMI, the alarms, and control.',
+        answer: 'Yes. Ignition is the SCADA we see most often alongside FlowFuse. Teams use FlowFuse to move data from Ignition to MES, ERP, historians, and the cloud, to connect devices Ignition has no native driver for and pass that data back to it, and to run the same applications across plants, including plants that don\'t run Ignition. Ignition keeps the HMI, the alarms, and control. See the [Ignition connector](/integrations/ignition-connector/).',
     },
     {
         question: 'Is FlowFuse an Ignition alternative?',
@@ -227,7 +227,17 @@ useSchemaOrg([
         </p>
         <ul class="mt-12 mb-0 p-0 list-none grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-10 items-center">
           <li v-for="logo in SCADA_LOGOS" :key="logo.src" class="m-0 flex items-center justify-center">
+            <NuxtLink v-if="logo.to" :to="logo.to" :aria-label="logo.linkLabel" :title="logo.linkLabel" class="flex items-center justify-center">
+              <img
+                  :src="logo.src"
+                  :alt="logo.alt"
+                  loading="lazy"
+                  class="w-auto max-w-full mix-blend-luminosity opacity-70 saturate-0 hover:opacity-100 transition-opacity"
+                  :class="logo.height"
+              >
+            </NuxtLink>
             <img
+                v-else
                 :src="logo.src"
                 :alt="logo.alt"
                 :title="logo.alt"
