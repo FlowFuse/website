@@ -507,6 +507,7 @@ export default defineNuxtConfig({
                     '/integrations/aveva-mes-connector',
                     '/integrations/sap-digital-manufacturing-connector',
                     '/integrations/sap-erp-connector',
+                    '/integrations/ignition-connector',
                     '/pricing',
                     '/resources/roi-calculator',
                     '/product',
