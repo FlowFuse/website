@@ -18,9 +18,11 @@
                 <span>Platform guides:</span>
                 <NuxtLink to="/integrations/opcua/" class="text-indigo-600 hover:underline">OPC UA client and server</NuxtLink>
                 <NuxtLink to="/integrations/tulip-connector/" class="text-indigo-600 hover:underline">Tulip connector</NuxtLink>
-                <NuxtLink to="/integrations/siemens-opcenter-connector/" class="text-indigo-600 hover:underline">Siemens Opcenter connector</NuxtLink>
-                <NuxtLink to="/integrations/aveva-mes-connector/" class="text-indigo-600 hover:underline">AVEVA MES connector</NuxtLink>
-                <NuxtLink to="/integrations/sap-digital-manufacturing-connector/" class="text-indigo-600 hover:underline">SAP Digital Manufacturing connector</NuxtLink>
+                <NuxtLink to="/integrations/opcenter-connect/" class="text-indigo-600 hover:underline">Opcenter beyond Opcenter Connect</NuxtLink>
+                <NuxtLink to="/integrations/aveva-connect/" class="text-indigo-600 hover:underline">AVEVA MES beyond AVEVA Connect</NuxtLink>
+                <NuxtLink to="/integrations/sap-production-connector/" class="text-indigo-600 hover:underline">SAP DM beyond the SAP Production Connector</NuxtLink>
+                <NuxtLink to="/integrations/sap-connector/" class="text-indigo-600 hover:underline">SAP connector</NuxtLink>
+                <NuxtLink to="/integrations/ignition-module/" class="text-indigo-600 hover:underline">Ignition beyond Ignition modules</NuxtLink>
             </p>
         </div>
     </header>

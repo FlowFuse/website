@@ -74,7 +74,7 @@ const CAPABILITIES = [
 ]
 
 const SCADA_LOGOS = [
-    { src: '/images/scada-logos/inductive-automation-ignition-logo.svg', alt: 'Inductive Automation Ignition', height: 'h-10', to: '/integrations/ignition-connector/', linkLabel: 'Ignition connector' },
+    { src: '/images/scada-logos/inductive-automation-ignition-logo.svg', alt: 'Inductive Automation Ignition', height: 'h-10', to: '/integrations/ignition-module/', linkLabel: 'Ignition beyond Ignition modules' },
     { src: '/images/mes-logos/siemens-logo.svg', alt: 'Siemens WinCC', height: 'h-6' },
     { src: '/images/mes-logos/rockwell-automation-logo.svg', alt: 'Rockwell Automation FactoryTalk View', height: 'h-10' },
     { src: '/images/mes-logos/aveva-logo.svg', alt: 'AVEVA System Platform', height: 'h-6' },
@@ -105,7 +105,7 @@ const QUOTES = [
 const FAQ = [
     {
         question: 'Does FlowFuse work with Ignition?',
-        answer: 'Yes. Ignition is the SCADA we see most often alongside FlowFuse. Teams use FlowFuse to move data from Ignition to MES, ERP, historians, and the cloud, to connect devices Ignition has no native driver for and pass that data back to it, and to run the same applications across plants, including plants that don\'t run Ignition. Ignition keeps the HMI, the alarms, and control. See the [Ignition connector](/integrations/ignition-connector/).',
+        answer: 'Yes. Ignition is the SCADA we see most often alongside FlowFuse. Teams use FlowFuse to move data from Ignition to MES, ERP, historians, and the cloud, to connect devices Ignition has no native driver for and pass that data back to it, and to run the same applications across plants, including plants that don\'t run Ignition. Ignition keeps the HMI, the alarms, and control. See how FlowFuse [takes Ignition beyond Ignition modules](/integrations/ignition-module/).',
     },
     {
         question: 'Is FlowFuse an Ignition alternative?',

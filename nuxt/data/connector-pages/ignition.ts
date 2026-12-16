@@ -5,6 +5,10 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // follows /use-cases/scada/: Ignition keeps the HMI, alarms and control, and FlowFuse takes its
 // data to the systems beyond the Gateway.
 //
+// SEO: target keyword "Ignition module" (Ignition's own word for an add-on).
+// It appears in the URL, title, H1 ("Take ... beyond Ignition modules"), breadcrumb, one H2 and the first FAQ.
+// FlowFuse is not an Ignition module: the copy extends the customer's system past it and never claims to be it.
+//
 // TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the Ignition video
 // is recorded. Keep the real title and date in `video`: they go into the VideoObject structured
 // data, which has to describe the video actually embedded.
@@ -12,19 +16,20 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 const IGNITION_LOGO = { src: '/images/scada-logos/inductive-automation-ignition-logo.svg', alt: 'Inductive Automation Ignition', width: 222, height: 94, class: 'h-9' }
 
 const page: ConnectorPageContent = {
-    path: '/integrations/ignition-connector/',
+    path: '/integrations/ignition-module/',
     name: 'Ignition',
     shortName: 'Ignition',
+    breadcrumb: 'Ignition Modules',
     logo: IGNITION_LOGO,
 
-    metaTitle: 'Ignition Connector for MES, ERP, Cloud and Every Plant | FlowFuse',
-    metaDescription: 'Connect Ignition to your MES, ERP, the cloud and devices it has no driver for. FlowFuse works alongside Ignition and runs on hardware you own.',
+    metaTitle: 'Beyond Ignition Modules: Ignition to MES, ERP and Cloud | FlowFuse',
+    metaDescription: 'Take Ignition beyond Ignition modules. FlowFuse connects it to your MES, ERP, cloud and devices it has no driver for, on hardware you own.',
     ogImage: 'https://flowfuse.com/images/use-cases/scada/scada-hero.webp',
 
     hero: {
         eyebrow: 'Works alongside Ignition',
-        heading: 'The Ignition connector for',
-        highlight: 'everything beyond the Gateway',
+        heading: 'Take Ignition beyond Ignition modules, to',
+        highlight: 'everything past the Gateway',
         intro: 'Ignition runs the screens, alarms and control your operators rely on. FlowFuse takes its data to your MES, ERP and the cloud, reaches devices it has no driver for, and runs the same applications at every plant. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
@@ -44,7 +49,7 @@ const page: ConnectorPageContent = {
         rows: [
             {
                 area: 'Business systems',
-                alone: 'Data moved to MES, ERP and the cloud by scripts and add-on modules',
+                alone: 'Data moved to MES, ERP and the cloud by scripts and Ignition modules',
                 together: 'Tags, history and alarms [sent where they\'re needed](/use-cases/it-ot-middleware/), with retries and a record of every exchange',
             },
             {
@@ -68,8 +73,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the Ignition connector',
-        highlight: 'reaches',
+        heading: 'Everything FlowFuse reaches beyond',
+        highlight: 'Ignition modules',
         intro: 'FlowFuse runs next to your Gateways all the time. It reads what Ignition already collects, adds what it doesn\'t, and keeps your business systems and the cloud in step.',
         groups: [
             {
@@ -168,8 +173,8 @@ const page: ConnectorPageContent = {
 
     faq: [
         {
-            question: 'What is an Ignition connector?',
-            answer: 'An Ignition connector moves data between Inductive Automation Ignition and the machines and systems around it. FlowFuse is an Ignition connector for your MES, ERP, the cloud and the devices Ignition has no driver for, managed from one place.',
+            question: 'What is an Ignition module?',
+            answer: 'An Ignition module is an add-on installed on an Ignition Gateway to give it a new capability, such as a device driver or MQTT. FlowFuse is not a module. It runs on its own hardware next to your Gateways, uses the interfaces they already have, and connects Ignition to your MES, ERP, the cloud and the devices Ignition has no driver for, managed from one place.',
         },
         {
             question: 'Does FlowFuse replace Ignition?',
