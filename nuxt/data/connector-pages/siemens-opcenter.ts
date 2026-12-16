@@ -3,6 +3,10 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // Siemens Opcenter + FlowFuse. FlowFuse has no partnership with Siemens, so the page says
 // "works alongside" and ends with a trademark line.
 //
+// SEO: target keyword "Opcenter Connect" (Siemens' Opcenter integration layer).
+// It appears in the URL, title, H1 ("Take ... beyond Opcenter Connect"), breadcrumb, one H2 and the first FAQ.
+// FlowFuse is not Opcenter Connect: the copy extends the customer's system past it and never claims to be it.
+//
 // TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the Opcenter video
 // is recorded. Keep the real title and date in `video`: they go into the VideoObject structured
 // data, which has to describe the video actually embedded.
@@ -10,18 +14,19 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 const SIEMENS_LOGO = { src: '/images/mes-logos/siemens-logo.svg', alt: 'Siemens', width: 210, height: 50, class: 'h-5' }
 
 const page: ConnectorPageContent = {
-    path: '/integrations/siemens-opcenter-connector/',
+    path: '/integrations/opcenter-connect/',
     name: 'Siemens Opcenter',
     shortName: 'Opcenter',
+    breadcrumb: 'Opcenter Connect',
     logo: SIEMENS_LOGO,
 
-    metaTitle: 'Siemens Opcenter Connector for Machines, ERP and Every Plant | FlowFuse',
-    metaDescription: 'Connect Siemens Opcenter to every PLC on the line, your ERP and every plant. FlowFuse works alongside Opcenter and runs on hardware you own.',
+    metaTitle: 'Beyond Opcenter Connect: Opcenter to Every Machine | FlowFuse',
+    metaDescription: 'Take Siemens Opcenter beyond Opcenter Connect. FlowFuse connects it to every PLC on the line, your ERP and every plant, and runs on hardware you own.',
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
         eyebrow: 'Works alongside Siemens Opcenter',
-        heading: 'The Opcenter connector for',
+        heading: 'Take Opcenter beyond Opcenter Connect, to',
         highlight: 'every machine on the line',
         intro: 'Opcenter runs production to plan, but it can only track what reaches it. FlowFuse brings in live counts, states and alarms from every machine, older ones included, and keeps your ERP in step. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
@@ -66,8 +71,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the Opcenter connector',
-        highlight: 'reaches',
+        heading: 'Everything FlowFuse reaches beyond',
+        highlight: 'Opcenter Connect',
         intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and keeps Opcenter and your business systems in step.',
         groups: [
             {
@@ -166,8 +171,8 @@ const page: ConnectorPageContent = {
 
     faq: [
         {
-            question: 'What is an Opcenter connector?',
-            answer: 'An Opcenter connector moves data between Siemens Opcenter and the machines and systems around it. FlowFuse is an Opcenter connector for every PLC on the line, your ERP and the other systems in the plant, managed from one place.',
+            question: 'What is Opcenter Connect?',
+            answer: 'Opcenter Connect is Siemens\' integration layer for the Opcenter portfolio. FlowFuse works alongside it rather than replacing it, and connects Opcenter to every PLC on the line, your ERP and the other systems in the plant, managed from one place.',
         },
         {
             question: 'Does FlowFuse replace Opcenter?',

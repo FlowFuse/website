@@ -3,6 +3,11 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // SAP Digital Manufacturing + FlowFuse. FlowFuse has no partnership with SAP, so the page says
 // "works alongside" and ends with a trademark line.
 //
+// SEO: target keyword "SAP Production Connector" (SAP's shop floor connector for Digital
+// Manufacturing).
+// It appears in the URL, title, H1 ("Take ... beyond the SAP Production Connector"), breadcrumb, one H2 and the first FAQ.
+// FlowFuse is not the SAP Production Connector: the copy extends the customer's system past it and never claims to be it.
+//
 // TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the SAP Digital
 // Manufacturing video is recorded. Keep the real title and date in `video`: they go into the
 // VideoObject structured data, which has to describe the video actually embedded.
@@ -10,18 +15,19 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 const SAP_LOGO = { src: '/images/mes-logos/sap-logo.svg', alt: 'SAP', width: 412, height: 204, class: 'h-8' }
 
 const page: ConnectorPageContent = {
-    path: '/integrations/sap-digital-manufacturing-connector/',
+    path: '/integrations/sap-production-connector/',
     name: 'SAP Digital Manufacturing',
     shortName: 'SAP Digital Manufacturing',
+    breadcrumb: 'SAP Production Connector',
     logo: SAP_LOGO,
 
-    metaTitle: 'SAP Digital Manufacturing Connector for Machines and Plant Systems | FlowFuse',
-    metaDescription: 'Connect SAP Digital Manufacturing to every PLC and the non-SAP systems in your plant. FlowFuse works alongside SAP and runs on hardware you own.',
+    metaTitle: 'Beyond SAP Production Connector: SAP DM to Every Machine | FlowFuse',
+    metaDescription: 'Take SAP Digital Manufacturing beyond the SAP Production Connector. FlowFuse connects it to every PLC and non-SAP system in your plant, on hardware you own.',
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
         eyebrow: 'Works alongside SAP Digital Manufacturing',
-        heading: 'The SAP Digital Manufacturing connector for',
+        heading: 'Take SAP beyond the SAP Production Connector, to',
         highlight: 'the whole shop floor',
         intro: 'SAP Digital Manufacturing ties the shop floor to SAP. FlowFuse brings in what sits outside SAP: counts, states and alarms from every machine, older ones included, and the quality, test and labeling systems around them. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
@@ -66,8 +72,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the SAP Digital Manufacturing connector',
-        highlight: 'reaches',
+        heading: 'Everything FlowFuse reaches beyond the',
+        highlight: 'SAP Production Connector',
         intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and sends it to SAP over an outbound connection, so nothing on the floor is exposed to the internet.',
         groups: [
             {
@@ -165,8 +171,8 @@ const page: ConnectorPageContent = {
 
     faq: [
         {
-            question: 'What is an SAP Digital Manufacturing connector?',
-            answer: 'An SAP Digital Manufacturing connector moves data between SAP\'s cloud MES and the machines and systems on the shop floor. FlowFuse is a connector for every PLC on the line and for the quality, test and labeling systems outside SAP, managed from one place.',
+            question: 'What is the SAP Production Connector?',
+            answer: 'The SAP Production Connector is SAP\'s component for connecting the shop floor to SAP Digital Manufacturing. FlowFuse works alongside it rather than replacing it, and connects SAP Digital Manufacturing to every PLC on the line and to the quality, test and labeling systems outside SAP, managed from one place.',
         },
         {
             question: 'Does FlowFuse replace SAP Digital Manufacturing?',

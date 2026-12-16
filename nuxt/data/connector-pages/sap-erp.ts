@@ -4,16 +4,19 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // recorded. Keep the real title and date in `video`: they go into the VideoObject structured
 // data, which has to describe the video actually embedded.
 
+// SEO: target keyword "SAP connector", already in the title and H1. Also in the URL, meta
+// description and first FAQ.
+
 const SAP_LOGO = { src: '/images/mes-logos/sap-logo.svg', alt: 'SAP', width: 412, height: 204, class: 'h-8' }
 
 const page: ConnectorPageContent = {
-    path: '/integrations/sap-erp-connector/',
+    path: '/integrations/sap-connector/',
     name: 'SAP ERP',
     shortName: 'SAP',
     logo: SAP_LOGO,
 
     metaTitle: 'SAP Connector for the Shop Floor: S/4HANA and ECC | FlowFuse',
-    metaDescription: 'Connect SAP S/4HANA or ECC to every machine on the shop floor. Orders go down to the line and confirmations come back as they happen. Runs on hardware you own.',
+    metaDescription: 'The SAP connector for the shop floor: connect SAP S/4HANA or ECC to every machine. Orders go down to the line and confirmations come back as they happen. Runs on hardware you own.',
     ogImage: 'https://flowfuse.com/images/teams/manufacturing-all-plants-dashboard.webp',
 
     hero: {
@@ -163,8 +166,8 @@ const page: ConnectorPageContent = {
 
     faq: [
         {
-            question: 'What is an SAP connector for the shop floor?',
-            answer: 'An SAP shop floor connector moves data between SAP ERP and the machines and systems in the plant. FlowFuse is an SAP connector that sends production orders down to the line and posts confirmations, scrap and downtime back to SAP S/4HANA or ECC, managed from one place.',
+            question: 'What is an SAP connector?',
+            answer: 'An SAP connector moves data between SAP and another system. Many link SAP to other software, such as .NET applications or Power BI. FlowFuse is an SAP connector for the shop floor that sends production orders down to the line and posts confirmations, scrap and downtime back to SAP S/4HANA or ECC, managed from one place.',
         },
         {
             question: 'Does FlowFuse replace SAP or our SAP integration?',

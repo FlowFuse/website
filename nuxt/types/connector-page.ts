@@ -43,6 +43,8 @@ export interface ConnectorPageContent {
     name: string
     // A shorter name where space is tight (table headers, the breadcrumb).
     shortName: string
+    // Last breadcrumb item, in the words people search for. Defaults to '<shortName> Connector'.
+    breadcrumb?: string
     // When the vendor has no logo in /public yet, the hero shows `name` as a text wordmark.
     logo?: ConnectorLogo
 
