@@ -16,3 +16,19 @@ A message with the wrong shape usually fails far from where it was sent, in a da
 ## Nodes
 
 - [Schema Validator](/docs/flowfuse-nodes/flowfuse-schemas/validator/): checks a message against a published schema version.
+
+## Requirements
+
+- FlowFuse 3.4 or later, with data schemas enabled for the team.
+- Node-RED 4.x or 5.x, on Node.js 20 or later.
+- Hosted instances: a stack with nr-launcher vX.Y.Z or later. The Schema Validator node is included in the stack.
+- Remote instances: device agent vX.Y.Z or later, with `@flowfuse/nr-schema-nodes` installed from the palette.
+
+## Existing hosted instances
+
+An instance created before 3.4 runs on a stack without the Schema Validator node. It gets the node once it moves to the new stack:
+
+- **Scheduled maintenance on:** the instance moves to the new stack during its next maintenance window.
+- **Scheduled maintenance off:** an **Update** button shows next to the stack on the instance's Overview. Select it, or use **Settings > General > Update Stack**, to move the instance now.
+
+Moving to a new stack restarts the instance. A restart on its own isn't enough. Scheduled maintenance is set in the instance's **Settings > Maintenance**.
