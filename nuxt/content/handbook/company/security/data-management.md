@@ -6,7 +6,7 @@ title: "Data Management Policy"
 
 | Policy owner   | Effective date |
 | -------------- | -------------- |
-| @ZJvandeWeg    | 2023-05-01     |
+| @knolleary     | 2023-05-01     |
 
 ## Purpose
 

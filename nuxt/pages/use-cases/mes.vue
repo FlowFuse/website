@@ -67,10 +67,10 @@ const CAPABILITIES = [
 ]
 
 const MES_LOGOS = [
-    { src: '/images/mes-logos/siemens-logo.svg', alt: 'Siemens Opcenter', height: 'h-6' },
+    { src: '/images/mes-logos/siemens-logo.svg', alt: 'Siemens Opcenter', height: 'h-6', to: '/integrations/opcenter-connect/', linkLabel: 'Siemens Opcenter beyond Opcenter Connect' },
     { src: '/images/mes-logos/rockwell-automation-logo.svg', alt: 'Rockwell Automation Plex', height: 'h-10' },
-    { src: '/images/mes-logos/sap-logo.svg', alt: 'SAP Digital Manufacturing', height: 'h-10' },
-    { src: '/images/mes-logos/aveva-logo.svg', alt: 'AVEVA MES', height: 'h-6' },
+    { src: '/images/mes-logos/sap-logo.svg', alt: 'SAP Digital Manufacturing', height: 'h-10', to: '/integrations/sap-production-connector/', linkLabel: 'SAP Digital Manufacturing beyond the SAP Production Connector' },
+    { src: '/images/mes-logos/aveva-logo.svg', alt: 'AVEVA MES', height: 'h-6', to: '/integrations/aveva-connect/', linkLabel: 'AVEVA MES beyond AVEVA Connect' },
     { src: '/images/mes-logos/critical-manufacturing-logo.svg', alt: 'Critical Manufacturing MES', height: 'h-10' },
     { src: '/images/mes-logos/dassault-systemes-logo.svg', alt: 'Dassault Systèmes DELMIA Apriso', height: 'h-10' },
     { src: '/images/mes-logos/ge-vernova-logo.svg', alt: 'GE Vernova Proficy', height: 'h-7' },
