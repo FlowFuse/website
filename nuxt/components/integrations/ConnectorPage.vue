@@ -19,7 +19,7 @@ const stepsAnchor = computed(() => page.value.steps.anchor ?? 'how-it-works')
 
 const BREADCRUMB = computed(() => [
     { label: 'Integrations', to: '/integrations/' },
-    { label: `${page.value.shortName} Connector` },
+    { label: page.value.breadcrumb ?? `${page.value.shortName} Connector` },
 ])
 
 const FRAME_VARIANTS = {
@@ -307,7 +307,7 @@ useSchemaOrg([
 
     <section class="w-full px-6 pt-20 pb-10">
       <div class="max-w-screen-lg mx-auto">
-        <h2 class="mb-1 text-center md:text-left">{{ page.shortName }} connector <span class="text-indigo-600">FAQs</span></h2>
+        <h2 class="mb-1 text-center md:text-left">{{ page.breadcrumb ? `${page.breadcrumb} and FlowFuse` : `${page.shortName} connector` }} <span class="text-indigo-600">FAQs</span></h2>
         <Faq :faq="page.faq" />
       </div>
     </section>

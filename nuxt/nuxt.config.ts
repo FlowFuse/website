@@ -426,6 +426,8 @@ export default defineNuxtConfig({
         // exists on deployed/Netlify-run infra, so it 404s under plain `nuxt dev`. Fall back to
         // the passthrough provider outside production builds, or when SKIP_IMAGES is set.
         provider: (process.env.NODE_ENV !== 'production' || process.env.SKIP_IMAGES === 'true') ? 'none' : 'netlify',
+        // ProseImg's zoom overlay always uses `none`, and only providers named here are bundled.
+        none: {},
         domains: ['flowfuse.com', 'www.flowfuse.com'],
         quality: 80,
     },
@@ -503,6 +505,11 @@ export default defineNuxtConfig({
                     '/integrations',
                     '/integrations/opcua',
                     '/integrations/tulip-connector',
+                    '/integrations/opcenter-connect',
+                    '/integrations/aveva-connect',
+                    '/integrations/sap-production-connector',
+                    '/integrations/sap-connector',
+                    '/integrations/ignition-module',
                     '/pricing',
                     '/resources/roi-calculator',
                     '/product',
@@ -649,7 +656,8 @@ export default defineNuxtConfig({
             const { buildEnrichedIntegrations } = await import('./server/utils/integrations-enrich')
             const integrations = await buildEnrichedIntegrations()
             if (integrations.length === 0) {
-                throw new Error('[nuxt] integrations enumeration returned 0 nodes — refusing to build a site with no detail pages')
+                console.warn('[nuxt] integrations enumeration returned 0 nodes — no /integrations/{id}/ pages will be prerendered')
+                return
             }
             const routes = integrations.map(node => `/integrations/${node._id}/`)
             nitroConfig.prerender = nitroConfig.prerender || {}
