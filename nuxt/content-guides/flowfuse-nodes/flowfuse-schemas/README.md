@@ -21,8 +21,8 @@ A message with the wrong shape usually fails far from where it was sent, in a da
 
 - FlowFuse 3.4 or later, with data schemas enabled for the team.
 - Node-RED 4.x or 5.x, on Node.js 20 or later.
-- Hosted instances: a stack with nr-launcher vX.Y.Z or later. The Schema Validator node is included in the stack.
-- Remote instances: device agent vX.Y.Z or later, with `@flowfuse/nr-schema-nodes` installed from the palette.
+- Hosted instances: a stack with nr-launcher v3.4.0 or later. The Schema Validator node is included in the stack.
+- Remote instances: device agent vX.Y.Z or later. FlowFuse adds the Schema Validator node to the palette.
 
 ## Existing hosted instances
 
