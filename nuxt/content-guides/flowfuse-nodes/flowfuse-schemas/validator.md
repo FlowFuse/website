@@ -50,7 +50,7 @@ The node status shows `not enabled` when data schemas are not enabled for the te
 
 ## Offline
 
-Fetched versions are cached in the Node-RED `storage` folder, so they keep validating when FlowFuse cannot be reached. A version that was never fetched needs FlowFuse to be reachable.
+Fetched versions are cached in the Node-RED `storage` folder, so they keep validating when FlowFuse cannot be reached, and after the schema is deleted on FlowFuse. A version that was never fetched needs FlowFuse to be reachable.
 
 ## Example Flow
 
