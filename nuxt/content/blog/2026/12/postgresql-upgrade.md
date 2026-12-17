@@ -4,7 +4,7 @@ metaTitle: 'Upgrade FlowFuse PostgreSQL 14 to 16 on Docker & Kubernetes'
 subtitle: "PostgreSQL v14 is end of life. Here's how to upgrade."
 authors:
   - ben-hardill
-date: '2026-12-18'
+date: '2026-12-17'
 image: /blog/2026/12/images/postgresql-upgrade.png
 description: Upgrade the PostgreSQL database behind self-hosted FlowFuse from v14 to v16 on Docker Compose or Kubernetes, with backup and rollback steps.
 tags:
