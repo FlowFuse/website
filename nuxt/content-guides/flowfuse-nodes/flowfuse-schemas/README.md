@@ -20,7 +20,7 @@ A message with the wrong shape usually fails far from where it was sent, in a da
 ## Requirements
 
 - FlowFuse 3.4 or later, with data schemas enabled for the team.
-- Node-RED 4.x or 5.x, on Node.js 20 or later.
+- Node-RED 4.x on Node.js 20 or later, or Node-RED 5.x on Node.js 22.9 or later.
 - Hosted instances: a stack with nr-launcher v3.4.0 or later. The Schema Validator node is included in the stack.
 - Remote instances: device agent v4.4.0 or later. FlowFuse adds the Schema Validator node to the palette.
 
