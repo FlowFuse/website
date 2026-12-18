@@ -119,7 +119,7 @@ The fix is to connect data to action. A recurring failure should trigger a maint
 
 - **Stop ranking shifts on the score.** The moment OEE becomes a stick, the data becomes fiction.
 
-- **Pair OEE with metrics that catch what it misses.** Throughput. First-pass yield. On-time-in-full. MTBF. The single number is a summary, not the picture.
+- **Pair OEE with metrics that catch what it misses.** Throughput. First-pass yield. On-time-in-full. [MTBF](/blog/2025/12/mttf-vs-mtbf-vs-mttr/). The single number is a summary, not the picture.
 
 - **Wire the data into action.** A logged event that does not trigger a ticket, an alert, or a kaizen item is a row in a database, not a fix. This is where [FlowFuse](/) earns its place, turning a downtime event into a maintenance ticket, a procurement alert, or a kaizen task in real time.
 

@@ -30,7 +30,7 @@ While many KPIs can be tracked, the most impactful ones in the context of MES ty
 - **Processes**: Assessing how reliably the production chain functions.  
 - **Deadlines**: Tracking time-related performance metrics.  
 - **Inventory Management**: Ensuring materials and products flow smoothly.  
-- **Resources**: Evaluating equipment reliability and effectiveness.  
+- **Resources**: Evaluating [equipment reliability](/blog/2025/12/mttf-vs-mtbf-vs-mttr/) and effectiveness.  
 - **Quality**: Measuring consistency, conformance, and product standards.
 
 ### Key Factory KPIs
