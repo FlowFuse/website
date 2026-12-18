@@ -108,7 +108,7 @@ useKatexStyles()
               </li>
             </ul>
 
-            <div class="mt-3 pt-6 flex flex-col border-t-2">
+            <div class="mt-3 pt-6 hidden md:flex flex-col border-t-2">
               <h3>Sign up for updates</h3>
               <FooterNewsletter reference="changelog" title="" description="" />
             </div>
