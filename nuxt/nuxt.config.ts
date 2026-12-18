@@ -610,6 +610,7 @@ export default defineNuxtConfig({
                     '/whitepaper/open-source-software-for-manufacturing/',
                     '/whitepaper/accelerating-innovation-in-manufacturing-with-flowfuse/',
                     '/whitepaper/accelerating-industrial-innovation-with-low-code-platforms/',
+                    '/whitepaper/build-vs-buy-decision-framework/',
                     '/resources/publications/',
                     '/changelog/index.xml',
                     '/changelog/',
