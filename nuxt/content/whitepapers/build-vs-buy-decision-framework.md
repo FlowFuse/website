@@ -11,7 +11,7 @@ hubspot:
   reference: build-vs-buy-whitepaper
 image: /images/whitepapers/death-to-build-vs-buy.png
 imageAlt: Cover of the FlowFuse whitepaper Death to Build vs. Buy, a build vs buy decision framework for manufacturing
-metaTitle: Build vs Buy Decision Framework for Manufacturing
+metaTitle: "Build vs Buy for Manufacturing Software: A Decision Framework"
 thumbnail: /images/publications/Whitepaper_Death-to-Build-vs-Buy.png
 whitepaperTitle: Death to Build vs. Buy
 ---
