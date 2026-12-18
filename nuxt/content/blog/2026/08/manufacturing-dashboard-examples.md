@@ -84,7 +84,7 @@ The right KPIs depend on the role and the goal, but most production dashboards c
 - **Production output:** actual output against the planned target
 - **OEE:** equipment effectiveness across availability, performance, and quality
 - **Downtime:** lost production time and its biggest contributing causes
-- **Cycle time:** whether machines and processes are running at expected speed
+- **Cycle time:** whether machines and processes are running at expected speed and keeping pace with [takt time](/blog/2025/09/what-is-takt-time/)
 - **Quality performance:** defects, scrap, rework, and first-pass yield
 - **WIP levels:** where bottlenecks are forming in the production flow
 
