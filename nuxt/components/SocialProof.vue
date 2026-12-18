@@ -6,7 +6,7 @@
 // payload, avoiding a client/server hydration mismatch.
 const logos = useState('home-logos', () => useHomeLogos())
 
-const DEFAULT_EYEBROW = 'Over 36,000 users have trusted FlowFuse'
+const DEFAULT_EYEBROW = 'Over 38,000 users have trusted FlowFuse'
 
 // String to override the copy, `false` to hide it, omitted for the homepage default.
 // eyebrowBg: radial-gradient glow behind the eyebrow — off by default. `true` (or 'indigo')
