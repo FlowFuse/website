@@ -22,7 +22,7 @@ The product function defines what we build and why.
 
 - [Product Overview](./product/) - how product management works
 - [Feedback](./product/feedback.md) - how we collect and process feedback
-- [Shop-Floor Demos](./product/shop-floor-demos.md) - recording rules and scripts for shop-floor monitoring demos
+- [Shop-Floor Demos](./product/shop-floor-demos.md) - recording rules for shop-floor monitoring demos, run against a marketing-provided script
 - [Pricing Principles](./product/pricing.md) - how we decide feature tiers
 
 ## General
@@ -32,6 +32,7 @@ The product function defines what we build and why.
 - [Packaging](./packaging.md) - how we manage repos and npm packaging
 - [Contributing](./contributing) - tips & details on how to set up a local development environment.
 - [Dependency Updates](./dependency-updates.md) - how we triage Dependabot PRs each week
+- [Rotations](./rotations.md) - the recurring duties engineers pick up each sprint
 - [Project Management](./project-management.md) - details the processes we use to guide product development.
 - [Tools](./tools) - the tools we use, including [AI Assisted Development](./tools/ai-assisted-development) walkthroughs for your local dev environment
 

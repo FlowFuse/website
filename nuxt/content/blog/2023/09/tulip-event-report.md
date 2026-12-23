@@ -24,3 +24,5 @@ Some quick thoughts on the event:
 * During the closing panel, it was stated that ‘Today, Excel is the most popular digital automation platform used in industry.’ There are a lot of spreadsheets being used to collect and visualize data. However, the industry needs to find a better way. Node-RED is an important part of the solution. The people who can run Excel spreadsheets can easily use Node-RED. However, using Node-RED will let them do even more than what Excel allows them to do. 
 
 Operation Calling was definitely an event worth attending and I hope to return next year.
+
+*Update: FlowFuse now runs natively on Tulip Edge IO and Edge MC devices. See the [FlowFuse Tulip connector](/integrations/tulip-connector/) for how it brings machine and ERP data into Tulip apps.*

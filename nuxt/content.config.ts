@@ -358,7 +358,7 @@ export default defineContentConfig({
         // through pages/landing/[slug].vue and told apart by `kind`:
         //  - abm         (layouts/abm-landing.njk) - problem/solution/how/features
         //  - comparison  (layouts/landing-comparison.njk) - two cards and a gated brief
-        // /landing/plc/, /tulip/ and /factory-efficiency/ had markup bodies and stay
+        // /landing/plc/ and /factory-efficiency/ had markup bodies and stay
         // hand-written Vue pages.
         landingPages: defineCollection({
             type: 'data',
@@ -741,6 +741,9 @@ export default defineContentConfig({
                     cta: z.string().optional(),
                     reference: z.string().optional(),
                 }),
+                // Search and browser-tab title; falls back to title
+                metaTitle: z.string().optional(),
+                imageAlt: z.string().optional(),
                 heroTitle: z.string(),
                 heroContent: z.string(),
                 whitepaperTitle: z.string(),

@@ -37,6 +37,7 @@ export interface IntegrationCatalogEntry {
     tier?: IntegrationTier
     collections?: CertifiedCollection[]
     docsUrl?: string
+    fallback?: boolean
 }
 
 export interface CertifiedCatalogueModule {
