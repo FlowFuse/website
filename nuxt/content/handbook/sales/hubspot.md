@@ -90,6 +90,14 @@ just the amount.
 
 Update all three whenever the scope of the deal changes or estimates firm up.
 
+### Line items on deals
+
+Every deal in the Sales pipeline must have line items (products and pricing) by the time it reaches **[2] Research**, the first forecasted stage. Line items drive the deal amount and our forecast.
+
+- **Stage popup:** when you move a deal into [2] Research through [6] Procurement, HubSpot asks "Did you add line items to this deal?" and you must tick the box. If the deal already has line items, the box is ticked for you and you won't see the popup.
+- **Missing Line Items tag:** open deals in [2] to [6] with no line items show an orange tag on the deal board. It clears automatically once the first line item is added.
+- **Task:** the deal owner gets one task, "Add line items to this deal", due the next business day. Add the line items, then mark the task complete.
+
 ### New Business Deals
 
 A New Business deal represents first revenue with a new customer.
