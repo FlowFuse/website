@@ -162,7 +162,7 @@ Finally, many companies make the mistake of treating TEEP as a fixed target. TEE
 
 ## Using TEEP for Capacity Planning
 
-TEEP helps most when planning capacity. When customer demand gets close to what you can produce, companies face a big decision: spend money to expand capacity or accept slower growth. TEEP analysis clarifies this choice by showing how much extra capacity exists in current equipment.
+TEEP helps most when planning capacity. When customer demand gets close to what you can produce, and [takt time](/blog/2025/09/what-is-takt-time/) starts to fall below cycle time, companies face a big decision: spend money to expand capacity or accept slower growth. TEEP analysis clarifies this choice by showing how much extra capacity exists in current equipment.
 
 A factory with 65% TEEP across major equipment could theoretically increase production by 54% without buying new equipment, assuming customer demand exists and operational problems can be solved. Whether this capacity can actually be used depends on shift schedules, worker availability, maintenance needs, and product mix, but TEEP shows the theoretical maximum.
 
