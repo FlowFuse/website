@@ -300,7 +300,7 @@ useKatexStyles()
             <div class="mb-6 pb-6 pt-6 border-t-2">
               <BlogSocialShare :title="page.title" :path="route.path" />
             </div>
-            <div class="mt-3 pt-6 flex flex-col border-t-2">
+            <div class="mt-3 pt-6 hidden md:flex flex-col border-t-2">
               <h3>Sign up for updates</h3>
               <FooterNewsletter reference="article" title="" description="" />
             </div>

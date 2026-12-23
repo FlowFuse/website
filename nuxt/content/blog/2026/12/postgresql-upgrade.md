@@ -48,7 +48,7 @@ If you are on v2.10.0 or older, follow [these instructions](https://github.com/F
 
 - Back up your database, and on Docker Compose your `docker-compose.yml` too.
 - On Docker Compose, run the one-off database upgrade (step 2 under [Upgrade](#upgrade)) before you start the new stack.
-- On Kubernetes, upgrade with v2.30.0 of the Helm chart, which upgrades the database when it starts.
+- On Kubernetes, upgrade with v2.101.0 of the Helm chart, which upgrades the database when it starts.
 - If you run FlowFuse v2.10.0 or older on Docker Compose, move to v3.3.0 first.
 ::
 
