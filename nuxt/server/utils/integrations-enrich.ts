@@ -10,6 +10,7 @@ import type {
 } from '../../types/integrations'
 import { INTEGRATIONS_API } from '../../types/integrations'
 import { cachedFetch } from './build-cache'
+import { catalogueOrFallback, collectWorkspaceIntegrationIds, exceedsFailureThreshold } from '../../lib/integration-fallback.mjs'
 
 const MAX_EXAMPLES_PER_NODE = 20
 
@@ -54,11 +55,16 @@ const md = new MarkdownIt({ html: true })
 // full enrichment is slow enough that it risks timing out on a cold serverless invocation.
 export async function selectTopIntegrationNodes (): Promise<IntegrationCatalogEntry[]> {
     interface ApiResponse { catalogue: IntegrationCatalogEntry[] }
-    const data = await cachedFetch<ApiResponse>(INTEGRATIONS_API, {
-        ttlMs: TTL_CATALOG_MS,
-        namespace: 'catalog'
-    })
-    const catalogue = data.catalogue ?? []
+    const catalogue: IntegrationCatalogEntry[] = await catalogueOrFallback(
+        async () => {
+            const data = await cachedFetch<ApiResponse>(INTEGRATIONS_API, {
+                ttlMs: TTL_CATALOG_MS,
+                namespace: 'catalog'
+            })
+            return data.catalogue ?? []
+        },
+        () => collectWorkspaceIntegrationIds()
+    )
 
     const topNodes = [...catalogue]
         .sort((a, b) => (b.downloads?.week ?? 0) - (a.downloads?.week ?? 0))
@@ -94,7 +100,7 @@ async function _buildEnrichedIntegrations (): Promise<Integration[]> {
     const failed = results.filter(r => r.failed).map(r => r.node._id)
     const failureRate = failed.length / results.length
 
-    if (failureRate > FAILURE_THRESHOLD) {
+    if (exceedsFailureThreshold(results, FAILURE_THRESHOLD)) {
         const sample = failed.slice(0, 5).join(', ')
         const more = failed.length > 5 ? `, …+${failed.length - 5} more` : ''
         throw new Error(
@@ -317,6 +323,12 @@ function rewriteRelativeAssets (readme: string, owner?: string, repo?: string): 
         })
 }
 
+// A heading that starts or ends with an emoji slugs with a stray hyphen ("🇬🇧 Overview" ->
+// "-overview"), so a README's own "#overview" link would miss it.
+function normalizeAnchor (id: string): string {
+    return id.replace(/\./g, '').replace(/^-+|-+$/g, '')
+}
+
 function rewriteIntegrationLinks (html: string, node: Integration): string {
     if (!html) return html
 
@@ -336,8 +348,9 @@ function rewriteIntegrationLinks (html: string, node: Integration): string {
         if (url.startsWith('#')) {
             const target = url.slice(1)
             if (!anchorIds.has(target)) {
+                const wanted = normalizeAnchor(target)
                 for (const existing of anchorIds) {
-                    if (existing.replace(/\./g, '') === target) {
+                    if (normalizeAnchor(existing) === wanted) {
                         return `${attr}="#${existing}"`
                     }
                 }

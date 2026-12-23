@@ -3,7 +3,7 @@ metaTitle: "How Walter Tools Automated Machine Data Collection Across Five Plant
 title: How Walter Tools Connected Five Plants on One Platform and Scaled 130x With the Same IT Team
 description: Walter Tools replaced five separate systems with FlowFuse for machine data collection across five plants, feeding its MES and SAP with the same IT team.
 image: /images/stories/walter.png
-date: 2025-12-16
+date: 2026-12-07
 usecase:
   - production-monitoring
 logo:
@@ -48,7 +48,7 @@ Walter Tools' production units compete with other Sandvik plants on productivity
 
 ## Why Five Connectivity Systems Still Left Walter Tools Without Machine Data
 
-For years, each production unit handled machine data collection its own way. The Black Forest unit built its own system, Münsingen ran another, and across the company that added up to five separate systems for connectivity and dashboards. Some units had none, so the MES couldn't say how long their machines ran, when they stopped or why, and Walter Tools had no fair way to compare units.
+For years, each production unit handled [machine data collection](/blog/2026/12/machine-data-collection/) its own way. The Black Forest unit built its own system, Münsingen ran another, and across the company that added up to five separate systems for connectivity and dashboards. Some units had none, so the MES couldn't say how long their machines ran, when they stopped or why, and Walter Tools had no fair way to compare units.
 
 In 2020, Walter Tools moved production IT into central IT, and all five systems came with it. Each needed its own interface to the MES, and maintaining them took the time the team needed to connect the units that still had nothing.
 

@@ -6,7 +6,7 @@ title: "Human Resources Security Policy"
 
 | Policy owner   | Effective date |
 | -------------- | -------------- |
-| @ZJvandeWeg    | 2023-06-01     |
+| @knolleary    | 2023-06-01     |
 
 ## Purpose
 

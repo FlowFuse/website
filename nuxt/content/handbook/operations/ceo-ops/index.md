@@ -1,5 +1,6 @@
 ---
 title: "CEO Ops"
+navigation: false
 ---
 
 For CEO assistance, as personal assistant, there's a couple of high level tasks

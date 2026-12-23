@@ -1,7 +1,7 @@
 ---
 title: "Changes to Starter, Pro, and Team Plans: Your Questions Answered"
 metaTitle: "Starter, Pro and Team Plan Changes: Your Questions"
-subtitle: "What happens on January 1, 2027, what you need to do, and what happens to your data"
+subtitle: "What happens on March 31, 2027, what you need to do, and what happens to your data"
 description: "FlowFuse is retiring the Starter, Pro, and Team plans. Contact support@flowfuse.com before March 31, 2027 to move to Hub, Edge, or Fleet, or your account will be paused. Your data will not be lost."
 date: 2026-11-16
 authors: ["kristopher-sandoval"]
@@ -55,7 +55,7 @@ No. Your current plan keeps working as it does today through March 31, 2027.
 
 ## What happens if I don't contact you by March 31, 2027?
 
-We'll pause your account on January 1, 2027.
+We'll pause your account on March 31, 2027.
 
 ## What does "paused" mean?
 

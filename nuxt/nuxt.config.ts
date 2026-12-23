@@ -268,6 +268,7 @@ export default defineNuxtConfig({
                     { title: 'Build With Us', href: `${site.baseURL}/build-with-us/`, description: 'Build your first industrial application with FlowFuse engineers' },
                     { title: 'Terms of Service', href: `${site.baseURL}/terms/` },
                     { title: 'Privacy Policy', href: `${site.baseURL}/privacy-policy/` },
+                    { title: 'Subprocessors', href: `${site.baseURL}/subprocessors/` },
                 ],
             },
         ],
@@ -426,6 +427,8 @@ export default defineNuxtConfig({
         // exists on deployed/Netlify-run infra, so it 404s under plain `nuxt dev`. Fall back to
         // the passthrough provider outside production builds, or when SKIP_IMAGES is set.
         provider: (process.env.NODE_ENV !== 'production' || process.env.SKIP_IMAGES === 'true') ? 'none' : 'netlify',
+        // ProseImg's zoom overlay always uses `none`, and only providers named here are bundled.
+        none: {},
         domains: ['flowfuse.com', 'www.flowfuse.com'],
         quality: 80,
     },
@@ -433,6 +436,7 @@ export default defineNuxtConfig({
     routeRules: {
         '/terms': { robots: false },
         '/privacy-policy': { robots: false },
+        '/subprocessors': { robots: false },
         '/thank-you/**': { robots: false },
         // The handbook is internal company content, not something we want ranking in
         // search. @nuxtjs/robots turns this into a `noindex, follow` meta tag and
@@ -500,8 +504,15 @@ export default defineNuxtConfig({
                 return [
                     '/terms',
                     '/privacy-policy',
+                    '/subprocessors',
                     '/integrations',
                     '/integrations/opcua',
+                    '/integrations/tulip-connector',
+                    '/integrations/opcenter-connect',
+                    '/integrations/aveva-connect',
+                    '/integrations/sap-production-connector',
+                    '/integrations/sap-connector',
+                    '/integrations/ignition-module',
                     '/pricing',
                     '/resources/roi-calculator',
                     '/product',
@@ -521,8 +532,7 @@ export default defineNuxtConfig({
                     // pages/industries/[slug].vue. /industries/automotive/ is its own .vue
                     // file, so Nuxt finds that itself.
                     '/industries/',
-                    // The four campaign pages with their own layout are .vue files, linked only from off-site campaigns.
-                    '/landing/tulip/',
+                    // The two campaign pages with their own layout are .vue files, linked only from off-site campaigns.
                     '/landing/plc/',
                     '/landing/factory-efficiency/',
                     // The partner pages are .vue files; only the listing is linked from the nav.
@@ -603,6 +613,7 @@ export default defineNuxtConfig({
                     '/whitepaper/open-source-software-for-manufacturing/',
                     '/whitepaper/accelerating-innovation-in-manufacturing-with-flowfuse/',
                     '/whitepaper/accelerating-industrial-innovation-with-low-code-platforms/',
+                    '/whitepaper/build-vs-buy-decision-framework/',
                     '/resources/publications/',
                     '/changelog/index.xml',
                     '/changelog/',
@@ -649,7 +660,8 @@ export default defineNuxtConfig({
             const { buildEnrichedIntegrations } = await import('./server/utils/integrations-enrich')
             const integrations = await buildEnrichedIntegrations()
             if (integrations.length === 0) {
-                throw new Error('[nuxt] integrations enumeration returned 0 nodes — refusing to build a site with no detail pages')
+                console.warn('[nuxt] integrations enumeration returned 0 nodes — no /integrations/{id}/ pages will be prerendered')
+                return
             }
             const routes = integrations.map(node => `/integrations/${node._id}/`)
             nitroConfig.prerender = nitroConfig.prerender || {}
