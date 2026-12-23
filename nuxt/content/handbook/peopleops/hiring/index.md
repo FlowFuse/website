@@ -188,6 +188,38 @@ you should immediately:
 1. [Close the role](/handbook/peopleops/hiring/#closing-a-job)
 1. Update the handbooks so that the role isn't listed as an opening on the website ([Reference PR](https://github.com/FlowFuse/website/pull/3300)) 
 
+### Contractors signing through a business entity
+
+Some contractors prefer to contract with FlowFuse through their own company (LLC, Ltd, sole proprietorship, etc.) instead of as an individual. Deel supports this, but the contractor's account type has to be set up correctly before the contract is created.
+
+**Before creating the contract**
+
+1. Ask the contractor whether they will sign as an individual or through a business entity.
+2. If they will sign through a business entity, ask them to switch their Deel account to **Entity** (Profile settings > Account access) and wait for the entity to be **verified** before you create the contract.
+3. Confirm the email address they use to log in to Deel. The contract must be sent to that exact email so it links to their existing account.
+
+**Creating the contract**
+
+1. Create the contract as normal (People > Directory > Add people > Add one person > Contractor).
+2. Enter the contractor's **personal legal name** (the person signing), not the company name. The company details are pulled from their Deel profile.
+3. Use the email address confirmed above.
+
+**What to expect when signing**
+
+- The contract preview on both sides shows placeholders such as `[Contractor]`, `[CONTRACTOR_NAME]` and `[CONTRACTOR_ENTITY_TYPE]`. **This is expected.** Deel fills in the contractor's entity details (company name, entity type, address) when the contractor signs.
+- After the contractor signs, download the signed PDF and confirm the company is named as the contractor party on page 2.
+- Make sure the contractor submits tax forms for the entity, not for themselves as an individual (usually a W-8BEN-E for a non-US company or a W-9 for a US one), before the first payment.
+
+**If the contractor switches to an entity after the contract was sent**
+
+Deel does not update existing contracts when a contractor changes their account from Individual to Entity. If the contract has not been signed by the contractor yet:
+
+1. Record the current terms (rate, contract type, start date, scope of work, notice period, special clauses).
+2. Cancel the pending contract in Deel.
+3. Once their entity is verified, create a new contract on the same terms, sent to the same Deel login email.
+
+If the contract was already signed by both parties, contact Deel support before making any changes.
+
 ### Background Screening
 
 FlowFuse will utilize Deel to conduct background checks on individuals in the
