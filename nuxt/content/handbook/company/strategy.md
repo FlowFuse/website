@@ -34,7 +34,7 @@ These problems persist because operators run a mix of aging machines, controller
 
 Handover is where the customer’s ownership starts. Their team watches each solution run. They spot trends before they become failures, find what’s slowing a line, and fix what breaks. As they refine a solution at one site, they test the change safely and push it to every other site running it. Proven solutions become blueprints that other plants and teams can adopt and adapt.
 
-The FlowFuse platform makes all of this possible. FlowFuse AI does much of the build, so each new solution ships faster than the last. The same platform lets customers run, change, and roll out what FlowFuse delivers. Equipment makers ship Node-RED on their hardware, so many solutions start on devices already in the field. FlowFuse builds on open-source Node-RED, and more than 36,000 users have trusted FlowFuse.
+The FlowFuse platform makes all of this possible. FlowFuse AI does much of the build, so each new solution ships faster than the last. The same platform lets customers run, change, and roll out what FlowFuse delivers. Equipment makers ship Node-RED on their hardware, so many solutions start on devices already in the field. FlowFuse builds on open-source Node-RED, and more than 38,000 users have trusted FlowFuse.
 
 ### Achieving our Mission
 
