@@ -5,12 +5,13 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 //
 // SEO: target keyword "SAP Production Connector" (SAP's shop floor connector for Digital
 // Manufacturing).
-// It appears in the URL, title, H1 ("Take ... beyond the SAP Production Connector"), breadcrumb, one H2 and the first FAQ.
+// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector".
 // FlowFuse is not the SAP Production Connector: the copy extends the customer's system past it and never claims to be it.
 //
-// TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the SAP Digital
-// Manufacturing video is recorded. Keep the real title and date in `video`: they go into the
-// VideoObject structured data, which has to describe the video actually embedded.
+// The hero video is "SAP Digital Manufacturing + FlowFuse" on FlowFuse's YouTube channel. Its
+// title, description and date go into the VideoObject structured data, so keep them true to the
+// video.
 
 const SAP_LOGO = { src: '/images/mes-logos/sap-logo.svg', alt: 'SAP', width: 412, height: 204, class: 'h-8' }
 
@@ -26,25 +27,25 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'Works alongside SAP Digital Manufacturing',
-        heading: 'Take SAP beyond the SAP Production Connector, to',
-        highlight: 'the whole shop floor',
-        intro: 'SAP Digital Manufacturing ties the shop floor to SAP. FlowFuse brings in what sits outside SAP: counts, states and alarms from every machine, older ones included, and the quality, test and labeling systems around them. It runs on hardware you already own, and our engineers build the first application with your team.',
+        eyebrow: 'Works alongside the SAP Production Connector',
+        heading: 'The SAP Digital Manufacturing connector for',
+        highlight: 'the\u00a0shop\u00a0floor',
+        intro: 'SAP Digital Manufacturing knows your orders, but a lot of what happens on the floor never reaches it. The test station keeps its own numbers, and someone has to enter them. FlowFuse sends that data to SAP through the APIs SAP already publishes. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
     video: {
-        id: 'oQKx0rKMU2o',
-        title: 'Get more from your MES without replacing it',
-        description: 'How FlowFuse works alongside the systems a plant already runs: engineers build the first application with your team and connect it to the machines and systems around it.',
-        poster: '/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
-        uploadDate: '2026-12-09',
+        id: 'ssnkhKXiK3A',
+        title: 'SAP Digital Manufacturing + FlowFuse',
+        description: 'How FlowFuse works alongside SAP Digital Manufacturing: it uses the APIs SAP provides to bring in what happens outside SAP, such as test station results and order delays, with no rip and replace.',
+        poster: '/images/integrations/sap-digital-manufacturing/sap-digital-manufacturing-flowfuse-poster.webp',
+        uploadDate: '2026-12-28',
     },
 
     together: {
-        heading: 'Your plant doesn\'t need fewer systems. It needs SAP and the rest to work',
-        highlight: 'better together',
-        intro: 'SAP Digital Manufacturing can only record what reaches it. Older machines stay unconnected, non-SAP systems get bridged with custom code, and plant engineers wait on SAP specialists for small changes. FlowFuse closes that gap without tearing anything out.',
+        heading: 'SAP and FlowFuse are',
+        highlight: 'better\u00a0together',
+        intro: 'SAP Digital Manufacturing can only record what reaches it. Older machines stay unconnected, non-SAP systems get bridged with custom code, and plant engineers wait on SAP specialists for small changes. FlowFuse connects them, and SAP Digital Manufacturing stays your MES.',
         rows: [
             {
                 area: 'Machine data',
@@ -53,17 +54,17 @@ const page: ConnectorPageContent = {
             },
             {
                 area: 'Non-SAP systems',
-                alone: 'Bridged with custom code, or re-keyed',
+                alone: 'Bridged with custom code, or entered by hand',
                 together: 'Quality, test and labeling systems [in step with SAP](/use-cases/it-ot-middleware/), with retries and a record of every exchange',
             },
             {
                 area: 'Changes',
-                alone: 'Queued for SAP specialists',
+                alone: 'Small changes wait for an SAP specialist',
                 together: 'Made by plant engineers in [low-code flows](/node-red/), reviewed and versioned',
             },
             {
                 area: 'AI',
-                alone: 'Answers limited to what reached SAP',
+                alone: 'AI can only answer from what reached SAP',
                 together: '[Agents](/ai/) that build and run the integrations behind SAP, with your approval',
             },
         ],
@@ -72,8 +73,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything FlowFuse reaches beyond the',
-        highlight: 'SAP Production Connector',
+        heading: 'Everything the SAP Digital Manufacturing connector',
+        highlight: 'reaches',
         intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and sends it to SAP over an outbound connection, so nothing on the floor is exposed to the internet.',
         groups: [
             {
@@ -99,8 +100,8 @@ const page: ConnectorPageContent = {
 
     applications: {
         heading: 'What FlowFuse adds to',
-        highlight: 'SAP Digital Manufacturing',
-        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
+        highlight: 'SAP',
+        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, and then help you roll it out to every plant. You start seeing a return with that first line.',
         items: [
             {
                 title: 'Give SAP live machine data',
@@ -134,9 +135,9 @@ const page: ConnectorPageContent = {
     },
 
     agents: {
-        heading: 'Agents for SAP Digital Manufacturing that',
+        heading: 'AI agents for SAP that',
         highlight: 'do the work',
-        tail: ', with your approval.',
+        tail: '.',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -158,13 +159,13 @@ const page: ConnectorPageContent = {
 
     steps: {
         eyebrow: 'How it works',
-        heading: 'Connect SAP Digital Manufacturing to the line',
+        heading: 'Your first SAP project',
         highlight: 'in four steps',
         items: [
-            { title: 'Pick one line', description: 'Tell us which line, and what SAP is missing there today.' },
-            { title: 'Connect the machines', description: 'Run FlowFuse on a gateway or server you own, and read the PLCs on that line.' },
-            { title: 'Connect SAP', description: 'Map the data to the interfaces SAP already has, with your SAP team.' },
-            { title: 'Roll out to every plant', description: 'Push the tested flows to every site through a DevOps pipeline.' },
+            { title: 'You pick one line', description: 'Tell us which line, and what SAP is missing there today.' },
+            { title: 'We connect the machines', description: 'FlowFuse runs on a gateway or server you own and reads the PLCs on that line.' },
+            { title: 'We connect SAP', description: 'We map the data to the interfaces SAP already has, with your SAP team.' },
+            { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline.' },
         ],
         cta: 'Our engineers set this up with your team and build the first application on it.',
     },
@@ -205,7 +206,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get the full value of SAP Digital Manufacturing.',
+        heading: 'Get the whole plant into SAP.',
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems SAP isn\'t getting yet, and build the first connection with you.',
     },
 
