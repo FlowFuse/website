@@ -30,7 +30,7 @@ const page: ConnectorPageContent = {
         eyebrow: 'Works alongside Ignition and your Ignition modules',
         heading: 'The Ignition connector for',
         highlight: 'your\u00a0MES\u00a0and\u00a0ERP',
-        intro: 'Ignition runs the screens, alarms and control your operators rely on. When someone outside the control room needs that data, it often means a report exported by hand. FlowFuse sends Ignition\'s tags, history and alarms to your MES, ERP and the cloud as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
+        intro: 'FlowFuse sends Ignition\'s tags, history and alarms to your MES, ERP and the cloud as they happen. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
@@ -86,14 +86,14 @@ const page: ConnectorPageContent = {
             {
                 icon: 'i-heroicons-cpu-chip',
                 title: 'Machines and devices',
-                description: 'Read equipment directly where Ignition has no driver, and pass the data back to it.',
-                items: ['Siemens S7', 'Allen-Bradley (EtherNet/IP)', 'Modbus TCP and RTU', 'OPC UA', 'MQTT', 'Serial and digital I/O'],
+                description: 'Read the equipment that sits outside Ignition\'s own drivers, and pass the data back to Ignition.',
+                items: ['Beckhoff TwinCAT (ADS)', 'CAN bus', 'MTConnect', 'LoRaWAN sensors', 'IP cameras (RTSP)'],
             },
             {
                 icon: 'i-heroicons-building-office-2',
                 title: 'Business systems and cloud',
                 description: 'Send plant data to the systems that plan, report and analyse, as it happens.',
-                items: ['Your MES', 'SAP, Oracle and Microsoft Dynamics', 'SQL Server, PostgreSQL and MySQL', 'AWS, Azure and Google Cloud', 'REST and SOAP APIs', 'Email, SMS and Microsoft Teams'],
+                items: ['Your MES', 'Your CMMS', 'SAP, Oracle and Microsoft Dynamics', 'SQL Server, PostgreSQL and MySQL', 'AWS, Azure and Google Cloud', 'REST and SOAP APIs', 'Email, SMS and Microsoft Teams'],
             },
         ],
     },
@@ -119,11 +119,11 @@ const page: ConnectorPageContent = {
                 link: { to: '/use-cases/scada/', label: 'See how FlowFuse works alongside your SCADA' },
             },
             {
-                title: 'Escalate alarms until someone answers',
-                description: 'FlowFuse subscribes to Ignition alarm events, emails the shift lead and texts the on-call technician, then escalates to the manager if no one acknowledges in time. The acknowledgement goes back to Ignition as well.',
-                image: { src: '/images/use-cases/scada/alert-escalation.webp', alt: 'A FlowFuse flow that subscribes to SCADA alarm events over OPC UA, keeps those with severity 700 or higher, emails the shift lead and texts the on-call technician, and escalates to the manager if no one presses the dashboard Acknowledge button within 10 minutes, which also acknowledges the alarm in the SCADA', width: 1600, height: 1075 },
+                title: 'Send alarms to Teams and open the work order',
+                description: 'FlowFuse subscribes to Ignition alarm events and posts each high-priority alarm to the Microsoft Teams channel your maintenance team already uses. A technician acknowledges it there, the acknowledgement goes back to Ignition, and a work order opens in your CMMS with the alarm details attached.',
+                image: { src: '/images/integrations/ignition/ignition-alarm-teams-work-order.webp', alt: 'A FlowFuse flow in two parts. The first takes Ignition alarms, keeps the high-priority ones, posts each to a Microsoft Teams channel and creates a work order in the CMMS. The second runs when someone presses Acknowledge in Teams: it acknowledges the alarm in Ignition, notes it on the work order and confirms in Teams', width: 1600, height: 1075 },
                 variant: 'red',
-                link: { to: '/use-cases/scada/', label: 'See SCADA applications built with FlowFuse' },
+                link: { to: '/teams/maintenance-reliability/', label: 'See how warnings become work orders' },
             },
             {
                 title: 'Roll it out to every plant',
@@ -131,6 +131,25 @@ const page: ConnectorPageContent = {
                 image: { src: '/images/teams/pipelines-plants.webp', alt: 'FlowFuse DevOps pipeline pushing Development to Staging, then Staging to Production, where every device in the America group moves to the new snapshot', width: 1600, height: 1077 },
                 variant: 'indigo',
                 link: { to: '/use-cases/remote-device-management/', label: 'Learn about remote device management' },
+            },
+        ],
+    },
+
+    proof: {
+        eyebrow: 'From our customers',
+        heading: 'What Ignition and SCADA teams say about',
+        highlight: 'FlowFuse',
+        quotes: [
+            {
+                text: 'Ignition has gaps when it comes to connectivity and alerting. FlowFuse is a great solution here because we built alarm escalations and nothing fails silent anymore',
+                role: 'OT manager',
+                company: 'Global energy company',
+            },
+            {
+                text: 'With decades of SCADA data and more sensor data arriving every year, we need certainty in how we handle it. FlowFuse gives us that.',
+                role: 'Simon Madsen, Project Manager',
+                company: 'Energinet',
+                link: { to: '/customer-stories/asset-condition-monitoring-power-grid/', label: 'Read the Energinet story' },
             },
         ],
     },
@@ -166,7 +185,7 @@ const page: ConnectorPageContent = {
             { title: 'You pick one use case', description: 'Tell us which Ignition data another system needs, or which device Ignition can\'t reach.' },
             { title: 'We connect to Ignition', description: 'FlowFuse runs on a server you own and reads from your Gateway, read-only to start, with your controls team.' },
             { title: 'We connect the systems around it', description: 'We send the data to your MES, ERP or cloud, and add write-back only when your team approves it.' },
-            { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline.' },
+            { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline, including sites that don\'t run Ignition.' },
         ],
         cta: 'Our engineers set this up with your team and build the first application on it.',
     },
