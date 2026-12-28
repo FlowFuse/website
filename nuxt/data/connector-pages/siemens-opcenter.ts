@@ -4,12 +4,12 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // "works alongside" and ends with a trademark line.
 //
 // SEO: target keyword "Opcenter Connect" (Siemens' Opcenter integration layer).
-// It appears in the URL, title, H1 ("Take ... beyond Opcenter Connect"), breadcrumb, one H2 and the first FAQ.
+// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector".
 // FlowFuse is not Opcenter Connect: the copy extends the customer's system past it and never claims to be it.
 //
-// TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the Opcenter video
-// is recorded. Keep the real title and date in `video`: they go into the VideoObject structured
-// data, which has to describe the video actually embedded.
+// The hero video is "Siemens Opcenter + FlowFuse" on FlowFuse's YouTube channel. Its title,
+// description and date go into the VideoObject structured data, so keep them true to the video.
 
 const SIEMENS_LOGO = { src: '/images/mes-logos/siemens-logo.svg', alt: 'Siemens', width: 210, height: 50, class: 'h-5' }
 
@@ -25,25 +25,25 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'Works alongside Siemens Opcenter',
-        heading: 'Take Opcenter beyond Opcenter Connect, to',
+        eyebrow: 'Works alongside Opcenter and Opcenter Connect',
+        heading: 'The Opcenter connector for',
         highlight: 'every machine on the line',
-        intro: 'Opcenter runs production to plan, but it can only track what reaches it. FlowFuse brings in live counts, states and alarms from every machine, older ones included, and keeps your ERP in step. It runs on hardware you already own, and our engineers build the first application with your team.',
+        intro: 'On a lot of lines running Opcenter, someone is still entering counts by hand, and the older machines were never connected at all. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
     video: {
-        id: 'oQKx0rKMU2o',
-        title: 'Get more from your MES without replacing it',
-        description: 'How FlowFuse works alongside the systems a plant already runs: engineers build the first application with your team and connect it to the machines and systems around it.',
-        poster: '/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
-        uploadDate: '2026-12-09',
+        id: '6ziawRItKUE',
+        title: 'Siemens Opcenter + FlowFuse',
+        description: 'How FlowFuse works alongside Siemens Opcenter: it reads the PLCs on every machine, older ones included, and gets that data to Opcenter through the interfaces Opcenter already has, with no rip and replace.',
+        poster: '/images/integrations/siemens-opcenter/siemens-opcenter-flowfuse-poster.webp',
+        uploadDate: '2026-12-28',
     },
 
     together: {
-        heading: 'Your plant doesn\'t need fewer systems. It needs Opcenter and the rest to work',
-        highlight: 'better together',
-        intro: 'Opcenter is only as accurate as the data that reaches it. Machines without an interface get read by hand, each new line becomes an integration project, and small changes wait in the IT backlog. FlowFuse closes that gap without tearing anything out.',
+        heading: 'Opcenter and FlowFuse are',
+        highlight: 'better\u00a0together',
+        intro: 'Opcenter can only track what reaches it. Machines without an interface get read by hand, each new line turns into its own integration project, and small changes wait in the IT backlog. FlowFuse brings that data in for you, and Opcenter stays your MES.',
         rows: [
             {
                 area: 'Machine data',
@@ -52,7 +52,7 @@ const page: ConnectorPageContent = {
             },
             {
                 area: 'Changes',
-                alone: 'Scoped, quoted and scheduled by specialists',
+                alone: 'Small changes wait for a specialist',
                 together: 'Made by your own engineers in [low-code flows](/node-red/), reviewed and versioned',
             },
             {
@@ -62,7 +62,7 @@ const page: ConnectorPageContent = {
             },
             {
                 area: 'AI',
-                alone: 'Plan in Opcenter, actuals spread across the line',
+                alone: 'AI can only work from what reached Opcenter',
                 together: '[Agents](/ai/) that build and run the integrations behind Opcenter, with your approval',
             },
         ],
@@ -71,9 +71,9 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything FlowFuse reaches beyond',
-        highlight: 'Opcenter Connect',
-        intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and keeps Opcenter and your business systems in step.',
+        heading: 'Everything the Opcenter connector',
+        highlight: 'reaches',
+        intro: 'FlowFuse runs next to your machines around the clock. It reads the line, cleans and labels the data, and gives Opcenter and your business systems the same numbers.',
         groups: [
             {
                 icon: 'i-heroicons-cpu-chip',
@@ -99,7 +99,7 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'Opcenter',
-        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
+        intro: 'Our forward-deployed engineers start on one line, so the application fits how your plant runs, and then help you roll it out to every plant. You start seeing a return with that first line.',
         items: [
             {
                 title: 'Give Opcenter live machine data',
@@ -134,9 +134,9 @@ const page: ConnectorPageContent = {
     },
 
     agents: {
-        heading: 'Agents for Opcenter that',
+        heading: 'AI agents for Opcenter that',
         highlight: 'do the work',
-        tail: ', with your approval.',
+        tail: '.',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -158,13 +158,13 @@ const page: ConnectorPageContent = {
 
     steps: {
         eyebrow: 'How it works',
-        heading: 'Connect Opcenter to the line',
+        heading: 'Your first Opcenter line',
         highlight: 'in four steps',
         items: [
-            { title: 'Pick one line', description: 'Tell us which line, and what Opcenter is missing there today.' },
-            { title: 'Connect the machines', description: 'Run FlowFuse on a gateway or server you own, and read the PLCs on that line.' },
-            { title: 'Connect Opcenter', description: 'Map the data to the interfaces Opcenter already has, with your MES team.' },
-            { title: 'Roll out to every plant', description: 'Push the tested flows to every site through a DevOps pipeline.' },
+            { title: 'You pick one line', description: 'Tell us which line, and what Opcenter is missing there today.' },
+            { title: 'We connect the machines', description: 'FlowFuse runs on a gateway or server you own and reads the PLCs on that line.' },
+            { title: 'We connect Opcenter', description: 'We map the data to the interfaces Opcenter already has, with your MES team.' },
+            { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline.' },
         ],
         cta: 'Our engineers set this up with your team and build the first application on it.',
     },
