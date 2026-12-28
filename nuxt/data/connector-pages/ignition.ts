@@ -6,12 +6,12 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // data to the systems beyond the Gateway.
 //
 // SEO: target keyword "Ignition module" (Ignition's own word for an add-on).
-// It appears in the URL, title, H1 ("Take ... beyond Ignition modules"), breadcrumb, one H2 and the first FAQ.
+// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector".
 // FlowFuse is not an Ignition module: the copy extends the customer's system past it and never claims to be it.
 //
-// TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the Ignition video
-// is recorded. Keep the real title and date in `video`: they go into the VideoObject structured
-// data, which has to describe the video actually embedded.
+// The hero video is "Ignition + FlowFuse" on FlowFuse's YouTube channel. Its title, description
+// and date go into the VideoObject structured data, so keep them true to the video.
 
 const IGNITION_LOGO = { src: '/images/scada-logos/inductive-automation-ignition-logo.svg', alt: 'Inductive Automation Ignition', width: 222, height: 94, class: 'h-9' }
 
@@ -27,25 +27,25 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/scada/scada-hero.webp',
 
     hero: {
-        eyebrow: 'Works alongside Ignition',
-        heading: 'Take Ignition beyond Ignition modules, to',
-        highlight: 'everything past the Gateway',
-        intro: 'Ignition runs the screens, alarms and control your operators rely on. FlowFuse takes its data to your MES, ERP and the cloud, reaches devices it has no driver for, and runs the same applications at every plant. It runs on hardware you already own, and our engineers build the first application with your team.',
+        eyebrow: 'Works alongside Ignition and your Ignition modules',
+        heading: 'The Ignition connector for',
+        highlight: 'your\u00a0MES\u00a0and\u00a0ERP',
+        intro: 'Ignition runs the screens, alarms and control your operators rely on. When someone outside the control room needs that data, it often means a report exported by hand. FlowFuse sends Ignition\'s tags, history and alarms to your MES, ERP and the cloud as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
     video: {
-        id: 'oQKx0rKMU2o',
-        title: 'Get more from your MES without replacing it',
-        description: 'How FlowFuse works alongside the systems a plant already runs: engineers build the first application with your team and connect it to the machines and systems around it.',
-        poster: '/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
-        uploadDate: '2026-12-09',
+        id: 'KppzzGl55zo',
+        title: 'Ignition + FlowFuse',
+        description: 'How FlowFuse works alongside Ignition: it takes the tags, history and alarms Ignition already collects to your MES, your ERP or the cloud as they happen, with no rip and replace.',
+        poster: '/images/integrations/ignition/ignition-flowfuse-poster.webp',
+        uploadDate: '2026-12-28',
     },
 
     together: {
-        heading: 'Your plant doesn\'t need fewer systems. It needs Ignition and the rest to work',
-        highlight: 'better together',
-        intro: 'Ignition sees the process, but the rest of the business needs that data too. Reports get exported by hand, each new system becomes a scripting project, and requests for plant data wait in the controls backlog. FlowFuse closes that gap without tearing anything out.',
+        heading: 'Ignition and FlowFuse are',
+        highlight: 'better\u00a0together',
+        intro: 'Ignition sees the process, but the rest of the business needs that data too. Reports get exported by hand, each new system becomes a scripting project, and requests for plant data wait in the controls backlog. FlowFuse gets the data to them, and Ignition keeps running the process.',
         rows: [
             {
                 area: 'Business systems',
@@ -73,9 +73,9 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything FlowFuse reaches beyond',
-        highlight: 'Ignition modules',
-        intro: 'FlowFuse runs next to your Gateways all the time. It reads what Ignition already collects, adds what it doesn\'t, and keeps your business systems and the cloud in step.',
+        heading: 'Everything the Ignition connector',
+        highlight: 'reaches',
+        intro: 'FlowFuse runs next to your Gateways around the clock. It reads what Ignition already collects, reads the devices Ignition has no driver for, and sends both to your business systems and the cloud.',
         groups: [
             {
                 icon: 'i-heroicons-squares-2x2',
@@ -101,7 +101,7 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'Ignition',
-        intro: 'Our forward-deployed engineers build the first application with your team, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
+        intro: 'Our forward-deployed engineers build the first application with your team, so it fits how your plant runs, and then help you roll it out to every plant. You start seeing a return with that first application.',
         items: [
             {
                 title: 'Get Ignition data to your MES, ERP and cloud',
@@ -120,7 +120,7 @@ const page: ConnectorPageContent = {
             },
             {
                 title: 'Escalate alarms until someone answers',
-                description: 'FlowFuse subscribes to Ignition alarm events, emails the shift lead and texts the on-call technician, then escalates to the manager if no one acknowledges in time. The acknowledgement goes back to Ignition, so nothing fails silent.',
+                description: 'FlowFuse subscribes to Ignition alarm events, emails the shift lead and texts the on-call technician, then escalates to the manager if no one acknowledges in time. The acknowledgement goes back to Ignition as well.',
                 image: { src: '/images/use-cases/scada/alert-escalation.webp', alt: 'A FlowFuse flow that subscribes to SCADA alarm events over OPC UA, keeps those with severity 700 or higher, emails the shift lead and texts the on-call technician, and escalates to the manager if no one presses the dashboard Acknowledge button within 10 minutes, which also acknowledges the alarm in the SCADA', width: 1600, height: 1075 },
                 variant: 'red',
                 link: { to: '/use-cases/scada/', label: 'See SCADA applications built with FlowFuse' },
@@ -136,9 +136,9 @@ const page: ConnectorPageContent = {
     },
 
     agents: {
-        heading: 'Agents for Ignition that',
+        heading: 'AI agents for Ignition that',
         highlight: 'do the work',
-        tail: ', with your approval.',
+        tail: '.',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -160,13 +160,13 @@ const page: ConnectorPageContent = {
 
     steps: {
         eyebrow: 'How it works',
-        heading: 'Connect Ignition to the rest of the plant',
+        heading: 'Your first Ignition project',
         highlight: 'in four steps',
         items: [
-            { title: 'Pick one use case', description: 'Tell us which Ignition data another system needs, or which device Ignition can\'t reach.' },
-            { title: 'Connect to Ignition', description: 'Run FlowFuse on a server you own and read from your Gateway, read-only to start, with your controls team.' },
-            { title: 'Connect the systems around it', description: 'Send the data to your MES, ERP or cloud, and add write-back only when your team approves it.' },
-            { title: 'Roll out to every plant', description: 'Push the tested flows to every site through a DevOps pipeline.' },
+            { title: 'You pick one use case', description: 'Tell us which Ignition data another system needs, or which device Ignition can\'t reach.' },
+            { title: 'We connect to Ignition', description: 'FlowFuse runs on a server you own and reads from your Gateway, read-only to start, with your controls team.' },
+            { title: 'We connect the systems around it', description: 'We send the data to your MES, ERP or cloud, and add write-back only when your team approves it.' },
+            { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline.' },
         ],
         cta: 'Our engineers set this up with your team and build the first application on it.',
     },
