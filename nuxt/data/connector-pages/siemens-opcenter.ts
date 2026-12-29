@@ -25,10 +25,10 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'Opcenter Universal Connector',
+        eyebrow: 'Works alongside Siemens Opcenter',
         heading: 'The Opcenter connector for',
         highlight: 'every machine on the line',
-        intro: 'On a lot of lines running Opcenter, someone still types counts in by hand and the older machines were never connected. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
+        intro: 'On a lot of lines running Opcenter, someone still types counts in by hand and the older machines were never connected. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
@@ -43,11 +43,11 @@ const page: ConnectorPageContent = {
     together: {
         heading: 'Opcenter and FlowFuse are',
         highlight: 'better\u00a0together',
-        intro: 'Opcenter can only track what reaches it. Without FlowFuse, machines without an interface get read by hand, each new line becomes an integration project and small changes wait in the IT backlog. FlowFuse closes that gap without tearing anything out.',
+        intro: 'Opcenter can only track what reaches it. Opcenter Connect and Siemens Industrial Edge cover networked equipment such as S7 and OPC UA devices. Older machines without an interface often get read by hand, and small changes wait in the IT backlog. FlowFuse closes that gap without tearing anything out.',
         rows: [
             {
                 area: 'Machine data',
-                alone: 'Machines connected one integration project at a time',
+                alone: 'Networked equipment through Opcenter Connect and Siemens Industrial Edge',
                 together: 'Every PLC on the line, older machines included, [feeding Opcenter as it runs](/integrations/)',
             },
             {
@@ -57,7 +57,7 @@ const page: ConnectorPageContent = {
             },
             {
                 area: 'Business systems',
-                alone: 'Orders and results moved by custom code per plant',
+                alone: 'Orders and results moved by Opcenter Connect or custom code',
                 together: 'Orders in from the ERP before the shift, results [back out as they happen](/use-cases/it-ot-middleware/)',
             },
             {
@@ -66,7 +66,7 @@ const page: ConnectorPageContent = {
                 together: '[Agents](/ai/) that build and run the integrations behind Opcenter, with your approval',
             },
         ],
-        footnote: 'Opcenter capabilities vary by module, version and how it was implemented at your plant.',
+        footnote: 'Opcenter capabilities vary by product, version and how it was implemented at your plant.',
         cta: 'See what Opcenter is missing on your line, and what it takes to connect it.',
     },
 
@@ -90,8 +90,8 @@ const page: ConnectorPageContent = {
             {
                 icon: 'i-heroicons-squares-2x2',
                 title: 'Into Opcenter',
-                description: 'Data arrives through the interfaces Opcenter already has, so your MES team keeps control of the model.',
-                items: ['Opcenter APIs', 'Database staging tables', 'OPC UA', 'MQTT', 'Web services', 'Files and FTP'],
+                description: 'Data arrives through the interfaces Siemens provides for Opcenter, so your MES team keeps control of the model.',
+                items: ['Opcenter REST APIs', 'Opcenter Connect', 'OPC UA', 'MQTT', 'Files'],
             },
         ],
     },
@@ -99,7 +99,7 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'Opcenter',
-        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
+        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. You start seeing a return with that first line.',
         items: [
             {
                 title: 'Give Opcenter live machine data',
@@ -129,6 +129,26 @@ const page: ConnectorPageContent = {
                 image: { src: '/images/teams/pipelines-plants.webp', alt: 'FlowFuse DevOps pipeline pushing Development to Staging, then Staging to Production, where every device in the America group moves to the new snapshot', width: 1600, height: 1077 },
                 variant: 'red',
                 link: { to: '/use-cases/remote-device-management/', label: 'Learn about remote device management' },
+            },
+        ],
+    },
+
+    proof: {
+        eyebrow: 'From our customers',
+        heading: 'What manufacturers say about',
+        highlight: 'FlowFuse',
+        quotes: [
+            {
+                text: 'Without FlowFuse, I would be able to support maybe one production unit, but that\'s it. FlowFuse gives us the chance to deliver what the business asks us for while maintaining our small team size.',
+                role: 'Felix Reck, IT Application Manager',
+                company: 'Walter Tools',
+                link: { to: '/customer-stories/multi-plant-machine-data-collection/', label: 'Read the Walter Tools story' },
+            },
+            {
+                text: 'If FlowFuse hadn\'t come along when it did, I honestly don\'t know what I would have done. Keeping all the devices in sync and all the code in sync, without a platform that pulls it all together, would have been nearly impossible.',
+                role: 'Josh Dudley, Manufacturing and Automation Engineer',
+                company: 'Abrasive Technology',
+                link: { to: '/customer-stories/precision-manufacturing-shop-floor-automation/', label: 'Read the Abrasive Technology story' },
             },
         ],
     },
@@ -180,7 +200,7 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'How does FlowFuse connect to Opcenter?',
-            answer: 'Through the interfaces your Opcenter installation already has, such as its APIs, database staging tables, OPC UA or MQTT. Which ones fit depends on your Opcenter modules, version and how it was implemented, so our engineers agree the approach with your MES team on the first line.',
+            answer: 'Through the interfaces Siemens provides for Opcenter, such as its REST APIs, or the OPC UA, MQTT and file adapters in Opcenter Connect. Which ones fit depends on your Opcenter products, version and how it was implemented, so our engineers agree the approach with your MES team on the first line.',
         },
         {
             question: 'Which machines can FlowFuse read?',
@@ -209,7 +229,7 @@ const page: ConnectorPageContent = {
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems Opcenter isn\'t getting yet, and build the first connection with you.',
     },
 
-    trademarks: 'Siemens and Opcenter are trademarks of Siemens AG. FlowFuse is not affiliated with or endorsed by Siemens.',
+    trademarks: 'Siemens is a registered trademark of Siemens Trademark GmbH & Co. KG. Opcenter is a registered trademark of Siemens AG. FlowFuse is not affiliated with or endorsed by Siemens.',
 }
 
 export default page
