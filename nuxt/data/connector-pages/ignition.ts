@@ -37,7 +37,7 @@ const page: ConnectorPageContent = {
     video: {
         id: 'KppzzGl55zo',
         title: 'Ignition + FlowFuse',
-        description: 'How FlowFuse works alongside Ignition: it takes the tags, history and alarms Ignition already collects to your MES, your ERP or the cloud as they happen, with no rip and replace.',
+        description: 'How FlowFuse works alongside Ignition: it takes the tags, history and alarms Ignition already collects and sends them to your MES, your ERP or the cloud as they happen. Nothing is ripped out.',
         poster: '/images/integrations/ignition/ignition-flowfuse-poster.webp',
         uploadDate: '2026-12-28',
     },
@@ -45,7 +45,7 @@ const page: ConnectorPageContent = {
     together: {
         heading: 'Ignition and FlowFuse are',
         highlight: 'better\u00a0together',
-        intro: 'Ignition sees the process, but the rest of the business needs that data too. Reports get exported by hand, each new system becomes a scripting project, and requests for plant data wait in the controls backlog. FlowFuse gets the data to them, and Ignition keeps running the process.',
+        intro: 'Ignition sees the process, but the rest of the business needs that data too. Without FlowFuse, reports get exported by hand, each new system becomes a scripting project and requests for plant data wait in the controls backlog. FlowFuse gets that data to them while Ignition keeps running the process.',
         rows: [
             {
                 area: 'Business systems',
@@ -75,7 +75,7 @@ const page: ConnectorPageContent = {
     connects: {
         heading: 'Everything the Ignition connector',
         highlight: 'reaches',
-        intro: 'FlowFuse runs next to your Gateways around the clock. It reads what Ignition already collects, reads the devices Ignition has no driver for, and sends both to your business systems and the cloud.',
+        intro: 'FlowFuse runs next to your Gateways all the time. It reads what Ignition already collects and the devices Ignition has no driver for, then sends both to your business systems and the cloud.',
         groups: [
             {
                 icon: 'i-heroicons-squares-2x2',
@@ -86,13 +86,13 @@ const page: ConnectorPageContent = {
             {
                 icon: 'i-heroicons-cpu-chip',
                 title: 'Machines and devices',
-                description: 'Read the equipment that sits outside Ignition\'s own drivers, and pass the data back to Ignition.',
+                description: 'Read the equipment that sits outside Ignition\'s own drivers and pass the data back to Ignition.',
                 items: ['Beckhoff TwinCAT (ADS)', 'CAN bus', 'MTConnect', 'LoRaWAN sensors', 'IP cameras (RTSP)'],
             },
             {
                 icon: 'i-heroicons-building-office-2',
                 title: 'Business systems and cloud',
-                description: 'Send plant data to the systems that plan, report and analyse, as it happens.',
+                description: 'Send plant data to your business systems and the cloud as it happens.',
                 items: ['Your MES', 'Your CMMS', 'SAP, Oracle and Microsoft Dynamics', 'SQL Server, PostgreSQL and MySQL', 'AWS, Azure and Google Cloud', 'REST and SOAP APIs', 'Email, SMS and Microsoft Teams'],
             },
         ],
@@ -101,7 +101,7 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'Ignition',
-        intro: 'Our forward-deployed engineers build the first application with your team, so it fits how your plant runs, and then help you roll it out to every plant. You start seeing a return with that first application.',
+        intro: 'Our forward-deployed engineers build the first application with your team, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first application, not at the end of a migration.',
         items: [
             {
                 title: 'Get Ignition data to your MES, ERP and cloud',
@@ -120,14 +120,14 @@ const page: ConnectorPageContent = {
             },
             {
                 title: 'Send alarms to Teams and open the work order',
-                description: 'FlowFuse subscribes to Ignition alarm events and posts each high-priority alarm to the Microsoft Teams channel your maintenance team already uses. A technician acknowledges it there, the acknowledgement goes back to Ignition, and a work order opens in your CMMS with the alarm details attached.',
+                description: 'FlowFuse subscribes to Ignition alarm events. Each high-priority alarm is posted to the Microsoft Teams channel your maintenance team already uses and opens a work order in your CMMS with the alarm details attached. When a technician acknowledges it in Teams, the acknowledgement goes back to Ignition and onto the work order.',
                 image: { src: '/images/integrations/ignition/ignition-alarm-teams-work-order.webp', alt: 'A FlowFuse flow in two parts. The first takes Ignition alarms, keeps the high-priority ones, posts each to a Microsoft Teams channel and creates a work order in the CMMS. The second runs when someone presses Acknowledge in Teams: it acknowledges the alarm in Ignition, notes it on the work order and confirms in Teams', width: 1600, height: 1075 },
                 variant: 'red',
                 link: { to: '/teams/maintenance-reliability/', label: 'See how warnings become work orders' },
             },
             {
                 title: 'Roll it out to every plant',
-                description: 'Build the Ignition integration once, test it, then push the same version to every plant through a [DevOps pipeline](/docs/user/devops-pipelines/), including plants that don\'t run Ignition. Each plant runs the same flows instead of its own one-off project, and a bad change rolls back with a [snapshot](/docs/user/snapshots/).',
+                description: 'Build the Ignition integration once, test it, then push the same version to every plant through a [DevOps pipeline](/docs/user/devops-pipelines/). That includes plants that don\'t run Ignition. Each plant runs the same flows instead of its own one-off project, and a bad change rolls back with a [snapshot](/docs/user/snapshots/).',
                 image: { src: '/images/teams/pipelines-plants.webp', alt: 'FlowFuse DevOps pipeline pushing Development to Staging, then Staging to Production, where every device in the America group moves to the new snapshot', width: 1600, height: 1077 },
                 variant: 'indigo',
                 link: { to: '/use-cases/remote-device-management/', label: 'Learn about remote device management' },
@@ -182,9 +182,9 @@ const page: ConnectorPageContent = {
         heading: 'Your first Ignition project',
         highlight: 'in four steps',
         items: [
-            { title: 'You pick one use case', description: 'Tell us which Ignition data another system needs, or which device Ignition can\'t reach.' },
-            { title: 'We connect to Ignition', description: 'FlowFuse runs on a server you own and reads from your Gateway, read-only to start, with your controls team.' },
-            { title: 'We connect the systems around it', description: 'We send the data to your MES, ERP or cloud, and add write-back only when your team approves it.' },
+            { title: 'You pick one use case', description: 'Tell us which Ignition data another system needs or which device Ignition can\'t reach.' },
+            { title: 'We connect to Ignition', description: 'FlowFuse runs on a server you own and reads from your Gateway. It starts read-only and we set it up with your controls team.' },
+            { title: 'We connect the systems around it', description: 'We send the data to your MES, ERP or cloud and add write-back only when your team approves it.' },
             { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline, including sites that don\'t run Ignition.' },
         ],
         cta: 'Our engineers set this up with your team and build the first application on it.',
@@ -193,7 +193,7 @@ const page: ConnectorPageContent = {
     faq: [
         {
             question: 'What is an Ignition module?',
-            answer: 'An Ignition module is an add-on installed on an Ignition Gateway to give it a new capability, such as a device driver or MQTT. FlowFuse is not a module. It runs on its own hardware next to your Gateways, uses the interfaces they already have, and connects Ignition to your MES, ERP, the cloud and the devices Ignition has no driver for, managed from one place.',
+            answer: 'An Ignition module is an add-on installed on an Ignition Gateway to give it a new capability, such as a device driver or MQTT. FlowFuse is not a module. It runs on its own hardware next to your Gateways and uses the interfaces they already have. It connects Ignition to your MES, your ERP, the cloud and the devices Ignition has no driver for, all managed from one place.',
         },
         {
             question: 'Does FlowFuse replace Ignition?',
@@ -205,15 +205,15 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'What should we build in Ignition, and what in FlowFuse?',
-            answer: 'Keep HMI screens, alarms and supervisory control in Ignition, where your controls team already manages them. Build in FlowFuse when the work crosses into IT or the cloud, needs a device Ignition can\'t reach, runs the same way across many sites, or uses AI.',
+            answer: 'Keep HMI screens, alarms and supervisory control in Ignition, where your controls team already manages them. Build in FlowFuse when the work crosses into IT or the cloud, needs a device Ignition can\'t reach, runs the same way across many sites or uses AI.',
         },
         {
             question: 'Will this affect our Gateways or the process?',
-            answer: 'No. A first application reads data only, while Ignition keeps running the process. FlowFuse subscribes to data Ignition already publishes rather than polling the PLCs a second time, and write-back is added only when your team approves it.',
+            answer: 'No. A first application only reads data and Ignition keeps running the process. FlowFuse subscribes to data Ignition already publishes, so the PLCs aren\'t polled a second time. Write-back is added only when your team approves it.',
         },
         {
             question: 'Do we need Inductive Automation or our integrator to set this up?',
-            answer: 'No. FlowFuse is independent of Inductive Automation and uses the interfaces Ignition already has, so it doesn\'t change your Gateway configuration or support. Our engineers work with your controls team, and your Ignition integrator if you have one.',
+            answer: 'No. FlowFuse is independent of Inductive Automation and uses the interfaces Ignition already has, so it doesn\'t change your Gateway configuration or support. Our engineers work with your controls team and your Ignition integrator if you have one.',
         },
         {
             question: 'How do AI agents work with Ignition data?',
