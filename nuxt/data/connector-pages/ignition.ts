@@ -27,7 +27,7 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/scada/scada-hero.webp',
 
     hero: {
-        eyebrow: 'Ignition-Native Extender',
+        eyebrow: 'Works alongside Ignition',
         heading: 'The Ignition connector for',
         highlight: 'your\u00a0MES\u00a0and\u00a0ERP',
         intro: 'FlowFuse sends Ignition\'s tags, history and alarms to your MES, ERP and the cloud as they happen. Our engineers build the first application with your team.',
@@ -45,7 +45,7 @@ const page: ConnectorPageContent = {
     together: {
         heading: 'Ignition and FlowFuse are',
         highlight: 'better\u00a0together',
-        intro: 'Ignition sees the process, but the rest of the business needs that data too. Without FlowFuse, reports get exported by hand, each new system becomes a scripting project and requests for plant data wait in the controls backlog. FlowFuse gets that data to them while Ignition keeps running the process.',
+        intro: 'Ignition sees the process, but the rest of the business needs that data too. Reports get exported by hand, each new system becomes a scripting project and requests for plant data wait in the controls backlog. FlowFuse gets that data to them while Ignition keeps running the process.',
         rows: [
             {
                 area: 'Business systems',
@@ -101,7 +101,7 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'Ignition',
-        intro: 'Our forward-deployed engineers build the first application with your team, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first application, not at the end of a migration.',
+        intro: 'Our forward-deployed engineers build the first application with your team, so it fits how your plant runs, then help you roll it out to every plant. You start seeing a return with that first application.',
         items: [
             {
                 title: 'Get Ignition data to your MES, ERP and cloud',
