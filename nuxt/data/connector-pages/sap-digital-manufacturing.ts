@@ -35,7 +35,7 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: 'ssnkhKXiK3A',
+        id: 'AEPmwtHKdTY',
         title: 'SAP Digital Manufacturing + FlowFuse',
         description: 'How FlowFuse works alongside SAP Digital Manufacturing: it uses the APIs SAP provides to bring in what happens outside SAP, such as test station results and order delays, with no rip and replace.',
         poster: '/images/integrations/sap-digital-manufacturing/sap-digital-manufacturing-flowfuse-poster.webp',
