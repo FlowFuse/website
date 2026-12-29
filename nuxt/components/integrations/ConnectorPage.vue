@@ -252,6 +252,32 @@ useSchemaOrg([
       </div>
     </section>
 
+    <section v-if="page.proof" class="w-full px-6 pt-20">
+      <div class="max-w-screen-lg mx-auto">
+        <p class="m-0 text-sm font-semibold uppercase tracking-wide text-indigo-600">{{ page.proof.eyebrow }}</p>
+        <h2 class="mt-2 max-w-4xl">
+          {{ page.proof.heading }} <span class="text-indigo-600">{{ page.proof.highlight }}</span>.
+        </h2>
+        <ul class="mt-10 mb-0 p-0 list-none grid md:grid-cols-2 gap-6">
+          <li v-for="quote in page.proof.quotes" :key="quote.text" class="m-0 flex">
+            <figure class="m-0 w-full flex flex-col rounded-lg border border-indigo-200 bg-indigo-50/50 p-7">
+              <blockquote class="m-0 flex-1 text-xl leading-snug italic font-medium text-gray-700">
+                &ldquo;{{ quote.text }}&rdquo;
+              </blockquote>
+              <figcaption class="mt-6 pt-5 border-t border-indigo-100">
+                <p class="m-0 text-sm font-semibold text-gray-700">{{ quote.role }}</p>
+                <p class="m-0 text-sm text-gray-500">{{ quote.company }}</p>
+                <NuxtLink v-if="quote.link" :to="quote.link.to" class="mt-3 inline-flex items-center gap-1.5 text-sm text-blue-600 hover:underline">
+                  {{ quote.link.label }}
+                  <UIcon name="i-heroicons-arrow-long-right" class="w-5 h-5 shrink-0" />
+                </NuxtLink>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="w-full px-6 py-20">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="max-w-3xl">
