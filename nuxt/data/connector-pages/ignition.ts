@@ -27,7 +27,7 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/scada/scada-hero.webp',
 
     hero: {
-        eyebrow: 'Works alongside Ignition and your Ignition modules',
+        eyebrow: 'Ignition-Native Extender',
         heading: 'The Ignition connector for',
         highlight: 'your\u00a0MES\u00a0and\u00a0ERP',
         intro: 'FlowFuse sends Ignition\'s tags, history and alarms to your MES, ERP and the cloud as they happen. Our engineers build the first application with your team.',
