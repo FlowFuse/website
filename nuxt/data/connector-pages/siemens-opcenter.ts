@@ -28,14 +28,14 @@ const page: ConnectorPageContent = {
         eyebrow: 'Opcenter Universal Connector',
         heading: 'The Opcenter connector for',
         highlight: 'every machine on the line',
-        intro: 'On a lot of lines running Opcenter, someone is still entering counts by hand, and the older machines were never connected at all. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
+        intro: 'On a lot of lines running Opcenter, someone still types counts in by hand and the older machines were never connected. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
     video: {
         id: '3k8JMSWcizM',
         title: 'Siemens Opcenter + FlowFuse',
-        description: 'How FlowFuse works alongside Siemens Opcenter: it reads the PLCs on every machine, older ones included, and gets that data to Opcenter through the interfaces Opcenter already has, with no rip and replace.',
+        description: 'How FlowFuse works alongside Siemens Opcenter: it reads the PLCs on every machine, older ones included, and gets that data to Opcenter through the interfaces Opcenter already has. Nothing is ripped out.',
         poster: '/images/integrations/siemens-opcenter/siemens-opcenter-flowfuse-poster.webp',
         uploadDate: '2026-12-28',
     },
@@ -43,7 +43,7 @@ const page: ConnectorPageContent = {
     together: {
         heading: 'Opcenter and FlowFuse are',
         highlight: 'better\u00a0together',
-        intro: 'Opcenter can only track what reaches it. Machines without an interface get read by hand, each new line turns into its own integration project, and small changes wait in the IT backlog. FlowFuse brings that data in for you, and Opcenter stays your MES.',
+        intro: 'Opcenter can only track what reaches it. Without FlowFuse, machines without an interface get read by hand, each new line becomes an integration project and small changes wait in the IT backlog. FlowFuse closes that gap without tearing anything out.',
         rows: [
             {
                 area: 'Machine data',
@@ -62,7 +62,7 @@ const page: ConnectorPageContent = {
             },
             {
                 area: 'AI',
-                alone: 'AI can only work from what reached Opcenter',
+                alone: 'AI only sees what reaches Opcenter',
                 together: '[Agents](/ai/) that build and run the integrations behind Opcenter, with your approval',
             },
         ],
@@ -73,7 +73,7 @@ const page: ConnectorPageContent = {
     connects: {
         heading: 'Everything the Opcenter connector',
         highlight: 'reaches',
-        intro: 'FlowFuse runs next to your machines around the clock. It reads the line, cleans and labels the data, and gives Opcenter and your business systems the same numbers.',
+        intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and keeps Opcenter and your business systems in step.',
         groups: [
             {
                 icon: 'i-heroicons-cpu-chip',
@@ -99,11 +99,11 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'Opcenter',
-        intro: 'Our forward-deployed engineers start on one line, so the application fits how your plant runs, and then help you roll it out to every plant. You start seeing a return with that first line.',
+        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
         items: [
             {
                 title: 'Give Opcenter live machine data',
-                description: 'FlowFuse reads every PLC and machine on the line, older ones included, and sends counts, states and alarms to Opcenter as they happen. Operators stop typing counts in by hand, and Opcenter tracks what the line actually made.',
+                description: 'FlowFuse reads every PLC and machine on the line, older ones included, and sends counts, states and alarms to Opcenter as they happen. Operators no longer have to type counts in by hand, and Opcenter tracks what the line made.',
                 image: { src: '/images/use-cases/mes/flow-editor.webp', alt: 'A FlowFuse flow reading PLC and Modbus data and publishing it to production topics', width: 1284, height: 846 },
                 variant: 'indigo',
                 link: { to: '/integrations/', label: 'Browse integrations' },
@@ -161,7 +161,7 @@ const page: ConnectorPageContent = {
         heading: 'Your first Opcenter line',
         highlight: 'in four steps',
         items: [
-            { title: 'You pick one line', description: 'Tell us which line, and what Opcenter is missing there today.' },
+            { title: 'You pick one line', description: 'Tell us which line and what Opcenter is missing there today.' },
             { title: 'We connect the machines', description: 'FlowFuse runs on a gateway or server you own and reads the PLCs on that line.' },
             { title: 'We connect Opcenter', description: 'We map the data to the interfaces Opcenter already has, with your MES team.' },
             { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline.' },
@@ -172,7 +172,7 @@ const page: ConnectorPageContent = {
     faq: [
         {
             question: 'What is Opcenter Connect?',
-            answer: 'Opcenter Connect is Siemens\' integration layer for the Opcenter portfolio. FlowFuse works alongside it rather than replacing it, and connects Opcenter to every PLC on the line, your ERP and the other systems in the plant, managed from one place.',
+            answer: 'Opcenter Connect is Siemens\' integration layer for the Opcenter portfolio. FlowFuse works alongside it. It connects Opcenter to every PLC on the line, your ERP and the other systems in the plant, all managed from one place.',
         },
         {
             question: 'Does FlowFuse replace Opcenter?',
@@ -180,7 +180,7 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'How does FlowFuse connect to Opcenter?',
-            answer: 'Through the interfaces your Opcenter installation already has, such as its APIs, database staging tables, OPC UA or MQTT. Which ones depends on your Opcenter modules, version and how it was implemented, so our engineers agree the approach with your MES team on the first line.',
+            answer: 'Through the interfaces your Opcenter installation already has, such as its APIs, database staging tables, OPC UA or MQTT. Which ones fit depends on your Opcenter modules, version and how it was implemented, so our engineers agree the approach with your MES team on the first line.',
         },
         {
             question: 'Which machines can FlowFuse read?',
@@ -188,7 +188,7 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'Do we need Siemens to set this up?',
-            answer: 'No. FlowFuse is independent of Siemens and uses the interfaces Opcenter already has, so it doesn\'t change your Opcenter configuration or support. Our engineers work with your MES team, and your Opcenter partner if you have one.',
+            answer: 'No. FlowFuse is independent of Siemens and uses the interfaces Opcenter already has, so it doesn\'t change your Opcenter configuration or support. Our engineers work with your MES team and your Opcenter partner if you have one.',
         },
         {
             question: 'How do AI agents work with Opcenter data?',
