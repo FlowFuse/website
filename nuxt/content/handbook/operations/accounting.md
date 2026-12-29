@@ -13,6 +13,7 @@ FlowFuse partners with external specialists to ensure global and domestic tax co
 | USA Sales Tax   | TBC                                                                | Monthly/Quarterly
 | UK Sales Tax    | Calculated by FlowFuse and filled by third party (#monthly-uk-vat-filing-sop-taxually-submission)                                 | Quarterly
 | Washington Excise Tax | Calculated and filled by FlowFuse  (#quarterly-washington-state-excise-taxes)                               | Quarterly
+| California Sales and Use Tax (SaaS) | Calculated and filed by FlowFuse (#quarterly-california-sales-and-use-tax)                  | Quarterly (from 2027)
 
 To find out the names of the providers, please visit our [vendor sheet](https://docs.google.com/spreadsheets/d/1ro77wy0cRK6gpzVv_iq4vpdmbdMq61X5-tTwI_F3hXM/edit?gid=0#gid=0). 
 
@@ -61,6 +62,7 @@ Monthly, redeem Brex reward points for cash via the [Brex Rewards dashboard](htt
 | California franchise tax (Form 100)                                | April 15 (Annual) | FlowFuse | $800 minimum tax; applies because FlowFuse does business in CA even though it's incorporated in DE. Pay through [link](https://www.ftb.ca.gov/pay/bank-account/index.asp). Enter California Entity ID that can be found in 1password.
 | San Francisco business registration renewal + gross receipts tax   |  March 2 (annual) | Flowfuse/ Our accountants | Flowfuse alerts our accountants to prepare the documents for us to file 
 | Washington State Excise Tax                                        |  Quarterly (end of April / July / Oct / Jan)     | Flowfuse BizOps | BizOps follows the steps provided below to calculate and submit excise taxes in time 
+| California Sales and Use Tax (SaaS)                                |  Quarterly (Apr 30 / Jul 31 / Oct 31 / Jan 31), first return due Apr 30, 2027 | Flowfuse BizOps | Covers tax collected from California customers and use tax on the California share of our SaaS tools. Follow the steps below. Update the dates if CDTFA assigns a different filing frequency.
 
 ## Monthly UK VAT Filing SOP: Taxually Submission
 
@@ -230,6 +232,49 @@ You can create a report in HubSpot to find if there were any subscriptions close
 - Review everything
 - Pay with a credit card and submit
 - Download the copies of your submissions and add them to the folder [here](https://drive.google.com/drive/folders/1M6EC0R0RZKYYQyQcOu6D-Xn27ZtzJYD3?usp=drive_link), in the respective quarter
+
+## Quarterly California Sales and Use Tax
+From January 1, 2027, California charges sales and use tax on SaaS and other digital software (SB 122). FlowFuse has nexus in California because we have employees there, so this affects us in two ways:
+
+- **As a seller:** we charge California sales tax to customers billed to a California address.
+- **As a buyer:** we pay use tax on the California share of the SaaS tools we buy. Our team is spread across many locations, so we only pay tax on the share used in California, not the full invoice.
+
+Tracker: [California SaaS Tax Tracker](https://docs.google.com/spreadsheets/d/1hgfsMShD2RtDJQ2I-5i7X_U2iX8Xep5gyV2sbDLnkWs/edit) (tabs: Quarterly Filing, Vendor Spend, MPU Review). MPU letter template: [FlowFuse Blanket MPU Certificate (California)](https://docs.google.com/document/d/1_8n8XG6gstWcPZvVD40hkDDftVFNfSjT7EmqR3o-sUc/edit).
+
+### One-time setup
+1. **Register for a California seller's permit** through [CDTFA online registration](https://cdtfa.ca.gov/services/registration.htm). It is free and is usually issued right after you apply.
+   - Have ready: EIN, California Secretary of State entity ID (in 1Password), officer details, mailing address, bank account, and a sales start date of January 1, 2027.
+   - Save the CDTFA login and the seller's permit number in 1Password.
+   - Note the filing frequency CDTFA assigns (quarterly or annual) and update the Tax Compliance Calendar above if it is not quarterly.
+2. **Send a blanket MPU certificate to every vendor marked "Send MPU"** in the MPU Review tab of the tracker.
+   - An MPU (multiple points of use) certificate tells the vendor not to charge California tax, because we will pay the California share ourselves.
+   - Fill in the template with the vendor name and our permit number, have it signed, and email it as a PDF to the vendor's billing team with the cover email in the template.
+   - It must reach the vendor before they bill us. Ask them to confirm it is on file, then set the MPU status in the tracker to Sent, then Confirmed.
+3. **Charge California sales tax to California customers.** Add tax to invoices for customers billed to a California address, at the rate for the customer's location (use the [CDTFA tax rate lookup](https://cdtfa.ca.gov/taxes-and-fees/rates.aspx)). A contract that gave the customer access in 2026 for its full term may not need tax until it renews. Check with our tax advisor before you skip it.
+
+### When we buy a new tool
+For any new SaaS tool over about $1,500 a year, send the blanket MPU certificate when we sign up, and add the vendor to the MPU Review and Vendor Spend tabs. For smaller tools, accept any California tax the vendor charges. If it charges none, include its spend in the "Other vendors" row so we self-assess the tax.
+
+### Every quarter
+The return is due the last day of the month after the quarter ends (April 30, July 31, October 31, January 31).
+
+1. **Enter vendor spend.** In the Vendor Spend tab, enter what each MPU vendor billed us in the quarter, using Zeni or the vendor invoices. Also enter:
+   - Any "Advisor check" vendor our advisor has ruled taxable.
+   - Any other vendor that did not charge California tax.
+2. **Enter headcount.** From Deel, take total headcount and the number of people based in California at the end of the quarter. Enter both in the Quarterly Filing tab. The tracker works out the California share.
+3. **Check the tax rate.** Confirm the California tax rate at the top of the Quarterly Filing tab still matches where our California people are (7.25% to 11.75% depending on city and county).
+4. **Enter sales tax collected.** Add up the California sales tax we charged customers in the quarter (from Stripe and HubSpot invoices) and enter it in the Quarterly Filing tab.
+5. **Check vendor invoices.** If a vendor with an MPU certificate on file still charged California tax, ask them for a credit and remind them the certificate is on file.
+6. **File and pay.** Log into [CDTFA online services](https://cdtfa.ca.gov/services/) (login in 1Password) and file the sales and use tax return for the period:
+   - Report our sales to California customers and the tax collected.
+   - Report the use tax amount from the tracker as purchases subject to use tax.
+   - Review everything, pay, and submit.
+7. **Save and check off.** Download the confirmation, save it in the [tax filings folder](https://drive.google.com/drive/folders/1xtrbFJaAmwgF9VdWnvzztevXi1MUJDMR) under the quarter, then tick Filed and Paid in the tracker and add the confirmation number.
+
+### Rules to know
+- **How we split the cost:** we use the share of our headcount based in California. Splitting by number of users is presumed reasonable under CDTFA Regulation 1600.2. Splitting by where a vendor's servers are is not allowed.
+- **Records:** keep the signed MPU certificates, vendor confirmations, headcount figures and each quarter's calculation. California can audit back 3 years, or 8 years if a return was never filed.
+- **Late filing:** late returns or payments carry a 10% penalty plus interest.
 
 ## Internal Documentation & Storage
 All finalized tax filings, monthly financial packages, and signed vendor contracts are stored in [this folder in Google Drive](https://drive.google.com/drive/folders/1xtrbFJaAmwgF9VdWnvzztevXi1MUJDMR). Access is limited to the Accounting Team and Executive Leadership.
