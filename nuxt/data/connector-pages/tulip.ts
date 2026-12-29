@@ -30,7 +30,7 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: '68aZGTYtk_I',
+        id: 'sp28ZLOe2nQ',
         title: 'Tulip + FlowFuse',
         description: 'How FlowFuse works with Tulip: build an application once, roll it out to every Tulip-connected device, and roll back to an earlier version when you need to, while keeping the apps you already built in Tulip.',
         poster: '/images/integrations/tulip/tulip-flowfuse-poster.webp',
