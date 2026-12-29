@@ -27,7 +27,7 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'Works alongside the SAP Production Connector',
+        eyebrow: 'SAP Production Enhancement',
         heading: 'The SAP Digital Manufacturing connector for',
         highlight: 'the\u00a0shop\u00a0floor',
         intro: 'SAP Digital Manufacturing knows your orders, but a lot of what happens on the floor never reaches it. The test station keeps its own numbers, and someone has to enter them. FlowFuse sends that data to SAP through the APIs SAP already publishes. It runs on hardware you already own, and our engineers build the first application with your team.',
