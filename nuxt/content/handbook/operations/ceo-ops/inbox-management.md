@@ -1,5 +1,6 @@
 ---
 title: "Inbox Management"
+navigation: false
 ---
 
 The goal of the CEO inbox is to operate at **Inbox Zero**: every message is

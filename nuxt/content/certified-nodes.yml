@@ -20,6 +20,10 @@ bundles:
             abbr: RE
             description: In-memory cache and fast key/value store.
             url: /docs/flowfuse-nodes/hub/redis/
+          - name: Kafka
+            abbr: KA
+            description: Send and receive messages, run consumer groups, and manage topics on Apache Kafka.
+            url: /docs/flowfuse-nodes/hub/kafka/
           - name: MQTT
             abbr: MQ
             description: Lightweight pub/sub messaging for IoT and event-driven flows.
@@ -65,6 +69,10 @@ bundles:
             abbr: EI
             description: Rockwell / Allen-Bradley industrial Ethernet protocol.
             url: /docs/flowfuse-nodes/edge/cip-suite/
+          - name: Siemens S7
+            abbr: S7
+            description: Read, write, and monitor Siemens S7 and LOGO! PLCs over S7comm.
+            url: /docs/flowfuse-nodes/edge/s7/
       - label: AI
         nodes:
           - name: AI nodes

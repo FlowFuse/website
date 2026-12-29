@@ -132,9 +132,9 @@ metaTitle: "Digital Work Instructions Dashboard"
 ---
 ```
 
-Use it when the on-page `title` is written for readers (descriptive, sometimes long) but doesn't make a good search-result or tab title. When set, it renders as `{metaTitle} • FlowFuse Blog` in both places; when omitted, the browser tab and share title fall back to `{title} • FlowFuse Blog`.
+Use it when the on-page `title` is written for readers (descriptive, sometimes long) but doesn't make a good search-result or tab title. When set, it renders as `{metaTitle} | FlowFuse Blog` in both places; when omitted, the browser tab and share title fall back to `{title} | FlowFuse Blog`.
 
-Keep `metaTitle` itself to 60 characters or fewer (before the ` • FlowFuse Blog` suffix is added) so the full title doesn't get truncated in Google search results, and keyword-forward — it's for SEO/CTR in search results and social previews, not for readability on the page itself.
+Keep `metaTitle` itself to 60 characters or fewer (before the ` | FlowFuse Blog` suffix is added) so the full title doesn't get truncated in Google search results, and keyword-forward — it's for SEO/CTR in search results and social previews, not for readability on the page itself.
 
 ### Subtitle
 
@@ -158,9 +158,9 @@ The author can be seen on both the blog index and the articles. If you need to a
 authors: ["rob-marcer", "joe-pavitt"]
 ```
 
-If the authors are FlowFuse team members, the names need to be formatted inline with the file names found [here](https://github.com/FlowFuse/website/tree/main/src/_data/team)
+If the authors are FlowFuse team members, the names need to be formatted inline with the file names found [here](https://github.com/FlowFuse/website/tree/main/nuxt/data/team)
 
-If they're not FlowFuse team members, they need to be added to the [guests list](https://github.com/FlowFuse/website/tree/main/src/_data/guests). Duplicate any of the files already in that folder, proceed to change the name of the file and update the info inside the `json` file. You'll also need to add a headshot in the images/team [folder](https://github.com/FlowFuse/website/tree/main/src/images/team) following the same name convention as the rest of the files.
+If they're not FlowFuse team members, they need to be added to the [guests list](https://github.com/FlowFuse/website/tree/main/nuxt/data/guests). Duplicate any of the files already in that folder, proceed to change the name of the file and update the info inside the `json` file. You'll also need to add a headshot in the images/team [folder](https://github.com/FlowFuse/website/tree/main/nuxt/public/images/team) following the same name convention as the rest of the files.
 
 ### Video
 
@@ -248,10 +248,10 @@ To customize it, add a `cta` object to the front matter.
 #### CTA Type
 
 Set `cta.type` to one of the following values:
-- `demo` - renders the "Book a Demo" CTA and always links to `/book-demo`
+- `demo` - renders the "Talk to Us" CTA and always links to `/book-demo`
 - `contact` - renders the default "Contact Us" CTA and always links to `/contact-us`
 - `pricing` - renders the "Pricing" CTA and always links to `/pricing`
-- `sign-up` - renders the sign-up CTA and always links to the hosted sign-up URL
+- `sign-up` - renders the "Build With Us" CTA and always links to `/build-with-us/`
 
 Example:
 ```yaml
@@ -301,19 +301,27 @@ Besides the end-of-article CTA above, you can drop a clickable, tracked image an
 ```
 
 - `src` and `alt` are required, same as any other blog image.
-- `cta` is required on every instance and also sets where the image links to — there's no separate URL to configure. Same four fixed destinations as `cta.type` above:
+- `cta` is required on every instance and also sets where the image links to. The same four fixed destinations as `cta.type` above need no URL:
   - `demo` - links to `/book-demo`
   - `contact` - links to `/contact-us`
   - `pricing` - links to `/pricing`
   - `sign-up` - links to the hosted sign-up URL
+- For any other destination, such as a blueprint, another relevant blog post, a docs page, or a product page, use `cta="custom"` with a `destination-key`:
 
-  There is no default. `cta` here is independent of the front matter `cta.type` above — a single article can have several `CtaImage` blocks, each pointing at a different destination.
+  ```mdc
+  ::cta-image{src="/blog/2025/12/images/my-image.png" alt="Read the OPC UA node docs" cta="custom" destination-key="opcuaCertifiedNodeDocs"}
+  ::
+  ```
+
+  The `destination-key` names an entry in `nuxt/lib/custom-cta-destinations.ts`, which holds the link and the PostHog event for that destination. If the page you want to link to isn't there yet, add an entry with its `href` and an `event` first (for example `blueprintLibrary: { href: '/blueprints/', event: 'cta-blueprint-library' }`), or ask the web team to. That file rejects the four fixed destinations and any URL that already has an entry, so a destination is always tracked under one event. A wrong or missing `destination-key` fails the build's tests and names the file. Custom clicks are reported with that destination's own event, plus `blog-cta` with `cta_type: custom` and the `destination_key`.
+
+There is no default. `cta` here is independent of the front matter `cta.type` above — a single article can have several `CtaImage` blocks, each pointing at a different destination.
 
 Tracking is automatic and fires the same `blog-cta` event as the end-of-article CTA, with the same `reference` (the article title) and a `cta_type` property set to the destination. What tells the two apart is `position`: every `CtaImage` click sends `position: "inline-image"`, while the end-of-article CTA doesn't send `position` at all — so in PostHog you can filter `blog-cta` events by `position = inline-image` to isolate inline image clicks specifically, or leave it unfiltered to see both together.
 
 #### Shared CTA image library
 
-CTA images are shared across articles, so they go in `src/images/cta/` — not in an article's own images folder. Reference them as `/images/cta/<name>.png`. Put any new CTA image there too, and add it to this table:
+CTA images are shared across articles, so they go in `nuxt/public/images/cta/` — not in an article's own images folder. Reference them as `/images/cta/<name>.png`. Put any new CTA image there too, and add it to this table:
 
 | Image | Use it on |
 |-------|-----------|
@@ -350,7 +358,7 @@ Additionally, the tags you assign to your content will be output as [meta keywor
 
 ### Adding Images
 
-Images can be added into the respective `/blog/<year>/<month>/images` folder.
+Images go in `nuxt/public/blog/<year>/<month>/images/`, the same year and month as the post.
 
 The image can then be referenced in the markdown file like so:
 

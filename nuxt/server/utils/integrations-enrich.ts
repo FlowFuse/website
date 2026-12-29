@@ -10,6 +10,7 @@ import type {
 } from '../../types/integrations'
 import { INTEGRATIONS_API } from '../../types/integrations'
 import { cachedFetch } from './build-cache'
+import { catalogueOrFallback, collectWorkspaceIntegrationIds, exceedsFailureThreshold } from '../../lib/integration-fallback.mjs'
 
 const MAX_EXAMPLES_PER_NODE = 20
 
@@ -54,11 +55,16 @@ const md = new MarkdownIt({ html: true })
 // full enrichment is slow enough that it risks timing out on a cold serverless invocation.
 export async function selectTopIntegrationNodes (): Promise<IntegrationCatalogEntry[]> {
     interface ApiResponse { catalogue: IntegrationCatalogEntry[] }
-    const data = await cachedFetch<ApiResponse>(INTEGRATIONS_API, {
-        ttlMs: TTL_CATALOG_MS,
-        namespace: 'catalog'
-    })
-    const catalogue = data.catalogue ?? []
+    const catalogue: IntegrationCatalogEntry[] = await catalogueOrFallback(
+        async () => {
+            const data = await cachedFetch<ApiResponse>(INTEGRATIONS_API, {
+                ttlMs: TTL_CATALOG_MS,
+                namespace: 'catalog'
+            })
+            return data.catalogue ?? []
+        },
+        () => collectWorkspaceIntegrationIds()
+    )
 
     const topNodes = [...catalogue]
         .sort((a, b) => (b.downloads?.week ?? 0) - (a.downloads?.week ?? 0))
@@ -94,7 +100,7 @@ async function _buildEnrichedIntegrations (): Promise<Integration[]> {
     const failed = results.filter(r => r.failed).map(r => r.node._id)
     const failureRate = failed.length / results.length
 
-    if (failureRate > FAILURE_THRESHOLD) {
+    if (exceedsFailureThreshold(results, FAILURE_THRESHOLD)) {
         const sample = failed.slice(0, 5).join(', ')
         const more = failed.length > 5 ? `, …+${failed.length - 5} more` : ''
         throw new Error(
@@ -159,7 +165,7 @@ async function enrichNode (entry: IntegrationCatalogEntry): Promise<{ node: Inte
             const withAbsoluteAssets = rewriteRelativeAssets(npm.readme, node.githubOwner, node.githubRepo)
             const rendered = md.render(withAbsoluteAssets)
             const linked = rewriteIntegrationLinks(rendered, node)
-            node.readme = sanitizeReadme(linked)
+            node.readme = sanitizeReadmeWithImageAlt(linked)
         }
     } catch (err) {
         console.warn(`[integrations] enrich failed for ${node._id}:`, (err as Error).message)
@@ -264,6 +270,18 @@ function sanitizeReadme (html: string): string {
     return sanitizeHtml(html, README_SANITIZE_OPTS)
 }
 
+function sanitizeReadmeWithImageAlt (html: string): string {
+    return sanitizeHtml(html, {
+        ...README_SANITIZE_OPTS,
+        transformTags: {
+            img: (tagName, attribs) => ({
+                tagName,
+                attribs: { ...attribs, alt: attribs.alt ?? attribs.title ?? '' },
+            }),
+        },
+    })
+}
+
 function sanitiseFlow (raw: string): string {
     let result = escapeForHtml(raw)
     try {
@@ -305,6 +323,12 @@ function rewriteRelativeAssets (readme: string, owner?: string, repo?: string): 
         })
 }
 
+// A heading that starts or ends with an emoji slugs with a stray hyphen ("🇬🇧 Overview" ->
+// "-overview"), so a README's own "#overview" link would miss it.
+function normalizeAnchor (id: string): string {
+    return id.replace(/\./g, '').replace(/^-+|-+$/g, '')
+}
+
 function rewriteIntegrationLinks (html: string, node: Integration): string {
     if (!html) return html
 
@@ -324,16 +348,30 @@ function rewriteIntegrationLinks (html: string, node: Integration): string {
         if (url.startsWith('#')) {
             const target = url.slice(1)
             if (!anchorIds.has(target)) {
+                const wanted = normalizeAnchor(target)
                 for (const existing of anchorIds) {
-                    if (existing.replace(/\./g, '') === target) {
+                    if (normalizeAnchor(existing) === wanted) {
                         return `${attr}="#${existing}"`
                     }
                 }
+                // The heading isn't on this page. npm cuts READMEs off at 64 KB, so a long README
+                // can link to a section past the cut. Point at the full README instead of leaving
+                // an anchor that doesn't exist (the build's anchor check fails on those).
+                const fullReadme = repoUrl || `https://www.npmjs.com/package/${node._id}`
+                return `${attr}="${fullReadme}#${target}"`
             }
             return fullMatch
         }
 
-        if (!repoUrl) return fullMatch
+        // Without a repository on npm there is nowhere on GitHub to send a relative link, and
+        // leaving it relative points it at a page on this site that does not exist (the build's
+        // link check then fails). The files a README refers to ship in the npm package, so serve
+        // them from the published version on jsDelivr instead.
+        if (!repoUrl) {
+            const version = node.version ? `@${node.version}` : ''
+            const path = url.replace(/^(\.\.?\/)+/, '').replace(/^\//, '')
+            return `${attr}="https://cdn.jsdelivr.net/npm/${node._id}${version}/${path}"`
+        }
 
         if (url.startsWith('./') || url.startsWith('../')) {
             return `${attr}="${repoUrl}/blob/master/${url.replace(/^\.\.?\//, '')}"`

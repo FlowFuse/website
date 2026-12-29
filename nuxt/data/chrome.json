@@ -1,0 +1,441 @@
+{
+    "_comment": "Canonical marketing chrome: the top mega nav and the footer link lists. The header and footer are separate lists on purpose: the header carries the primary tasks, each page once; the footer carries utility, trust and company links plus long-tail pages the header leaves out, and is not a copy of the mega nav. components/AppHeader.vue and components/AppFooter.vue import this file directly. Icon keys are filenames in nuxt/assets/nav-icons/; utils/navIcons.ts resolves them, and a unit test keeps the two in sync. Class strings are literal so Tailwind can see them (assets/css/style.css and assets/css/theme.css each declare an @source for this file). An href of 'site:<key>' is resolved against nuxt/data/site.json at render time instead of being a literal URL, so values like the job board link stay single-sourced there.",
+    "header": {
+        "dropdowns": [
+            {
+                "label": "Solutions",
+                "columns": [
+                    {
+                        "title": "By Team",
+                        "titleGrid": "xl:col-start-2 xl:row-start-1",
+                        "listClasses": "row-span-4 xl:col-start-2 xl:row-start-2",
+                        "links": [
+                            {
+                                "label": "Manufacturing Operations",
+                                "href": "/teams/manufacturing-operations/",
+                                "icon": "factory"
+                            },
+                            {
+                                "label": "Automation & Controls",
+                                "href": "/teams/automation-controls/",
+                                "icon": "power"
+                            },
+                            {
+                                "label": "Maintenance & Reliability",
+                                "href": "/teams/maintenance-reliability/",
+                                "icon": "wrench-screwdriver"
+                            },
+                            {
+                                "label": "Digital Transformation",
+                                "href": "/teams/digital-transformation/",
+                                "icon": "rocket-launch"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "By Industry",
+                        "titleGrid": "md:col-start-2 md:row-start-1 xl:col-start-3",
+                        "listClasses": "row-span-4 md:col-start-2 md:row-start-2 xl:col-start-3",
+                        "links": [
+                            {
+                                "label": "Automotive",
+                                "href": "/industries/automotive/",
+                                "icon": "car"
+                            },
+                            {
+                                "label": "Industrial Machinery",
+                                "href": "/industries/industrial-machinery/",
+                                "icon": "cog-6-tooth"
+                            },
+                            {
+                                "label": "Energy & Utilities",
+                                "href": "/industries/energy-utilities/",
+                                "icon": "bolt"
+                            },
+                            {
+                                "label": "See All Industries",
+                                "href": "/industries/",
+                                "icon": "arrow-right"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "By Use Case",
+                        "titleGrid": "md:col-start-3 md:row-start-1 xl:col-start-4",
+                        "listClasses": "row-span-4 md:col-start-3 md:row-start-2 xl:col-start-4",
+                        "links": [
+                            {
+                                "label": "Production Line Monitoring",
+                                "href": "/use-cases/production-line-monitoring/",
+                                "icon": "arrow-trending-up"
+                            },
+                            {
+                                "label": "SCADA",
+                                "href": "/use-cases/scada/",
+                                "icon": "screen"
+                            },
+                            {
+                                "label": "MES",
+                                "href": "/use-cases/mes/",
+                                "icon": "chart"
+                            },
+                            {
+                                "label": "See All Use Cases",
+                                "href": "/use-cases/",
+                                "icon": "arrow-right"
+                            }
+                        ]
+                    }
+                ],
+                "megaClasses": "narrow mega md:grid md:grid-flow-col md:grid-rows-[repeat(5,auto)] md:pr-1 md:auto-rows-auto items-center",
+                "highlight": "solutions"
+            },
+            {
+                "label": "Platform",
+                "columns": [
+                    {
+                        "title": "Products",
+                        "titleGrid": "xl:col-start-2 xl:row-start-1",
+                        "listClasses": "row-span-4 xl:col-start-2 xl:row-start-2",
+                        "links": [
+                            {
+                                "label": "Platform Overview",
+                                "href": "/product/",
+                                "icon": "star"
+                            },
+                            {
+                                "label": "FlowFuse Edge",
+                                "href": "/product/edge/",
+                                "icon": "chip",
+                                "indent": true
+                            },
+                            {
+                                "label": "FlowFuse Hub",
+                                "href": "/product/hub/",
+                                "icon": "circle-stack",
+                                "indent": true
+                            },
+                            {
+                                "label": "FlowFuse Fleet",
+                                "href": "/product/fleet/",
+                                "icon": "server-stack",
+                                "indent": true
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Features",
+                        "titleGrid": "md:col-start-2 md:row-start-1 xl:col-start-3",
+                        "listClasses": "row-span-4 md:col-start-2 md:row-start-2 xl:col-start-3",
+                        "links": [
+                            {
+                                "label": "Node-RED",
+                                "href": "/node-red/",
+                                "icon": "code-bracket"
+                            },
+                            {
+                                "label": "FlowFuse Dashboard",
+                                "href": "/platform/dashboard/",
+                                "icon": "dashboard"
+                            },
+                            {
+                                "label": "Device Agent",
+                                "href": "/platform/device-agent/",
+                                "icon": "device-agent"
+                            },
+                            {
+                                "label": "Integrations",
+                                "href": "/integrations/",
+                                "icon": "squares-plus"
+                            }
+                        ]
+                    }
+                ],
+                "megaClasses": "narrow mega md:grid md:grid-flow-col md:grid-rows-[repeat(5,auto)] md:pr-1 md:auto-rows-auto items-center",
+                "highlight": "platform"
+            },
+            {
+                "label": "Resources",
+                "columns": [
+                    {
+                        "title": "Learn",
+                        "titleGrid": "xl:col-start-2 xl:row-start-1",
+                        "listClasses": "row-span-4 xl:col-start-2 xl:row-start-2",
+                        "links": [
+                            {
+                                "label": "Blog",
+                                "href": "/blog/",
+                                "icon": "newspaper"
+                            },
+                            {
+                                "label": "Webinars",
+                                "href": "/webinars/",
+                                "icon": "camera"
+                            },
+                            {
+                                "label": "Ebooks & Whitepapers",
+                                "href": "/resources/publications/",
+                                "icon": "book-open"
+                            },
+                            {
+                                "label": "Node-RED Academy",
+                                "href": "https://node-red-academy.learnworlds.com/",
+                                "icon": "academic-cap"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Reference",
+                        "titleGrid": "md:col-start-2 md:row-start-1 xl:col-start-3",
+                        "listClasses": "row-span-4 md:col-start-2 md:row-start-2 xl:col-start-3",
+                        "links": [
+                            {
+                                "label": "Application Guides",
+                                "href": "/docs/application-guide/",
+                                "icon": "document-check"
+                            },
+                            {
+                                "label": "Docs",
+                                "href": "/docs/",
+                                "icon": "document-text"
+                            },
+                            {
+                                "label": "Changelog",
+                                "href": "/changelog/",
+                                "icon": "clock"
+                            },
+                            {
+                                "label": "GitHub",
+                                "href": "https://github.com/FlowFuse/flowfuse",
+                                "icon": "github",
+                                "solid": true
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Evaluate",
+                        "titleGrid": "md:col-start-3 md:row-start-1 xl:col-start-4",
+                        "listClasses": "row-span-4 md:col-start-3 md:row-start-2 xl:col-start-4",
+                        "links": [
+                            {
+                                "label": "Foundation Partnership",
+                                "href": "/build-with-us/",
+                                "icon": "puzzle-piece"
+                            },
+                            {
+                                "label": "Customer Stories",
+                                "href": "/customer-stories/",
+                                "icon": "presentation"
+                            },
+                            {
+                                "label": "ROI Calculator",
+                                "href": "/resources/roi-calculator/",
+                                "icon": "dollar"
+                            },
+                            {
+                                "label": "Blueprint Library",
+                                "href": "/blueprints/",
+                                "icon": "building-library"
+                            }
+                        ]
+                    }
+                ],
+                "megaClasses": "narrow mega md:grid md:grid-flow-col md:grid-rows-[repeat(5,auto)] md:pr-1 md:auto-rows-auto items-center",
+                "highlight": "resources"
+            }
+        ],
+        "direct": [
+            {
+                "label": "Industrial AI",
+                "href": "/ai/",
+                "classes": "nav-collapsible"
+            },
+            {
+                "label": "Pricing",
+                "href": "/pricing/",
+                "classes": "nav-collapsible"
+            }
+        ],
+        "order": [
+            "Solutions",
+            "Platform",
+            "Industrial AI",
+            "Resources",
+            "Pricing"
+        ]
+    },
+    "footer": {
+        "columns": [
+            {
+                "title": "Solutions",
+                "links": [
+                    {
+                        "label": "Automation & Controls",
+                        "href": "/teams/automation-controls/"
+                    },
+                    {
+                        "label": "Maintenance & Reliability",
+                        "href": "/teams/maintenance-reliability/"
+                    },
+                    {
+                        "label": "Manufacturing Operations",
+                        "href": "/teams/manufacturing-operations/"
+                    },
+                    {
+                        "label": "Digital Transformation",
+                        "href": "/teams/digital-transformation/"
+                    },
+                    {
+                        "label": "All Use Cases",
+                        "href": "/use-cases/"
+                    },
+                    {
+                        "label": "All Industries",
+                        "href": "/industries/"
+                    }
+                ]
+            },
+            {
+                "title": "Product",
+                "links": [
+                    {
+                        "label": "Platform Overview",
+                        "href": "/product/"
+                    },
+                    {
+                        "label": "FlowFuse Edge",
+                        "href": "/product/edge/"
+                    },
+                    {
+                        "label": "FlowFuse Hub",
+                        "href": "/product/hub/"
+                    },
+                    {
+                        "label": "FlowFuse Fleet",
+                        "href": "/product/fleet/"
+                    },
+                    {
+                        "label": "Industrial AI",
+                        "href": "/ai/"
+                    },
+                    {
+                        "label": "Pricing",
+                        "href": "/pricing/"
+                    }
+                ]
+            },
+            {
+                "title": "Evaluate",
+                "links": [
+                    {
+                        "label": "Customer Stories",
+                        "href": "/customer-stories/"
+                    },
+                    {
+                        "label": "ROI Calculator",
+                        "href": "/resources/roi-calculator/"
+                    },
+                    {
+                        "label": "Foundation Partnership",
+                        "href": "/build-with-us/"
+                    }
+                ]
+            },
+            {
+                "title": "Resources",
+                "links": [
+                    {
+                        "label": "Docs",
+                        "href": "/docs/"
+                    },
+                    {
+                        "label": "Free Templates",
+                        "href": "/blog/templates/"
+                    },
+                    {
+                        "label": "Node-RED Academy",
+                        "href": "https://node-red-academy.learnworlds.com/"
+                    },
+                    {
+                        "label": "Webinars",
+                        "href": "/webinars/"
+                    },
+                    {
+                        "label": "Blog",
+                        "href": "/blog/"
+                    },
+                    {
+                        "label": "Newsletter",
+                        "href": "/blog/#sign-up",
+                        "capture": {
+                            "event": "cta-blog-subscribe",
+                            "props": {
+                                "position": "footer"
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "title": "Company",
+                "links": [
+                    {
+                        "label": "About Us",
+                        "href": "/about/"
+                    },
+                    {
+                        "label": "Handbook",
+                        "href": "/handbook/"
+                    },
+                    {
+                        "label": "Jobs",
+                        "href": "site:jobBoard"
+                    },
+                    {
+                        "label": "Partners",
+                        "href": "/partners/"
+                    },
+                    {
+                        "label": "Contact Us",
+                        "href": "/contact-us/"
+                    }
+                ]
+            },
+            {
+                "title": "Trust & Support",
+                "links": [
+                    {
+                        "label": "Security",
+                        "href": "/platform/security/"
+                    },
+                    {
+                        "label": "Service Status",
+                        "href": "https://status.flowfuse.com/"
+                    },
+                    {
+                        "label": "Support",
+                        "href": "/support/"
+                    },
+                    {
+                        "label": "Community Forum",
+                        "href": "https://discourse.nodered.org/c/vendors/flowfuse/24/"
+                    },
+                    {
+                        "label": "GitHub",
+                        "href": "https://github.com/FlowFuse/flowfuse"
+                    }
+                ]
+            }
+        ],
+        "legal": [
+            {
+                "label": "Privacy",
+                "href": "/privacy-policy/"
+            },
+            {
+                "label": "Terms",
+                "href": "/terms/"
+            }
+        ]
+    }
+}

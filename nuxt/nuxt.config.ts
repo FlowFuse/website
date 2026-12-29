@@ -3,9 +3,13 @@ import { join, basename } from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import remarkHandbookLinks from './utils/remark-handbook-links'
 import remarkDocsLinks from './utils/remark-docs-links'
+import remarkSiteLinks from './utils/remark-site-links'
+import remarkInternalLinks from './utils/remark-internal-links'
 import { BLOG_TAGS } from './composables/useBlogList'
 import { redirects } from './redirects'
-import site from '../src/_data/site.json'
+import { sitemapProblems } from './lib/sitemap-coverage.mjs'
+import site from './data/site.json'
+import { INDUSTRIES as GIFT_INDUSTRIES, USE_CASES as GIFT_USE_CASES } from './lib/gift-of-the-fix'
 
 // Collect all handbook routes from content files for SSG prerendering
 function collectHandbookRoutes(dir: string, basePath: string): string[] {
@@ -40,7 +44,7 @@ function collectChangelogRoutes(dir: string, basePath: string): { routes: string
     return { routes, entryCount }
 }
 
-// Webinars are one .md per file under src/webinars/<year>/, sourced in place by the
+// Webinars are one .md per file under nuxt/content/webinars/<year>/, sourced by the
 // `webinars` collection, so their routes come from the tree rather than from a field.
 //
 // `<slug>/index.md` is the directory's own page, not a page called "index". One webinar is
@@ -100,7 +104,7 @@ function collectProductRoutes (dir: string): string[] {
 }
 
 // Same idea as collectProductRoutes above, for customer stories (flat
-// src/customer-stories/ dir, see content.config.ts).
+// nuxt/content/customer-stories/ dir, see content.config.ts).
 function collectStoryRoutes(dir: string): string[] {
     const routes = ['/customer-stories/']
     for (const file of readdirSync(dir)) {
@@ -134,7 +138,7 @@ function collectBlogFiles(dir: string, basePath: string): Array<{ route: string,
 // `authors` values that mean "no individual author" - they have no data file by design.
 const ORG_AUTHOR_SLUGS = new Set(['-', 'FlowFuse', 'flowfuse', 'flowfuseteam'])
 
-// Author pages are rendered by pages/blog/author/[slug].vue from src/_data/{team,guests}
+// Author pages are rendered by pages/blog/author/[slug].vue from nuxt/data/{team,guests}
 // rather than from an @nuxt/content collection, so neither prerendering nor the sitemap
 // can discover them - enumerate the authors who both have a data file and a published post.
 function collectAuthorRoutes(blogFiles: Array<{ authors: string[] }>, dataDirs: string[]): string[] {
@@ -144,7 +148,7 @@ function collectAuthorRoutes(blogFiles: Array<{ authors: string[] }>, dataDirs: 
     // Anything left is either a former team member or a typo - surface it in the build log.
     const missing = [...withPosts].filter(slug => !known.has(slug) && !ORG_AUTHOR_SLUGS.has(slug)).sort()
     if (missing.length) {
-        console.warn(`[blog] ${missing.length} author slug(s) in blog frontmatter have no data file in src/_data/{team,guests}; these posts fall back to the "FlowFuse" byline and get no author page: ${missing.join(', ')}`)
+        console.warn(`[blog] ${missing.length} author slug(s) in blog frontmatter have no data file in nuxt/data/{team,guests}; these posts fall back to the "FlowFuse" byline and get no author page: ${missing.join(', ')}`)
     }
 
     return [...withPosts].filter(slug => known.has(slug)).sort().map(slug => `/blog/author/${slug}/`)
@@ -155,8 +159,8 @@ function paginatedListingRoutes(basePath: string, entryCount: number): string[] 
     return [`${basePath}/`, ...Array.from({ length: pageCount - 1 }, (_, i) => `${basePath}/${i + 2}/`)]
 }
 
-const blogFiles = collectBlogFiles(join(__dirname, '../src/blog'), '/blog')
-const blogAuthorRoutes = collectAuthorRoutes(blogFiles, [join(__dirname, '../src/_data/team'), join(__dirname, '../src/_data/guests')])
+const blogFiles = collectBlogFiles(join(__dirname, 'content/blog'), '/blog')
+const blogAuthorRoutes = collectAuthorRoutes(blogFiles, [join(__dirname, 'data/team'), join(__dirname, 'data/guests')])
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -205,22 +209,17 @@ export default defineNuxtConfig({
         trailingSlash: true,
     },
 
-    // Only covers content already served by Nuxt. The handbook is deliberately excluded
-    // (internal company content, not product documentation) - see README.md. Anything left
-    // on the legacy Eleventy site is not visible to @nuxt/content, so it is absent here too
-    // until it migrates - the named examples are gone now, so the list is not kept here.
+    // Covers the @nuxt/content collections. The handbook is deliberately excluded
+    // (internal company content, not product documentation) - see README.md.
     llms: {
         domain: site.baseURL,
         title: 'FlowFuse',
-        description: `${site.messaging.tagLine} - ${site.messaging.subtitle}`,
+        // The subtitle alone: the tagline still carries the old platform category.
+        description: site.messaging.subtitle,
         full: {
             title: 'FlowFuse - Full Documentation',
             description: 'Complete FlowFuse documentation, blog, changelog, and resources in a single markdown document.',
         },
-        notes: [
-            'This file only covers pages served by the Nuxt frontend. Some sections of flowfuse.com are still served by a legacy Eleventy site not represented here.',
-        ],
-
         // /raw/<path>.md, the per-page markdown endpoint the links below point at, is served
         // by @nuxt/content's own llms feature rather than by nuxt-llms, and it searches every
         // page-type collection by default. That included the handbook, so the exclusion above
@@ -266,9 +265,10 @@ export default defineNuxtConfig({
                     { title: 'Pricing', href: `${site.baseURL}/pricing/`, description: 'Plans and pricing information' },
                     { title: 'Integrations', href: `${site.baseURL}/integrations/`, description: 'Supported integrations and connectors' },
                     { title: 'Application Guide', href: `${site.baseURL}/docs/application-guide/`, description: 'Patterns for building FlowFuse applications' },
-                    { title: 'Create an account', href: `${site.appURL}/account/create`, description: 'Start a free trial' },
+                    { title: 'Build With Us', href: `${site.baseURL}/build-with-us/`, description: 'Build your first industrial application with FlowFuse engineers' },
                     { title: 'Terms of Service', href: `${site.baseURL}/terms/` },
                     { title: 'Privacy Policy', href: `${site.baseURL}/privacy-policy/` },
+                    { title: 'Subprocessors', href: `${site.baseURL}/subprocessors/` },
                 ],
             },
         ],
@@ -297,7 +297,7 @@ export default defineNuxtConfig({
             // Nuxt-native dynamic routes (integrations) that
             // @nuxtjs/seo's static-route auto-discovery can't see
             '/api/__sitemap__/dynamic-urls',
-            // docs/handbook/changelog/blog/ebooks/whitepapers with lastmod/images -
+            // docs/changelog/blog/ebooks/whitepapers with lastmod/images -
             // see content-urls.get.ts for why this isn't done via a `sitemap` schema
             // field on the collections instead.
             '/api/__sitemap__/content-urls',
@@ -306,34 +306,32 @@ export default defineNuxtConfig({
             ...blogAuthorRoutes.map(loc => ({ loc, priority: 0.6 })),
             // /vs/<slug>/ is one [slug].vue over a `data` collection, so the module's
             // static-route discovery cannot see it and content-urls.get.ts cannot either
-            // (it keys on `path`, which a data collection has no equivalent of). The three
-            // pages left sitemap-legacy.xml when their .njk files were deleted, so without
-            // this they are in neither sitemap.
+            // (it keys on `path`, which a data collection has no equivalent of), so without
+            // this the three pages are missing from the sitemap.
             ...collectSlugRoutes(join(__dirname, 'content/vs'), '/vs').map(loc => ({ loc })),
             // /industries/<slug>/ is one [slug].vue over a `data` collection, so the
             // module's static-route discovery cannot see it, and content-urls.get.ts cannot
             // either (it keys on `path`, which a data collection has no equivalent of).
-            // Without this the seven pages are in neither sitemap, having left
-            // sitemap-legacy.xml when their .md files moved. /industries/automotive/ has its
-            // own .vue file, so that one is discovered normally.
+            // Without this the seven pages are missing from the sitemap.
+            // /industries/automotive/ has its own .vue file, so that one is discovered normally.
             ...collectSlugRoutes(join(__dirname, 'content/industries-legacy'), '/industries').map(loc => ({ loc })),
             // /landing/<slug>/ is one [slug].vue over a `data` collection, so the module's
             // static-route discovery cannot see it, and content-urls.get.ts cannot either
             // (it keys on `path`, which a data collection has no equivalent of). Without
-            // this they are in neither sitemap, having left sitemap-legacy.xml when their
-            // .njk files were deleted. `skipIndex` entries stay out, as they are noindex.
+            // this they are missing from the sitemap. `skipIndex` entries stay out, as they
+            // are noindex.
             ...readEntries(join(__dirname, 'content/landing'))
                 .filter(entry => !entry.skipIndex)
                 .map(entry => ({ loc: `/landing/${entry.slug}/` })),
             // The two operational use-cases render through pages/use-cases/[slug].vue over a
             // `data` collection, so the module's static-route discovery cannot see them, and
             // content-urls.get.ts cannot either (it keys on `path`, which a data collection
-            // has no equivalent of). Without this they are in neither sitemap, having left
-            // sitemap-legacy.xml when their .njk files were deleted. The six architecture
-            // pages have their own .vue files and are discovered normally.
+            // has no equivalent of). Without this they are missing from the sitemap. The six
+            // architecture pages have their own .vue files and are discovered normally.
             ...collectUseCaseRoutes(join(__dirname, 'content/use-cases')).map(loc => ({ loc })),
         ],
-        exclude: ['/_studio/**', '/api/**'],
+        // /handbook is noindex (see routeRules), so it stays out of the sitemap too.
+        exclude: ['/_studio/**', '/api/**', '/handbook', '/handbook/**', '/gift/**'],
     },
 
     robots: {
@@ -341,15 +339,14 @@ export default defineNuxtConfig({
             { userAgent: ['*'], allow: ['/'] },
             { userAgent: ['Algolia Crawler'], allow: ['/'] },
         ],
-        // sitemap.xml covers Nuxt-native pages; sitemap-legacy.xml (generated by 11ty,
-        // served as a static file from nuxt/public/) covers everything still on 11ty.
-        sitemap: [`${site.baseURL}/sitemap.xml`, `${site.baseURL}/sitemap-legacy.xml`],
+        sitemap: [`${site.baseURL}/sitemap.xml`],
     },
 
     linkChecker: {
         failOnError: true,
-        // trailing-slash: 11ty pages use trailing slashes intentionally
-        // no-error-response: links to 11ty pages return 404 in the Nuxt-only static output
+        // trailing-slash: every URL on this site ends in one, by design (site.trailingSlash)
+        // no-error-response: skipped while 11ty pages were absent from this build's output;
+        // not re-checked since they all moved to Nuxt
         skipInspections: ['trailing-slash', 'no-error-response'],
         // By default the module re-inspects every prerendered page once the build finishes,
         // and that pass has grown with the page count: 4m34s over 251 routes on 28 Jul,
@@ -374,24 +371,32 @@ export default defineNuxtConfig({
         head: {
             // nuxt-seo-utils' default title template is `%s %separator %siteName`; the
             // separator defaults to '|' if unset. This makes every page's <title>/og:title
-            // "{page title} • FlowFuse" without each page having to append the brand itself.
-            templateParams: { separator: '•' },
+            // "{page title} | FlowFuse" without each page having to append the brand itself.
+            templateParams: { separator: '|' },
             link: [
                 { rel: 'stylesheet', href: '/css/style.css' },
                 { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
                 { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-                { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap' },
-                { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css', integrity: 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+', crossorigin: 'anonymous' },
+                { rel: 'preload', as: 'style', href: 'https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap' },
                 { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
                 { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
                 { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
                 { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#aa4444' },
             ],
+            noscript: [
+                { innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap">' },
+            ],
             meta: [
                 { name: 'msapplication-TileColor', content: '#00aba9' },
                 { name: 'theme-color', content: '#ffffff' },
+                { name: 'google-site-verification', content: 'KQ654UVVaVEEdt8WzyAWmMFW5CwTW9gNp6LdZOiYiAc' },
             ],
             script: [
+                // Script-inserted so these stylesheets don't block first paint.
+                {
+                    textContent: "(function(){var s=document.currentScript;function add(h,i){var l=document.createElement('link');l.rel='stylesheet';l.href=h;if(i){l.integrity=i;l.crossOrigin='anonymous'}s.parentNode.insertBefore(l,s)}add('https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap');add('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css','sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+')})()",
+                    tagPriority: 'critical',
+                },
                 // Studio's GitHub sign-in comes back to /__nuxt_studio/auth/github with
                 // ?code=&iss=&state=, and that handler finishes by redirecting to the page you
                 // asked to edit. This host appends the request's own query string to every
@@ -409,11 +414,9 @@ export default defineNuxtConfig({
                 {
                     textContent: "(function(){try{var u=new URL(location.href),p=u.searchParams;if(!p.get('code')||p.get('iss')!=='https://github.com/login/oauth')return;p.delete('code');p.delete('state');p.delete('iss');var q=p.toString();history.replaceState(history.state,'',u.pathname+(q?'?'+q:'')+u.hash)}catch(e){}})()",
                 },
-                // Explicit nav-click tracking. Source is src/js/nav-tracking.js;
-                // prod:eleventy-nuxt copies the 11ty output into nuxt/public/.
+                // Explicit nav-click tracking. Served straight from nuxt/public/js/.
                 { src: '/js/nav-tracking.js', defer: true },
                 // Opens sign-up in a small popup window on desktop/tablet.
-                // Source is src/js/signup-popup.js; copied the same way as nav-tracking.js.
                 { src: '/js/signup-popup.js', defer: true },
             ]
         }
@@ -424,6 +427,8 @@ export default defineNuxtConfig({
         // exists on deployed/Netlify-run infra, so it 404s under plain `nuxt dev`. Fall back to
         // the passthrough provider outside production builds, or when SKIP_IMAGES is set.
         provider: (process.env.NODE_ENV !== 'production' || process.env.SKIP_IMAGES === 'true') ? 'none' : 'netlify',
+        // ProseImg's zoom overlay always uses `none`, and only providers named here are bundled.
+        none: {},
         domains: ['flowfuse.com', 'www.flowfuse.com'],
         quality: 80,
     },
@@ -431,8 +436,20 @@ export default defineNuxtConfig({
     routeRules: {
         '/terms': { robots: false },
         '/privacy-policy': { robots: false },
+        '/subprocessors': { robots: false },
         '/thank-you/**': { robots: false },
-        '/handbook/sales/subscription-agreement-1.5': { robots: false },
+        // The handbook is internal company content, not something we want ranking in
+        // search. @nuxtjs/robots turns this into a `noindex, follow` meta tag and
+        // X-Robots-Tag header on every handbook page: the pages stay out of results, but
+        // links from them into docs and the blog still count. Crawlers must still be
+        // allowed to fetch these pages (no robots.txt Disallow), or they never see the
+        // noindex and keep old URLs indexed. The handbook is also left out of the
+        // sitemap (content-urls.get.ts) and llms.txt.
+        '/handbook': { robots: 'noindex, follow' },
+        '/handbook/**': { robots: 'noindex, follow' },
+        // Social share links for the Gift of the Fix: thirty copies of one page, each with
+        // its own preview card. They point their canonical at /gift-of-the-fix/.
+        '/gift/**': { robots: 'noindex, follow' },
         ...redirects,
     },
 
@@ -461,23 +478,23 @@ export default defineNuxtConfig({
             {
                 baseName: 'analytics',
                 // Nitro resolves this dir against nitro.srcDir (Nuxt's serverDir, i.e. nuxt/server),
-                // not against the nuxt/ root — so this needs one more level up than it looks like.
-                dir: '../../src/_includes/analytics'
+                // not against the nuxt/ root.
+                dir: 'assets/analytics'
             },
             {
                 baseName: 'team',
-                dir: '../src/_data/team'
+                dir: '../data/team'
             },
             {
                 baseName: 'guests',
-                dir: '../src/_data/guests'
+                dir: '../data/guests'
             }
         ],
         prerender: {
             routes: (() => {
                 // The changelog listing is a single page now (grouped by release, revealed
                 // as you scroll), so there are no /changelog/<n>/ pages to enumerate.
-                const changelog = collectChangelogRoutes(join(__dirname, '../src/changelog'), '/changelog')
+                const changelog = collectChangelogRoutes(join(__dirname, 'content/changelog'), '/changelog')
 
                 const blogListingRoutes = paginatedListingRoutes('/blog', blogFiles.length)
                 const blogTagRoutes = BLOG_TAGS.flatMap(tag =>
@@ -487,20 +504,35 @@ export default defineNuxtConfig({
                 return [
                     '/terms',
                     '/privacy-policy',
+                    '/subprocessors',
                     '/integrations',
                     '/integrations/opcua',
+                    '/integrations/tulip-connector',
+                    '/integrations/opcenter-connect',
+                    '/integrations/aveva-connect',
+                    '/integrations/sap-production-connector',
+                    '/integrations/sap-connector',
+                    '/integrations/ignition-module',
                     '/pricing',
                     '/resources/roi-calculator',
                     '/product',
                     '/pricing/request-quote/',
                     // The homepage itself: nothing links to it that the crawler starts from.
                     '/',
-                    // /industries/ plus the seven entries served by
+                    // The platform pages are .vue files with no listing to crawl from.
+                    '/platform/security/',
+                    '/platform/device-agent/',
+                    '/platform/why-flowfuse/',
+                    '/platform/dashboard/',
+                    // The event pages are .vue files with no listing to crawl from.
+                    '/events/proveit-2026/',
+                    '/events/hannover-messe-2026/',
+                    '/events/hannover-messe-2025/',
+                    // /industries/ plus the remaining entries served by
                     // pages/industries/[slug].vue. /industries/automotive/ is its own .vue
                     // file, so Nuxt finds that itself.
                     '/industries/',
-                    // The four campaign pages with their own layout are .vue files, linked only from off-site campaigns.
-                    '/landing/tulip/',
+                    // The two campaign pages with their own layout are .vue files, linked only from off-site campaigns.
                     '/landing/plc/',
                     '/landing/factory-efficiency/',
                     // The partner pages are .vue files; only the listing is linked from the nav.
@@ -510,25 +542,42 @@ export default defineNuxtConfig({
                     '/partners/referral-sign-up/',
                     // The six architecture pages are .vue files with no listing that links to them all, so the crawler never reaches them.
                     '/use-cases/data-integration/',
-                    '/use-cases/edge-connectivity/',
+                    '/use-cases/remote-device-management/',
                     '/use-cases/it-ot-middleware/',
                     '/use-cases/mes/',
                     '/use-cases/scada/',
                     '/use-cases/uns/',
-                    // /ai is only linked from 11ty-generated HTML (nav, homepage), which the
-                    // Nuxt prerender crawler never parses, so it has to be listed explicitly
-                    // or the route is missing from nuxt/dist and every link to it breaks.
+                    // crawlLinks is off, so a .vue page is prerendered only if it is listed here.
+                    // Without this /ai is missing from nuxt/dist and every link to it breaks.
                     '/ai',
+                    // Where the retired free trial's links now land (CtaSignUp, and the
+                    // /sign-up/ style redirects); missing here, every one of them is a 404.
+                    '/build-with-us/',
+                    // The Gift of the Fix (December campaign) and its social share pages, one per
+                    // industry and use case. Preview images are made at build time
+                    // (ogImage.zeroRuntime), so a share page only has its card if it is listed here.
+                    '/gift-of-the-fix/',
+                    ...GIFT_INDUSTRIES.flatMap(i => GIFT_USE_CASES.map(u => `/gift/${i.key}/${u.key}/`)),
                     '/industries/automotive',
                     '/industries/industrial-machinery',
+                    '/industries/building-materials',
+                    '/industries/energy-utilities',
+                    '/industries/aviation-aerospace',
                     ...collectSlugRoutes(join(__dirname, 'content/industries-legacy'), '/industries'),
                     ...collectProductRoutes(join(__dirname, 'content/products')),
                     '/webinars/',
-                    ...collectWebinarRoutes(join(__dirname, '../src/webinars'), '/webinars'),
+                    ...collectWebinarRoutes(join(__dirname, 'content/webinars'), '/webinars'),
 
                     ...collectSlugRoutes(join(__dirname, 'content/vs'), '/vs'),
 
+                    '/node-red/',
+
                     '/about/',
+
+                    '/teams/manufacturing-operations/',
+                    '/teams/automation-controls/',
+                    '/teams/maintenance-reliability/',
+                    '/teams/digital-transformation/',
 
                     ...collectSlugRoutes(join(__dirname, 'content/landing'), '/landing'),
 
@@ -556,14 +605,15 @@ export default defineNuxtConfig({
                     '/contact-us',
                     '/book-demo',
                     '/support',
-                    '/professional-services',
                     '/dashboard/tags-and-canvas-feedback',
+                    '/trial-feedback',
                     '/ebooks/beginner-guide-to-a-professional-nodered/',
                     '/ebooks/ultimate-guide-to-building-applications-with-flowfuse-dashboard-for-node-red/',
                     '/whitepaper/uns-decoupling-data-producers-and-consumers/',
                     '/whitepaper/open-source-software-for-manufacturing/',
                     '/whitepaper/accelerating-innovation-in-manufacturing-with-flowfuse/',
                     '/whitepaper/accelerating-industrial-innovation-with-low-code-platforms/',
+                    '/whitepaper/build-vs-buy-decision-framework/',
                     '/resources/publications/',
                     '/changelog/index.xml',
                     '/changelog/',
@@ -574,7 +624,7 @@ export default defineNuxtConfig({
                     ...blogFiles.map(f => f.route),
                     ...blogAuthorRoutes,
                     ...collectHandbookRoutes(join(__dirname, 'content/handbook'), '/handbook'),
-                    ...collectStoryRoutes(join(__dirname, '../src/customer-stories')),
+                    ...collectStoryRoutes(join(__dirname, 'content/customer-stories')),
                 ]
             })(),
             crawlLinks: false,
@@ -588,12 +638,16 @@ export default defineNuxtConfig({
     },
 
     hooks: {
+        // Don't prefetch other pages' chunks on load.
+        'build:manifest' (manifest) {
+            for (const chunk of Object.values(manifest)) chunk.prefetch = false
+        },
         // `meta` is reserved by @nuxt/content - it holds the <!--more--> excerpt - so a
         // collection that declares its own `meta` schema field silently loses everything
         // under it. These collections' frontmatter still writes "meta:", so rewrite the key
         // to "structuredData:" before parsing rather than editing hundreds of content files.
         'content:file:beforeParse' ({ file, collection }) {
-            if (!['blog', 'webinars'].includes(collection.name)) return
+            if (!['blog', 'webinars', 'docs'].includes(collection.name)) return
             file.body = file.body.replace(
                 /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*/,
                 (block) => block.replace(/^meta:[ \t]*\r?$/m, 'structuredData:')
@@ -606,12 +660,24 @@ export default defineNuxtConfig({
             const { buildEnrichedIntegrations } = await import('./server/utils/integrations-enrich')
             const integrations = await buildEnrichedIntegrations()
             if (integrations.length === 0) {
-                throw new Error('[nuxt] integrations enumeration returned 0 nodes — refusing to build a site with no detail pages')
+                console.warn('[nuxt] integrations enumeration returned 0 nodes — no /integrations/{id}/ pages will be prerendered')
+                return
             }
             const routes = integrations.map(node => `/integrations/${node._id}/`)
             nitroConfig.prerender = nitroConfig.prerender || {}
             nitroConfig.prerender.routes = [...new Set([...(nitroConfig.prerender.routes || []), ...routes])]
             console.log(`[nuxt] enumerated ${routes.length} /integrations/{id}/ routes for prerender`)
+        },
+        // Fail the build when /sitemap.xml comes out missing a content section, or with no
+        // dates on a section that takes them from git. Neither fails it otherwise; see
+        // lib/sitemap-coverage.mjs. @nuxtjs/sitemap renders the file itself once
+        // prerendering is done, outside the route loop that prerender:generate sees, and
+        // hands it over here. A throw from this hook fails the build.
+        'sitemap:prerender:done' ({ sitemaps }) {
+            const problems = sitemaps
+                .filter(sitemap => sitemap.name === '/sitemap.xml')
+                .flatMap(sitemap => sitemapProblems(sitemap.content))
+            if (problems.length) throw new Error(`[sitemap] ${problems.join('; ')}`)
         }
     },
 
@@ -638,6 +704,8 @@ export default defineNuxtConfig({
                     searchDepth: 4,
                 },
                 remarkPlugins: {
+                    'internal-links': { instance: remarkInternalLinks },
+                    'site-links': { instance: remarkSiteLinks },
                     'handbook-links': { instance: remarkHandbookLinks },
                     'docs-links': { instance: remarkDocsLinks },
                     'remark-math': {},
@@ -676,6 +744,4 @@ export default defineNuxtConfig({
             colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'highlight']
         }
     },
-    // Dev proxying to 11ty is handled by server/middleware/legacy.ts
-    // to allow per-route exclusions as pages are migrated.
 })

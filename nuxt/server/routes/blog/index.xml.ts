@@ -1,14 +1,15 @@
 import { queryCollection } from '@nuxt/content/server'
-import site from '../../../../src/_data/site.json'
+import site from '../../../data/site.json'
 // @ts-ignore untyped module
 import { planBadges } from '../../../lib/feature-catalog.mjs'
 // @ts-ignore untyped module
 import { resolveReleaseFeatures, injectReleaseFeatures } from '../../../lib/release-features.mjs'
+import { customCtaImageDestination } from '../../../lib/cta-image'
 
-// Mirrors nuxt/components/content/CtaImage.vue's DESTINATIONS map - kept in
-// sync manually since the feed can't import a .vue component's script setup.
+// Mirrors the hrefs behind nuxt/lib/cta-image.ts's CTA_IMAGE_DESTINATIONS - kept in
+// sync manually. cta="custom" resolves through customCtaImageDestination instead.
 const CTA_IMAGE_DESTINATIONS: Record<string, string> = {
-    'sign-up': `${site.appURL}/account/create`,
+    'sign-up': '/build-with-us/',
     demo: '/book-demo/',
     contact: '/contact-us/',
     pricing: '/pricing',
@@ -20,14 +21,14 @@ const CTA_IMAGE_DESTINATIONS: Record<string, string> = {
 // or names an unrecognised type.
 const END_CTA_VARIANTS: Record<string, { title: string, description: string, label: string }> = {
     'sign-up': {
-        title: 'Start building with your own industrial data',
-        description: 'Connect your systems, automate workflows, and see what’s possible in your environment.',
-        label: 'Try it out',
+        title: 'Build your first industrial application with us',
+        description: 'Our engineers work alongside your team to solve a real problem on your own equipment and data.',
+        label: 'Build With Us',
     },
     demo: {
         title: 'See how FlowFuse works in real environments',
         description: 'Walk through real use cases and see how teams connect systems, automate workflows, and deploy at scale.',
-        label: 'Book a Demo',
+        label: 'Talk to Us',
     },
     contact: {
         title: 'Discuss your use case with our team',
@@ -125,7 +126,9 @@ function minimarkToHtml(node: MinimarkNode): string {
     if (tag === 'cta-image' && props) {
         const src = typeof props.src === 'string' ? props.src : ''
         const alt = typeof props.alt === 'string' ? props.alt : ''
-        const href = CTA_IMAGE_DESTINATIONS[props.cta as string]
+        const href = props.cta === 'custom'
+            ? customCtaImageDestination(props['destination-key'] as string | undefined)?.href
+            : CTA_IMAGE_DESTINATIONS[props.cta as string]
         const img = `<img src="${escapeXml(absoluteUrl(src))}" alt="${escapeXml(alt)}"/>`
         return href ? `<a href="${escapeXml(absoluteUrl(href))}">${img}</a>` : img
     }

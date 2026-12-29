@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
+
 const route = useRoute()
 const slug = route.params.slug as string
 
@@ -17,7 +19,7 @@ const { data: allStories } = await useAsyncData(
 
 const otherStories = computed(() => (allStories.value || []).filter(item => item.path !== page.value?.path))
 
-// Prefer resolving the quote byline from src/_data/team|guests/*.json (name/title/headshot)
+// Prefer resolving the quote byline from nuxt/data/team|guests/*.json (name/title/headshot)
 // when `quoteAuthorSlug` is set; not every quoted person has a JSON entry, so fall back to
 // the manual quoteAuthor/quoteRole/quoteAvatar fields on `story`.
 const quoteAuthorMember = computed(() => useTeamMember(page.value?.story?.quoteAuthorSlug))
@@ -40,7 +42,7 @@ onMounted(() => {
 const productUrls: Record<string, string> = {
     'Node-RED': '/node-red/',
     'FlowFuse Dashboard': '/platform/dashboard/',
-    FlowFuse: '/platform/features/',
+    FlowFuse: '/product/',
     'FlowFuse Device Agent': '/docs/hardware/introduction/#device-agent-hardware',
     'FlowFuse Project Nodes': '/docs/user/projectnodes/#flowfuse-project-nodes',
 }
@@ -57,11 +59,12 @@ const breadcrumbItems = computed(() => [
     { label: 'Customer Stories', to: '/customer-stories' },
     { label: pageTitle.value },
 ])
+const seoTitle = computed(() => page.value?.metaTitle || pageTitle.value)
 const fullTitle = computed(() => `${pageTitle.value} • FlowFuse`)
 const canonicalUrl = computed(() => `https://flowfuse.com${route.path}`)
 
 useSeoMeta({
-    title: fullTitle,
+    title: seoTitle,
     description: computed(() => page.value?.description || ''),
     ogTitle: fullTitle,
     ogDescription: computed(() => page.value?.description || ''),
@@ -75,9 +78,11 @@ useSeoMeta({
 useSchemaOrg([
     computed(() => page.value?.structuredData?.faq?.length ? {
         '@type': 'FAQPage',
-        mainEntity: page.value.structuredData.faq.map(item => defineQuestion({ name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+        mainEntity: page.value.structuredData.faq.map(item => defineQuestion({ name: item.question, acceptedAnswer: { '@type': 'Answer', text: faqAnswerText(item.answer) } })),
     } : undefined),
 ])
+
+useKatexStyles()
 </script>
 
 <template>
@@ -119,7 +124,7 @@ useSchemaOrg([
 
             <div v-if="page.structuredData?.faq?.length" class="prose">
               <ProseH2>{{ page.structuredData.faqTitle || 'Frequently Asked Questions' }}</ProseH2>
-              <BlogFaq :faq="page.structuredData.faq" />
+              <Faq :faq="page.structuredData.faq" />
             </div>
           </div>
 

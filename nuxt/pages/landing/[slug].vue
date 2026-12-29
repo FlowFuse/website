@@ -3,7 +3,7 @@
 // shape - layouts/abm-landing.njk and layouts/landing-comparison.njk - so the collection
 // carries a `kind` and this picks the matching component.
 //
-// /landing/plc/, /landing/tulip/ and /landing/factory-efficiency/ had real markup bodies
+// /landing/plc/ and /landing/factory-efficiency/ had real markup bodies
 // and are their own .vue files; Nuxt matches those static routes ahead of this one.
 const route = useRoute()
 const slug = String(route.params.slug)

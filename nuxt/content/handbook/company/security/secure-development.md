@@ -58,10 +58,26 @@ release.
 each release.
 
  9. All critical or high severity vulnerabilities discovered post release must
-be remediated in the next release or within the defined, predetermined timeframe.
+be remediated in the next release or within the [remediation SLAs](#remediation-slas).
 
  10. Any exception to the remediation of a finding must be documented and
 approved by the CTO.
+
+## Remediation SLAs
+
+Security issues must be fixed within these windows. Severity levels are defined in
+the [Incident Response Plan](./incident-response.md#severity).
+
+| Severity | Fix within |
+| -------- | ---------- |
+| P1       | 14 days    |
+| P2       | 90 days    |
+| P3       | 90 days    |
+
+The severity that counts is the one we set during triage, not the reporter's.
+
+We track these in Vanta. The clock starts when Vanta first detects the issue, and
+Vanta flags anything still open past its deadline.
 
 ## Secure Development Environment
 

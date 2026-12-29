@@ -11,6 +11,8 @@ The frontend has 5 layouts which can be found in `frontend/src/layouts`:
 - Box
 - Immersive
 
+For the names we use for the parts of a screen inside these layouts (app, page, section, dialog, inline), see [UI Areas](./ui-areas.md).
+
 ## Layout Variants
 
 ### Platform

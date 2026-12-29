@@ -1,0 +1,43 @@
+[{
+    "label": "All",
+    "value": "posts"
+}, {
+    "label": "How-To",
+    "value": "how-to"
+}, {
+    "label": "Node-RED",
+    "value": "node-red"
+}, {
+    "label": "AI",
+    "value": "ai"
+}, {
+    "label": "UNS",
+    "value": "uns"
+}, {
+    "label": "Dashboard",
+    "value": "dashboard"
+}, {
+    "label": "FlowFuse",
+    "value": "flowfuse"
+}, {
+    "label": "Releases",
+    "value": "releases"
+}, {
+    "label": "News",
+    "value": "news"
+}, {
+    "label": "PLC",
+    "value": "plc"
+}, {
+    "label": "MQTT",
+    "value": "mqtt"
+}, {
+    "label": "OPC UA",
+    "value": "opcua"
+}, {
+    "label": "Modbus",
+    "value": "modbus"
+}, {
+    "label": "Templates",
+    "value": "templates"
+}]

@@ -2,6 +2,8 @@
 // The shared page body for every industry page built on the automotive.vue template.
 // A thin pages/industries/<slug>.vue queries its own `industries` collection entry and
 // renders it through this one component, so the band markup lives in exactly one place.
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
+
 const props = defineProps<{
     page: {
         slug: string
@@ -12,11 +14,12 @@ const props = defineProps<{
             eyebrowIcon: string
             heading: string
             description: string
-            quote: { text: string, author: string, role: string, company: string, image: string, imageAlt: string }
+            quote?: { text: string, author: string, role?: string, company: string, image: string, imageAlt: string } | null
+            image?: { src: string, alt: string } | null
         }
         socialProof?: string
         metrics: Array<{ number: string, text: string }>
-        metricsBridge?: { heading: string, description: string, linkText: string, linkHref: string }
+        metricsBridge?: { heading: string, description: string, linkText?: string, linkHref?: string }
         roi: { heading: string, description: string }
         applications: {
             heading: string
@@ -24,6 +27,8 @@ const props = defineProps<{
             items: Array<{ title: string, description: string, linkText: string, linkHref: string, image: string, imageAlt: string, variant: 'indigo' | 'red' | 'mixed' }>
         }
         compliance: {
+            heading?: string
+            subtitle?: string
             description: string
             items: Array<{ title: string, text: string, linkText: string, linkHref: string, icon?: string }>
         }
@@ -41,7 +46,7 @@ useSeoMeta({
 
 useSchemaOrg([
     defineWebPage({ '@type': 'FAQPage' }),
-    ...props.page.faqs.map(item => defineQuestion(item)),
+    ...props.page.faqs.map(item => defineQuestion({ question: item.question, answer: faqAnswerText(item.answer) })),
 ])
 </script>
 
@@ -63,6 +68,8 @@ useSchemaOrg([
 
     <IndustryPageCompliance
         :industry-name="page.industryName"
+        :heading="page.compliance.heading ?? undefined"
+        :subtitle="page.compliance.subtitle ?? undefined"
         :description="page.compliance.description"
         :items="page.compliance.items"
     />
@@ -74,7 +81,7 @@ useSchemaOrg([
     <div class="w-full px-6 pt-20 pb-10">
       <div class="max-w-screen-lg mx-auto">
         <h2 class="mb-1 text-center md:text-left">Frequently Asked <span class="text-indigo-600">Questions</span></h2>
-        <BlogFaq :faq="page.faqs" />
+        <Faq :faq="page.faqs" />
       </div>
     </div>
 

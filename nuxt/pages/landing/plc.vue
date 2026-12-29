@@ -1,17 +1,18 @@
 <script setup lang="ts">
 // Ported from src/landing/plc.njk (11ty), which this replaces. Same page, same copy,
-// same classes from src/css/style.css.
+// same classes from nuxt/assets/css/style.css.
 //
 // What the port changes on purpose:
 //  - The protocol/use-case glyphs are <UIcon>. They were {% include %}d raw with no
 //    wrapper, filling the wrapper box through the svg's intrinsic ratio; a masked <span>
 //    has none, so each one carries the wrapper's size itself.
-//  - faq.njk becomes <BlogFaq> plus useSchemaOrg. One answer carried an inline <a> under
-//    `| safe`; it is a markdown link now, which BlogFaq renders after escaping.
+//  - faq.njk becomes <Faq> plus useSchemaOrg. One answer carried an inline <a> under
+//    `| safe`; it is a markdown link now, since Faq renders answer text as text, not HTML.
 //  - The CTA macros become their components.
 //  - This page has both `metaTitle` and `meta.title`; base.njk's precedence put
 //    metaTitle first, so that is the title, rendered as "… | FlowFuse" rather than
 //    "… • FlowFuse" - which is what the metaTitle branch did.
+import { faqAnswerText } from '../../lib/faq-answer.mjs'
 
 const PROTOCOLS = [
     {
@@ -52,6 +53,10 @@ const PROTOCOLS = [
         title: "Siemens S7 Protocol",
         description: "Direct S7comm connectivity to Siemens S7-300, S7-400, S7-1200, and S7-1500 PLCs. Read DB blocks, Merkers, I/O, and more.",
         links: [
+            {
+                text: "Siemens S7 Certified Node \u2192",
+                url: "/docs/flowfuse-nodes/edge/s7/"
+            },
             {
                 text: "Siemens S7 Integration Guide \u2192",
                 url: "/blog/2025/01/integrating-siemens-s7-plcs-with-node-red-guide/"
@@ -249,7 +254,7 @@ useSeoMeta({
 
 useSchemaOrg([
     defineWebPage({ '@type': 'FAQPage' }),
-    ...FAQ.map(item => defineQuestion({ question: item.question, answer: item.answer })),
+    ...FAQ.map(item => defineQuestion({ question: item.question, answer: faqAnswerText(item.answer) })),
 ])
 </script>
 
@@ -525,7 +530,7 @@ useSchemaOrg([
               <h2 class="max-md:text-center -mb-12">
                   Frequently Asked <span class="text-indigo-600">Questions</span>
               </h2>
-              <BlogFaq :faq="FAQ" variant="page" />
+              <Faq :faq="FAQ" variant="page" />
           </div>
       </div>
 
@@ -560,7 +565,7 @@ useSchemaOrg([
               <div class="ff-blue-card">
                   <h4 class="mb-6 w-full text-center">Ready to unlock your PLC data?</h4>
                   <p class="text-center text-gray-600 mb-8">
-                      Stop paying for expensive gateways and inflexible SCADA licenses. See how FlowFuse connects your PLCs to the modern industrial stack, in a live demo or a free trial.
+                      Stop paying for expensive gateways and inflexible SCADA licenses. See how FlowFuse connects your PLCs to the modern industrial stack in a live demo, or build your first application with our engineers.
                   </p>
                   <div class="flex max-sm:flex-col max-md:mx-auto gap-3 justify-center">
                       <CtaBookDemo variant="primary" position="secondary" class="min-h-[40px]" />

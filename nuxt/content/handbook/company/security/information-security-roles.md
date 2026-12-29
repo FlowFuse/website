@@ -6,7 +6,7 @@ title: "Information Security Roles and Responsibilities"
 
 | Policy owner   | Effective date |
 | -------------- | -------------- |
-| @ZJvandeWeg    | 2023-06-01     |
+| @knolleary     | 2023-06-01     |
 
 
 ## Purpose
