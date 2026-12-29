@@ -33,7 +33,7 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: 'vzBFhXDB74o',
+        id: '34LB5ZNC2vs',
         title: 'AVEVA MES + FlowFuse',
         description: 'How FlowFuse works alongside AVEVA MES: it replaces the custom code at each site with one shared foundation connected to AVEVA MES, so new applications no longer start from zero, with no rip and replace.',
         poster: '/images/integrations/aveva-mes/aveva-mes-flowfuse-poster.webp',
