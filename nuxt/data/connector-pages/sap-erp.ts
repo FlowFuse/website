@@ -20,7 +20,7 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/teams/manufacturing-all-plants-dashboard.webp',
 
     hero: {
-        eyebrow: 'Works alongside SAP S/4HANA and ECC',
+        eyebrow: 'SAP Native Extender',
         heading: 'The SAP connector between',
         highlight: 'the shop floor and the top floor',
         intro: 'SAP plans every order, but it only knows what happened on the line when someone tells it. FlowFuse sends orders down to the machines and posts confirmations, scrap and downtime back to SAP as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
