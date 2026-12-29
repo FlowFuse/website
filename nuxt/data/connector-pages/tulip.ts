@@ -6,7 +6,7 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // Respect the partner: the gap is always data or work Tulip was never meant to own.
 //
 // Both videos are on FlowFuse's YouTube channel. The player only loads on click.
-//  - Hero: "Tulip + FlowFuse", the short introduction to the pairing.
+//  - Hero: the MES intro.
 //  - How it works: the Tulip Edge IO / Edge MC -> FlowFuse walkthrough (music, no voice).
 
 const TULIP_LOGO = { src: '/images/mes-logos/tulip-logo.svg', alt: 'Tulip', width: 126, height: 40, class: 'h-6' }
@@ -30,17 +30,17 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: 'sp28ZLOe2nQ',
-        title: 'Tulip + FlowFuse',
-        description: 'How FlowFuse works with Tulip: build an application once, roll it out to every Tulip-connected device, and roll back to an earlier version when you need to, while keeping the apps you already built in Tulip.',
-        poster: '/images/integrations/tulip/tulip-flowfuse-poster.webp',
-        uploadDate: '2026-12-28',
+        id: 'oQKx0rKMU2o',
+        title: 'Get more from your MES without replacing it',
+        description: 'How FlowFuse works alongside an MES such as Tulip: engineers build the first application with your team and connect it to the machines and systems around it.',
+        poster: '/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
+        uploadDate: '2026-12-09',
     },
 
     together: {
-        heading: 'Tulip and FlowFuse are',
-        highlight: 'better\u00a0together',
-        intro: 'Tulip apps can only show operators the data that reaches them, and Tulip\'s built-in connectors cover APIs and databases one app at a time. That leaves machines unread, orders re-keyed and Edge devices changed one at a time. FlowFuse takes care of all three, and you keep every app you have built.',
+        heading: 'Your plant doesn\'t need fewer systems. It needs Tulip and the rest to work',
+        highlight: 'better together',
+        intro: 'Tulip apps can only show operators the data that reaches them. Tulip\'s built-in connectors cover APIs and databases one app at a time. Without FlowFuse, machines go unread, orders get re-keyed and Edge devices are changed one at a time. FlowFuse closes that gap without tearing anything out.',
         rows: [
             {
                 area: 'Machine data',
@@ -98,7 +98,7 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'every Tulip app',
-        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, and then help you roll it out to every plant. You start seeing a return with that first line.',
+        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
         items: [
             {
                 title: 'Give every Tulip app live machine data',
@@ -134,9 +134,9 @@ const page: ConnectorPageContent = {
     },
 
     agents: {
-        heading: 'AI agents for Tulip that',
+        heading: 'Agents for Tulip that',
         highlight: 'do the work',
-        tail: '.',
+        tail: ', with your approval.',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
