@@ -25,7 +25,7 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'AVEVA-Native Connector',
+        eyebrow: 'The AVEVA MES connector for every line and plant',
         heading: 'The AVEVA MES connector to',
         highlight: 'unify your operations',
         intro: 'When AVEVA MES runs across several lines or plants, each site feeds it differently. One site has custom code and another has something a contractor wrote years ago. FlowFuse brings them together into one tested set of integrations for every site. It runs on hardware you already own, and our engineers build the first application with your team.',
