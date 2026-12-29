@@ -25,7 +25,7 @@ const page: ConnectorPageContent = {
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'Works alongside Opcenter and Opcenter Connect',
+        eyebrow: 'Opcenter Universal Connector',
         heading: 'The Opcenter connector for',
         highlight: 'every machine on the line',
         intro: 'On a lot of lines running Opcenter, someone is still entering counts by hand, and the older machines were never connected at all. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. It runs on hardware you already own, and our engineers build the first application with your team.',
