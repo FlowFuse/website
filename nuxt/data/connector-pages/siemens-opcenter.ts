@@ -33,7 +33,7 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: '6ziawRItKUE',
+        id: '3k8JMSWcizM',
         title: 'Siemens Opcenter + FlowFuse',
         description: 'How FlowFuse works alongside Siemens Opcenter: it reads the PLCs on every machine, older ones included, and gets that data to Opcenter through the interfaces Opcenter already has, with no rip and replace.',
         poster: '/images/integrations/siemens-opcenter/siemens-opcenter-flowfuse-poster.webp',
