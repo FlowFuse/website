@@ -33,7 +33,7 @@ const page: ConnectorPageContent = {
         id: 'oQKx0rKMU2o',
         title: 'Get more from your MES without replacing it',
         description: 'How FlowFuse works alongside an MES such as Tulip: engineers build the first application with your team and connect it to the machines and systems around it.',
-        poster: '/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
+        poster: '/images/integrations/tulip/tulip-flowfuse-poster.webp',
         uploadDate: '2026-12-09',
     },
 
