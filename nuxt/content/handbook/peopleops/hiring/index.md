@@ -188,6 +188,38 @@ you should immediately:
 1. [Close the role](/handbook/peopleops/hiring/#closing-a-job)
 1. Update the handbooks so that the role isn't listed as an opening on the website ([Reference PR](https://github.com/FlowFuse/website/pull/3300)) 
 
+### Contractors signing through a business entity
+
+Some contractors prefer to contract with FlowFuse through their own company (LLC, Ltd, sole proprietorship, etc.) instead of as an individual. Deel supports this, but the contractor's account type has to be set up correctly before the contract is created.
+
+**Before creating the contract**
+
+1. Ask the contractor whether they will sign as an individual or through a business entity.
+2. If they will sign through a business entity, ask them to switch their Deel account to **Entity** (Profile settings > Account access) and wait for the entity to be **verified** before you create the contract.
+3. Confirm the email address they use to log in to Deel. The contract must be sent to that exact email so it links to their existing account.
+
+**Creating the contract**
+
+1. Create the contract as normal (People > Directory > Add people > Add one person > Contractor).
+2. Enter the contractor's **personal legal name** (the person signing), not the company name. The company details are pulled from their Deel profile.
+3. Use the email address confirmed above.
+
+**What to expect when signing**
+
+- The contract preview on both sides shows placeholders such as `[Contractor]`, `[CONTRACTOR_NAME]` and `[CONTRACTOR_ENTITY_TYPE]`. **This is expected.** Deel fills in the contractor's entity details (company name, entity type, address) when the contractor signs.
+- After the contractor signs, download the signed PDF and confirm the company is named as the contractor party on page 2.
+- Make sure the contractor submits tax forms for the entity, not for themselves as an individual (usually a W-8BEN-E for a non-US company or a W-9 for a US one), before the first payment.
+
+**If the contractor switches to an entity after the contract was sent**
+
+Deel does not update existing contracts when a contractor changes their account from Individual to Entity. If the contract has not been signed by the contractor yet:
+
+1. Record the current terms (rate, contract type, start date, scope of work, notice period, special clauses).
+2. Cancel the pending contract in Deel.
+3. Once their entity is verified, create a new contract on the same terms, sent to the same Deel login email.
+
+If the contract was already signed by both parties, contact Deel support before making any changes.
+
 ### Background Screening
 
 FlowFuse will utilize Deel to conduct background checks on individuals in the
@@ -230,11 +262,28 @@ The onboarding buddy’s responsibilities are:
 - Check in periodically to ensure the team member is settling in and answer basic questions.
 - Direct the team member to the right documentation or people when needed.
 
+This goes on the hiring page, https://flowfuse.com/handbook/peopleops/hiring/ (on GitHub: `nuxt/content/handbook/peopleops/hiring/index.md`). Paste it right after the "Onboarding Buddy" section and before "Offboarding":
+
+### Work Anniversaries
+
+We celebrate every team member's work anniversary in the Slack. A scheduled Claude automation runs every weekday at 2:00 PM UTC. It reads the [New Hires Anniversary - Claude Slack Automation](https://docs.google.com/spreadsheets/d/1A8Omiy3UtURsOGBmSwWAZ067Ak_bos5LCHLLLncAbVA/edit) sheet and posts a message mentioning anyone whose anniversary is that day. On Fridays, it also covers Saturday, and on Mondays it also covers Sunday.
+
+The sheet has three columns: Legal Full Name, Worker Start Date (as shown in Deel), and Member ID (the Slack member ID: open their Slack profile, click three dots, then Copy member ID). Only the first tab is read.
+
+- **Onboarding:** once the new team member has joined Slack, add their row to the sheet. This is part of the admin's onboarding task list
+- **Offboarding:** remove their row on or before their last day, so their anniversary is no longer posted. This is part of the admin's offboarding task list
+
+**Anniversary gifts:** When the Slack message appears, BizOps orders the gift from the storefront. This is the same vendor as our onboarding kits; Gifts are given at these milestones only:
+
+Before ordering, confirm the recipient's shipping address from Deel. All team members are eligible, including direct hires, Deel/EOR employees, and long-term contractors. 
+
 ## Offboarding
 
 The purpose of the offboarding section in the handbook is to provide a clear and structured framework for employees at FlowFuse to follow during the offboarding process. The offboarding process is managed by the People Ops Manager in close collaboration with the CEO, Reporting Managers, and Deel for Payroll at FlowFuse.
 
 When a team member or contractor decides to leave FlowFuse, they will receive a detailed email before their final date of employment. The email will include information regarding the impact on benefits coverage, stocks, final pay, and the process for returning any company assets.
+
+Extra notes to know regarding [Offboarding](https://docs.google.com/document/d/1JU3IOOBNH0c26bEcgKC_n5U_t2z5MteKPj5GgNp4IcM/edit?usp=sharing) based on the type of employee (Contractor, PEO, EOR).
 
 ### Voluntary Resignation
 
