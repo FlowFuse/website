@@ -31,23 +31,23 @@ const page: ConnectorPageContent = {
         id: 'oQKx0rKMU2o',
         title: 'Get more from your MES without replacing it',
         description: 'How FlowFuse works alongside the systems a plant already runs: engineers build the first application with your team and connect it to the machines and systems around it.',
-      poster: '/images/integrations/sap-erp/sap-erp-flowfuse-poster.webp',
+        poster: '/images/integrations/sap-erp/sap-erp-flowfuse-poster.webp',
         uploadDate: '2026-12-09',
     },
 
     together: {
         heading: 'Your plant doesn\'t need fewer systems. It needs SAP and the shop floor to work',
         highlight: 'better together',
-        intro: 'SAP is only as accurate as what the plant reports. Confirmations get typed in at the end of the shift, orders get re-keyed into machines, and each plant\'s integration is custom code a few specialists understand. FlowFuse closes that gap without tearing anything out.',
+        intro: 'SAP is only as accurate as what the plant reports. Without FlowFuse, confirmations get typed in at the end of the shift, orders get re-keyed into machines and each plant\'s integration is custom code a few specialists understand. FlowFuse closes that gap without tearing anything out.',
         rows: [
             {
                 area: 'Confirmations',
-                alone: 'Typed in at the end of the shift, or not at all',
+                alone: 'Typed in at the end of the shift or not at all',
                 together: 'Posted from machine counts [as each order runs](/use-cases/it-ot-middleware/)',
             },
             {
                 area: 'Orders on the line',
-                alone: 'Printed, or re-keyed into each machine',
+                alone: 'Printed or re-keyed into each machine',
                 together: 'Sent to the machine and the operator screen before the shift starts',
             },
             {
@@ -68,7 +68,7 @@ const page: ConnectorPageContent = {
     connects: {
         heading: 'Everything the SAP connector',
         highlight: 'reaches',
-        intro: 'FlowFuse runs next to your machines all the time. It reads the line, turns counts and states into the records SAP expects, and only sends to SAP when something happens, instead of streaming everything.',
+        intro: 'FlowFuse runs next to your machines all the time. It reads the line and turns counts and states into the records SAP expects. It sends to SAP only when something happens and doesn\'t stream everything.',
         groups: [
             {
                 icon: 'i-heroicons-cpu-chip',
@@ -79,7 +79,7 @@ const page: ConnectorPageContent = {
             {
                 icon: 'i-heroicons-building-office',
                 title: 'Plant systems',
-                description: 'Pick up what the line already records, wherever it lives today.',
+                description: 'Pick up what the line already records in the systems it uses today.',
                 items: ['Your MES', 'SCADA and historians', 'Quality and test stations', 'Scales, scanners and label printers', 'SQL databases', 'Spreadsheets and CSV files'],
             },
             {
@@ -113,7 +113,7 @@ const page: ConnectorPageContent = {
             },
             {
                 title: 'See plan against actual in every plant',
-                description: 'With orders from SAP and counts from the machines in one place, every plant sees how it\'s doing against the plan during the shift, not in next week\'s report. Build the dashboards in [FlowFuse Dashboard](/platform/dashboard/), or send the data to the reporting tools you already use.',
+                description: 'With orders from SAP and counts from the machines in one place, every plant sees how it\'s doing against the plan during the shift, not in next week\'s report. Build the dashboards in [FlowFuse Dashboard](/platform/dashboard/) or send the data to the reporting tools you already use.',
                 image: { src: '/images/teams/manufacturing-all-plants-dashboard.webp', alt: 'FlowFuse Dashboard comparing five plants: company OEE, availability, performance and quality gauges, a seven-day OEE trend per plant against the 85% target, and a table of each plant\'s figures', width: 1600, height: 1075 },
                 variant: 'indigo',
                 link: { to: '/platform/dashboard/', label: 'Learn about FlowFuse Dashboard' },
@@ -156,8 +156,8 @@ const page: ConnectorPageContent = {
         heading: 'Connect SAP to the shop floor',
         highlight: 'in four steps',
         items: [
-            { title: 'Pick one line', description: 'Tell us which line, and what SAP is missing there today.' },
-            { title: 'Connect the machines', description: 'Run FlowFuse on a gateway or server you own, and read the PLCs on that line.' },
+            { title: 'Pick one line', description: 'Tell us which line and what SAP is missing there today.' },
+            { title: 'Connect the machines', description: 'Run FlowFuse on a gateway or server you own and read the PLCs on that line.' },
             { title: 'Connect SAP', description: 'Map the data to the interfaces SAP already has, with your SAP team.' },
             { title: 'Roll out to every plant', description: 'Push the tested flows to every site through a DevOps pipeline.' },
         ],
@@ -167,7 +167,7 @@ const page: ConnectorPageContent = {
     faq: [
         {
             question: 'What is an SAP connector?',
-            answer: 'An SAP connector moves data between SAP and another system. Many link SAP to other software, such as .NET applications or Power BI. FlowFuse is an SAP connector for the shop floor that sends production orders down to the line and posts confirmations, scrap and downtime back to SAP S/4HANA or ECC, managed from one place.',
+            answer: 'An SAP connector moves data between SAP and another system. Many link SAP to other software, such as .NET applications or Power BI. FlowFuse is an SAP connector for the shop floor. It sends production orders down to the line and posts confirmations, scrap and downtime back to SAP S/4HANA or ECC, all managed from one place.',
         },
         {
             question: 'Does FlowFuse replace SAP or our SAP integration?',
@@ -183,7 +183,7 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'Do we need SAP to set this up?',
-            answer: 'No. FlowFuse is independent of SAP and uses SAP\'s standard interfaces, so it doesn\'t change your SAP configuration or support. Our engineers work with your SAP team, and your SAP partner if you have one.',
+            answer: 'No. FlowFuse is independent of SAP and uses SAP\'s standard interfaces, so it doesn\'t change your SAP configuration or support. Our engineers work with your SAP team and your SAP partner if you have one.',
         },
         {
             question: 'How do AI agents work with SAP data?',
