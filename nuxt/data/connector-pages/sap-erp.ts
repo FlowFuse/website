@@ -28,7 +28,7 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: 'oQKx0rKMU2o',
+        id: 'D6yU1zJJAuc',
         title: 'Get more from your MES without replacing it',
         description: 'How FlowFuse works alongside the systems a plant already runs: engineers build the first application with your team and connect it to the machines and systems around it.',
         poster: '/images/integrations/sap-erp/sap-erp-flowfuse-poster.webp',
