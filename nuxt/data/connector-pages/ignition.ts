@@ -35,7 +35,7 @@ const page: ConnectorPageContent = {
     },
 
     video: {
-        id: 'KppzzGl55zo',
+        id: 'YmdK0V6kPvI',
         title: 'Ignition + FlowFuse',
         description: 'How FlowFuse works alongside Ignition: it takes the tags, history and alarms Ignition already collects and sends them to your MES, your ERP or the cloud as they happen. Nothing is ripped out.',
         poster: '/images/integrations/ignition/ignition-flowfuse-poster.webp',
