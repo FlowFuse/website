@@ -61,7 +61,7 @@ overpayment.
 
 Commissionable Amount = Amount (annual Incremental ARR) × multi-year factor.
 Factor: 1 for 12-month terms; term in years, max 3, for full term paid upfront.
-Overrides are logged in the sheet with approver and reason.
+Overrides: when a deal shouldn't use the standard multi-year factor, add it to the "Overrides" tab with its Record ID, override factor, approver and reason. The override replaces the multi-year factor for that deal only and follows the deal whichever rep is selected. Use overrides for deals booked before October 1, 2026, ramped multi-year deals where each year's ARR differs, partner deals under Exhibit A section 7, and any other exception the CEO approves in writing. Every override records the approver, month and calculation. Read the Overrides section below for full information on how to use the tab. 
 
 When the deal board is updated with on the won deals of last month, 
 click "Export View" and export as CSV. Download this file
@@ -82,7 +82,7 @@ Column G (Deal Closers apply) should match the information from Column A for all
 You will also need to update the template if any new sales folks have started
 in the last month.
 
-Finally, go to the "Commissions" tab and select the employee to calculate the
+Finally, go to the "Commission Payment v2" tab and select the employee to calculate the
 payment for.
 
 Do not manually override any formulas in the commission tab, make sure that all calculations should be driven by the sheet's logic.
@@ -97,6 +97,37 @@ agreement as described in [Getting agreement](#getting-agreement).
 After processing commission, update the Ops Plan spreadsheet (AE productivity tab) with the finalized commission details.
 
 Add this task as a recurring calendar reminder on the first Monday or Tuesday of each month.
+
+#### Overrides
+
+When a deal shouldn't use the standard multi-year factor, add it to the "Overrides" tab in the commission sheet. The override replaces the multi-year factor for that deal only, and follows the deal whichever sales rep is selected. Do not type overrides directly into the commission tab.
+
+Overrides are used for:
+
+- Ramped multi-year deals, where each contract year's ARR is different
+- Partner deals, under Exhibit A section 7 of the [Sales Compensation Plan](/handbook/sales/commission-plan/)
+- Deals booked before October 1, 2026, which are paid under the previous plan
+- Any other exception approved in writing by the CEO
+
+Fill in one row per deal:
+
+| Column | What to enter |
+| --- | --- |
+| Record ID | The HubSpot deal Record ID, as a number. Copy it from the "All Deals" tab or the deal's HubSpot URL. |
+| Deal Name | For reference only. |
+| Override factor | A formula showing the calculation (see below). |
+| Approver and reason | Approver, month, reason and the calculation. |
+
+How to calculate the override factor:
+
+- **Ramped multi-year deal:** in HubSpot, add up each contract year's ARR from the deal's line items. Prior ARR is Year 1 ARR minus Amount. Factor = total incremental ARR for the first three contract years ÷ Amount. For example, `=72800/22502.5`.
+- **Partner resale** (we invoice the partner at a 20% discount): `=(1-0.2)*1.2`
+- **Partner-sourced direct sale** (we invoice the customer, the partner earns 25%): `=(1-0.25)*1.2`
+- **Ramped and partner on the same deal:** multiply the two factors.
+- **Deals booked before October 1, 2026 with annual payments:** `=1.5` for two years, `=1.75` for three years.
+- **CEO-approved exception:** the factor approved in writing.
+
+Get the CEO's approval in writing (Slack or email) before adding an override. After adding it, select the sales rep on the commission tab and check that Commissionable Amount equals Amount × override factor. If the override doesn't show, re-paste the Record ID as a number.
 
 ### Email template that should be used:
 
