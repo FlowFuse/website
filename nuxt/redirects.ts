@@ -58,6 +58,9 @@ export const redirects: Record<string, NitroRouteRules> = {
     '/blueprints/other/remote-buffering/': { redirect: { to: '/blueprints/getting-started/store-and-forward/', statusCode: 301 } },
     '/vs/tulip/': { redirect: { to: '/integrations/tulip-connector/', statusCode: 301 } },
     '/landing/tulip/': { redirect: { to: '/integrations/tulip-connector/', statusCode: 301 } },
+    // One structured /llms.txt replaces the full dump and nuxt-ai-ready's paginated index.
+    '/llms-full.txt': { redirect: { to: '/llms.txt', statusCode: 301 } },
+    '/llms/**': { redirect: { to: '/llms.txt', statusCode: 301 } },
     '/product/security/': { redirect: { to: '/platform/security/', statusCode: 301 } },
     '/product/features/': { redirect: { to: '/product/', statusCode: 301 } },
     '/product/device-agent/': { redirect: { to: '/platform/device-agent/', statusCode: 301 } },

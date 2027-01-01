@@ -9,6 +9,7 @@ import { BLOG_TAGS } from './composables/useBlogList'
 import { redirects } from './redirects'
 import { sitemapProblems } from './lib/sitemap-coverage.mjs'
 import site from './data/site.json'
+import { llmsSections, llmsSummary } from './data/llms'
 import { INDUSTRIES as GIFT_INDUSTRIES, USE_CASES as GIFT_USE_CASES } from './lib/gift-of-the-fix'
 
 // Collect all handbook routes from content files for SSG prerendering
@@ -209,44 +210,31 @@ export default defineNuxtConfig({
         trailingSlash: true,
     },
 
-    // Covers the @nuxt/content collections. The handbook is deliberately excluded
-    // (internal company content, not product documentation) - see README.md.
+    // /llms.txt (https://llmstxt.org): one structured index of the public site for AI agents.
+    // The curated sections (summary, about, products, use cases, connectors, industries, teams,
+    // comparisons, resources) live in data/llms.ts and follow the homepage messaging. The
+    // collection sections below are filled in by @nuxt/content from frontmatter titles and
+    // descriptions. There is no /llms-full.txt: it redirects here (redirects.ts), and each
+    // page's markdown is at /raw/<path>.md for agents that want the full text.
+    // The handbook is deliberately excluded (internal company content) - see README.md.
     llms: {
         domain: site.baseURL,
         title: 'FlowFuse',
-        // The subtitle alone: the tagline still carries the old platform category.
-        description: site.messaging.subtitle,
-        full: {
-            title: 'FlowFuse - Full Documentation',
-            description: 'Complete FlowFuse documentation, blog, changelog, and resources in a single markdown document.',
-        },
-        // /raw/<path>.md, the per-page markdown endpoint the links below point at, is served
-        // by @nuxt/content's own llms feature rather than by nuxt-llms, and it searches every
-        // page-type collection by default. That included the handbook, so the exclusion above
-        // only held for llms.txt while /raw/handbook/company.md answered with the same content
-        // in markdown. Same reasoning applies to both surfaces.
+        description: llmsSummary,
+        // /raw/<path>.md, the per-page markdown endpoint the collection links point at, is
+        // served by @nuxt/content's own llms feature rather than by nuxt-llms, and it searches
+        // every page-type collection by default. That included the handbook, so it is
+        // excluded here as well as from the sections.
         contentRawMarkdown: {
             excludeCollections: ['handbook'],
         },
 
         sections: [
+            ...llmsSections,
             {
-                title: 'Documentation',
-                description: 'FlowFuse and Node-RED product documentation.',
-                contentCollection: 'docs',
-                contentFilters: [
-                    { field: 'redirect', operator: 'IS NULL' },
-                ],
-            },
-            {
-                title: 'Blog',
-                description: 'Tutorials, product updates, and industrial application guides.',
-                contentCollection: 'blog',
-            },
-            {
-                title: 'Changelog',
-                description: 'Release notes for the FlowFuse platform.',
-                contentCollection: 'changelog',
+                title: 'Customer stories',
+                description: 'How manufacturers and asset operators run FlowFuse in production.',
+                contentCollection: 'stories',
             },
             {
                 title: 'Ebooks',
@@ -255,23 +243,49 @@ export default defineNuxtConfig({
             },
             {
                 title: 'Whitepapers',
-                description: 'Long-form guides on Node-RED and industrial applications.',
+                description: 'Research and decision guides for industrial software.',
                 contentCollection: 'whitepapers',
             },
             {
-                title: 'Product & Company',
-                links: [
-                    { title: 'Home', href: `${site.baseURL}/`, description: 'FlowFuse platform overview' },
-                    { title: 'Pricing', href: `${site.baseURL}/pricing/`, description: 'Plans and pricing information' },
-                    { title: 'Integrations', href: `${site.baseURL}/integrations/`, description: 'Supported integrations and connectors' },
-                    { title: 'Application Guide', href: `${site.baseURL}/docs/application-guide/`, description: 'Patterns for building FlowFuse applications' },
-                    { title: 'Build With Us', href: `${site.baseURL}/build-with-us/`, description: 'Build your first industrial application with FlowFuse engineers' },
-                    { title: 'Terms of Service', href: `${site.baseURL}/terms/` },
-                    { title: 'Privacy Policy', href: `${site.baseURL}/privacy-policy/` },
-                    { title: 'Subprocessors', href: `${site.baseURL}/subprocessors/` },
+                title: 'Webinars',
+                description: 'Live and on-demand sessions with the FlowFuse team and customers.',
+                contentCollection: 'webinars',
+            },
+            {
+                title: 'Documentation',
+                description: 'Product documentation for FlowFuse Cloud and self-hosted FlowFuse, the Application Guide, and the Node-RED guide.',
+                contentCollection: 'docs',
+                contentFilters: [
+                    { field: 'redirect', operator: 'IS NULL' },
+                ],
+            },
+            // Blog and changelog come last: agents with a small context can stop before them.
+            {
+                title: 'Blog',
+                description: 'Tutorials, industrial application guides and product news. Secondary: read as needed.',
+                contentCollection: 'blog',
+                // Future-dated posts are hidden on the site until their date, so keep them out
+                // here too. Evaluated at build time, like the prerendered /llms.txt itself.
+                contentFilters: [
+                    { field: 'date', operator: '<=', value: new Date().toISOString() },
+                ],
+            },
+            {
+                title: 'Changelog',
+                description: 'Release notes for the FlowFuse platform. Secondary: read as needed.',
+                contentCollection: 'changelog',
+                contentFilters: [
+                    { field: 'date', operator: '<=', value: new Date().toISOString() },
                 ],
             },
         ],
+    },
+
+    // @nuxtjs/seo 6 installs nuxt-ai-ready, which generates its own /llms.txt and
+    // /llms-full.txt and replaced the ones above: a link-only index and an 18 MB dump that
+    // included the handbook. Off, so nuxt-llms owns /llms.txt again.
+    aiReady: {
+        enabled: false,
     },
 
     ogImage: {
