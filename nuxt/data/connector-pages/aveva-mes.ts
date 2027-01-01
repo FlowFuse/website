@@ -4,8 +4,8 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // "works alongside" and ends with a trademark line.
 //
 // SEO: target keyword "AVEVA Connect" (AVEVA's industrial cloud platform).
-// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
-// The H1 leads with the product name plus "connector".
+// It appears in the URL, title, H1, the "Everything…" H2, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector" and says FlowFuse works alongside the keyword product.
 // FlowFuse is not AVEVA Connect: the copy extends the customer's system past it and never claims to be it.
 //
 // The hero video is "AVEVA MES + FlowFuse" on FlowFuse's YouTube channel. Its title, description
@@ -26,8 +26,8 @@ const page: ConnectorPageContent = {
 
     hero: {
         eyebrow: 'The AVEVA MES connector for every line and plant',
-        heading: 'The AVEVA MES connector to',
-        highlight: 'unify your operations',
+        heading: 'The AVEVA MES connector that works alongside',
+        highlight: 'AVEVA Connect',
         intro: 'When AVEVA MES runs across several lines or plants, each site often feeds it differently. FlowFuse brings them together into one tested set of integrations for every site. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
@@ -71,8 +71,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the AVEVA MES connector',
-        highlight: 'reaches',
+        heading: 'Everything the AVEVA MES connector reaches beyond',
+        highlight: 'AVEVA Connect',
         intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data the same way at every site, and keeps AVEVA MES and your business systems in step.',
         groups: [
             {
@@ -155,7 +155,7 @@ const page: ConnectorPageContent = {
     agents: {
         heading: 'AI agents for AVEVA MES that',
         highlight: 'do the work',
-        tail: '.',
+        tail: '',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -224,7 +224,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get the full value of AVEVA MES.',
+        heading: 'Get the full value of AVEVA MES',
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems AVEVA MES isn\'t getting yet, and build the first connection with you.',
     },
 

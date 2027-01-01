@@ -6,8 +6,9 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // data to the systems beyond the Gateway.
 //
 // SEO: target keyword "Ignition module" (Ignition's own word for an add-on).
-// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
-// The H1 leads with the product name plus "connector".
+// It appears in the URL, title, H1, the "Everything…" H2, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector" and says FlowFuse works alongside the keyword product.
+// The eyebrow says "Works alongside" because FlowFuse is not a partner of the vendor.
 // FlowFuse is not an Ignition module: the copy extends the customer's system past it and never claims to be it.
 //
 // The hero video is "Ignition + FlowFuse" on FlowFuse's YouTube channel. Its title, description
@@ -28,8 +29,8 @@ const page: ConnectorPageContent = {
 
     hero: {
         eyebrow: 'Works alongside Ignition',
-        heading: 'The Ignition connector for',
-        highlight: 'your\u00a0MES\u00a0and\u00a0ERP',
+        heading: 'The Ignition connector that works alongside',
+        highlight: 'Ignition modules',
         intro: 'FlowFuse sends Ignition\'s tags, history and alarms to your MES, ERP and the cloud as they happen. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
@@ -73,8 +74,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the Ignition connector',
-        highlight: 'reaches',
+        heading: 'Everything the Ignition connector reaches beyond',
+        highlight: 'Ignition modules',
         intro: 'FlowFuse runs next to your Gateways all the time. It reads what Ignition already collects and the devices Ignition has no driver for, then sends both to your business systems and the cloud.',
         groups: [
             {
@@ -157,7 +158,7 @@ const page: ConnectorPageContent = {
     agents: {
         heading: 'AI agents for Ignition that',
         highlight: 'do the work',
-        tail: '.',
+        tail: '',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -230,7 +231,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get more from Ignition.',
+        heading: 'Get more from Ignition',
         description: 'Book a demo and tell us about one use case. One of our engineers will show you which Ignition data isn\'t reaching your other systems yet, and build the first connection with you.',
     },
 
