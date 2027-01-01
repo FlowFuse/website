@@ -85,6 +85,15 @@ export interface ConnectorPageContent {
         groups: { icon: string, title: string, description: string, items: string[] }[]
     }
 
+    // Customer proof, shown after the applications. Quotes are verbatim from a published story
+    // or page, and `link` points at the story when there is one. Left out on pages without any.
+    proof?: {
+        eyebrow: string
+        heading: string
+        highlight: string
+        quotes: { text: string, role: string, company: string, link?: { to: string, label: string } }[]
+    }
+
     applications: {
         heading: string
         highlight: string

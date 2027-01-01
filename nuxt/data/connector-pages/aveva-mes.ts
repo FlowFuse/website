@@ -4,12 +4,12 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // "works alongside" and ends with a trademark line.
 //
 // SEO: target keyword "AVEVA Connect" (AVEVA's industrial cloud platform).
-// It appears in the URL, title, H1 ("Take ... beyond AVEVA Connect"), breadcrumb, one H2 and the first FAQ.
+// It appears in the URL, title, H1, the "Everything…" H2, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector" and says FlowFuse works alongside the keyword product.
 // FlowFuse is not AVEVA Connect: the copy extends the customer's system past it and never claims to be it.
 //
-// TODO: the hero shows the MES intro from /integrations/tulip-connector/ until the AVEVA MES video
-// is recorded. Keep the real title and date in `video`: they go into the VideoObject structured
-// data, which has to describe the video actually embedded.
+// The hero video is "AVEVA MES + FlowFuse" on FlowFuse's YouTube channel. Its title, description
+// and date go into the VideoObject structured data, so keep them true to the video.
 
 const AVEVA_LOGO = { src: '/images/mes-logos/aveva-logo.svg', alt: 'AVEVA', width: 109, height: 25, class: 'h-5' }
 
@@ -21,38 +21,38 @@ const page: ConnectorPageContent = {
     logo: AVEVA_LOGO,
 
     metaTitle: 'Beyond AVEVA Connect: AVEVA MES to Every Machine | FlowFuse',
-    metaDescription: 'Take AVEVA MES beyond AVEVA Connect. FlowFuse connects it to every PLC on the line, your ERP and every plant, and runs on hardware you own.',
+    metaDescription: 'Take AVEVA MES beyond AVEVA Connect. FlowFuse connects it to every PLC on the line, your ERP and every plant, and runs on the hardware you own.',
     ogImage: 'https://flowfuse.com/images/use-cases/mes/flow-editor.webp',
 
     hero: {
-        eyebrow: 'Works alongside AVEVA MES',
-        heading: 'Take AVEVA MES beyond AVEVA Connect, to',
-        highlight: 'every line and every plant',
-        intro: 'AVEVA MES runs production to plan, but it can only track what reaches it. FlowFuse brings in live counts, states and alarms from every machine, older ones included, and keeps your ERP in step. It runs on hardware you already own, and our engineers build the first application with your team.',
+        eyebrow: 'The AVEVA MES connector for every line and plant',
+        heading: 'The AVEVA MES connector that works alongside',
+        highlight: 'AVEVA Connect',
+        intro: 'When AVEVA MES runs across several lines or plants, each site often feeds it differently. FlowFuse brings them together into one tested set of integrations for every site. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
 
     video: {
-        id: 'oQKx0rKMU2o',
-        title: 'Get more from your MES without replacing it',
-        description: 'How FlowFuse works alongside the systems a plant already runs: engineers build the first application with your team and connect it to the machines and systems around it.',
-        poster: '/images/integrations/tulip/flowfuse-mes-intro-poster.webp',
-        uploadDate: '2026-12-09',
+        id: 'QJqg-CpOvGQ',
+        title: 'AVEVA MES + FlowFuse',
+        description: 'How FlowFuse works alongside AVEVA MES: the custom code at each site becomes one shared foundation connected to AVEVA MES. New applications no longer start from zero and nothing is ripped out.',
+        poster: '/images/integrations/aveva-mes/aveva-mes-flowfuse-poster.webp',
+        uploadDate: '2026-12-28',
     },
 
     together: {
-        heading: 'Your plant doesn\'t need fewer systems. It needs AVEVA MES and the rest to work',
-        highlight: 'better together',
-        intro: 'AVEVA MES is only as accurate as the data that reaches it. Machines outside the control system get read by hand, each new line becomes an integration project, and every plant ends up wired a little differently. FlowFuse closes that gap without tearing anything out.',
+        heading: 'AVEVA MES and FlowFuse are',
+        highlight: 'better\u00a0together',
+        intro: 'AVEVA MES is only as accurate as the data that reaches it. AVEVA System Platform brings in the machines it is connected to. Machines outside it often get read by hand, and every plant ends up wired a little differently. FlowFuse brings that data in the same way at every site without tearing anything out.',
         rows: [
             {
                 area: 'Machine data',
-                alone: 'Machines connected one integration project at a time',
+                alone: 'The machines AVEVA System Platform is connected to',
                 together: 'Every PLC on the line, older machines included, [feeding AVEVA MES as it runs](/integrations/)',
             },
             {
                 area: 'Business systems',
-                alone: 'Orders and results moved by custom code per plant',
+                alone: 'Orders and results moved by AVEVA Enterprise Integration or custom code',
                 together: 'Orders in from the ERP before the shift, results [back out as they happen](/use-cases/it-ot-middleware/)',
             },
             {
@@ -62,18 +62,18 @@ const page: ConnectorPageContent = {
             },
             {
                 area: 'AI',
-                alone: 'Plan in the MES, actuals spread across the line',
+                alone: 'AI only sees what reaches the MES',
                 together: '[Agents](/ai/) that build and run the integrations behind AVEVA MES, with your approval',
             },
         ],
-        footnote: 'AVEVA MES capabilities vary by version, edition and how it was implemented at your plant.',
-        cta: 'See what AVEVA MES is missing on your line, and what it takes to connect it.',
+        footnote: 'AVEVA MES capabilities vary by version, licensed features and how it was implemented at your plant.',
+        cta: 'See how your sites feed AVEVA MES today, and what it takes to make them match.',
     },
 
     connects: {
-        heading: 'Everything FlowFuse reaches beyond',
+        heading: 'Everything the AVEVA MES connector reaches beyond',
         highlight: 'AVEVA Connect',
-        intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and keeps AVEVA MES and your business systems in step.',
+        intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data the same way at every site, and keeps AVEVA MES and your business systems in step.',
         groups: [
             {
                 icon: 'i-heroicons-cpu-chip',
@@ -90,8 +90,8 @@ const page: ConnectorPageContent = {
             {
                 icon: 'i-heroicons-squares-2x2',
                 title: 'Into AVEVA',
-                description: 'Data arrives through the interfaces AVEVA already has, so your MES team keeps control of the model.',
-                items: ['AVEVA MES APIs', 'Database staging tables', 'AVEVA PI System', 'OPC UA', 'MQTT', 'Files and FTP'],
+                description: 'Data arrives through the interfaces AVEVA documents, so your MES team keeps control of the model.',
+                items: ['AVEVA MES Web API', 'AVEVA System Platform', 'AVEVA Enterprise Integration', 'AVEVA PI System', 'OPC UA and MQTT', 'Files and FTP'],
             },
         ],
     },
@@ -99,11 +99,11 @@ const page: ConnectorPageContent = {
     applications: {
         heading: 'What FlowFuse adds to',
         highlight: 'AVEVA MES',
-        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. The return starts with that first connection, not at the end of a migration.',
+        intro: 'Our forward-deployed engineers build the first application with your team on one line, so it fits how your plant runs, then help you roll it out to every plant. You start seeing a return with that first line.',
         items: [
             {
                 title: 'Give AVEVA MES live machine data',
-                description: 'FlowFuse reads every PLC and machine on the line, older ones included, and sends counts, states and alarms to AVEVA MES as they happen. Operators stop typing counts in by hand, and the MES tracks what the line actually made.',
+                description: 'FlowFuse reads every PLC and machine on the line, older ones included, and sends counts, states and alarms to AVEVA MES as they happen. Operators no longer have to type counts in by hand, and the MES tracks what the line made.',
                 image: { src: '/images/use-cases/mes/flow-editor.webp', alt: 'A FlowFuse flow reading PLC and Modbus data and publishing it to production topics', width: 1284, height: 846 },
                 variant: 'indigo',
                 link: { to: '/integrations/', label: 'Browse integrations' },
@@ -132,10 +132,30 @@ const page: ConnectorPageContent = {
         ],
     },
 
+    proof: {
+        eyebrow: 'From our customers',
+        heading: 'What manufacturers say about',
+        highlight: 'FlowFuse',
+        quotes: [
+            {
+                text: 'Without FlowFuse, I would be able to support maybe one production unit, but that\'s it. FlowFuse gives us the chance to deliver what the business asks us for while maintaining our small team size.',
+                role: 'Felix Reck, IT Application Manager',
+                company: 'Walter Tools',
+                link: { to: '/customer-stories/multi-plant-machine-data-collection/', label: 'Read the Walter Tools story' },
+            },
+            {
+                text: 'If FlowFuse hadn\'t come along when it did, I honestly don\'t know what I would have done. Keeping all the devices in sync and all the code in sync, without a platform that pulls it all together, would have been nearly impossible.',
+                role: 'Josh Dudley, Manufacturing and Automation Engineer',
+                company: 'Abrasive Technology',
+                link: { to: '/customer-stories/precision-manufacturing-shop-floor-automation/', label: 'Read the Abrasive Technology story' },
+            },
+        ],
+    },
+
     agents: {
-        heading: 'Agents for AVEVA MES that',
+        heading: 'AI agents for AVEVA MES that',
         highlight: 'do the work',
-        tail: ', with your approval.',
+        tail: '',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -157,13 +177,13 @@ const page: ConnectorPageContent = {
 
     steps: {
         eyebrow: 'How it works',
-        heading: 'Connect AVEVA MES to the line',
+        heading: 'From one line to every plant',
         highlight: 'in four steps',
         items: [
-            { title: 'Pick one line', description: 'Tell us which line, and what AVEVA MES is missing there today.' },
-            { title: 'Connect the machines', description: 'Run FlowFuse on a gateway or server you own, and read the PLCs on that line.' },
-            { title: 'Connect AVEVA MES', description: 'Map the data to the interfaces AVEVA MES already has, with your MES team.' },
-            { title: 'Roll out to every plant', description: 'Push the tested flows to every site through a DevOps pipeline.' },
+            { title: 'You pick one line', description: 'Tell us which line and what AVEVA MES is missing there today.' },
+            { title: 'We connect the machines', description: 'FlowFuse runs on a gateway or server you own and reads the PLCs on that line.' },
+            { title: 'We connect AVEVA MES', description: 'We map the data to the interfaces AVEVA MES already has, with your MES team.' },
+            { title: 'Roll out to every plant', description: 'The tested flows go to every site through a DevOps pipeline.' },
         ],
         cta: 'Our engineers set this up with your team and build the first application on it.',
     },
@@ -171,7 +191,7 @@ const page: ConnectorPageContent = {
     faq: [
         {
             question: 'What is AVEVA Connect?',
-            answer: 'AVEVA Connect is AVEVA\'s industrial cloud platform. FlowFuse works alongside it rather than replacing it, runs on hardware you own, and connects AVEVA MES to every PLC on the line, your ERP and the other systems in the plant, managed from one place.',
+            answer: 'AVEVA Connect, now branded CONNECT, is AVEVA\'s cloud-based industrial intelligence platform. FlowFuse works alongside it and runs on hardware you own. It connects AVEVA MES to every PLC on the line, your ERP and the other systems in the plant, all managed from one place.',
         },
         {
             question: 'Does FlowFuse replace AVEVA MES?',
@@ -179,7 +199,7 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'How does FlowFuse connect to AVEVA MES?',
-            answer: 'Through the interfaces your AVEVA installation already has, such as its APIs, database staging tables, OPC UA or MQTT. FlowFuse can also write to the AVEVA PI System. Which interfaces fit depends on your version and how it was implemented, so our engineers agree the approach with your MES team on the first line.',
+            answer: 'Through the interfaces AVEVA documents, such as the AVEVA MES Web API, or OPC UA and MQTT through AVEVA System Platform. FlowFuse can also write to the AVEVA PI System through the PI Web API. Which interfaces fit depends on your version and how it was implemented, so our engineers agree the approach with your MES team on the first line.',
         },
         {
             question: 'Which machines can FlowFuse read?',
@@ -187,7 +207,7 @@ const page: ConnectorPageContent = {
         },
         {
             question: 'Do we need AVEVA to set this up?',
-            answer: 'No. FlowFuse is independent of AVEVA and uses the interfaces AVEVA MES already has, so it doesn\'t change your MES configuration or support. Our engineers work with your MES team, and your AVEVA partner if you have one.',
+            answer: 'No. FlowFuse is independent of AVEVA and uses the interfaces AVEVA MES already has, so it doesn\'t change your MES configuration or support. Our engineers work with your MES team and your AVEVA partner if you have one.',
         },
         {
             question: 'How do AI agents work with AVEVA MES data?',
@@ -204,7 +224,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get the full value of AVEVA MES.',
+        heading: 'Get the full value of AVEVA MES',
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems AVEVA MES isn\'t getting yet, and build the first connection with you.',
     },
 
