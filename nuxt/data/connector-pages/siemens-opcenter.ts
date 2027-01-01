@@ -4,8 +4,9 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 // "works alongside" and ends with a trademark line.
 //
 // SEO: target keyword "Opcenter Connect" (Siemens' Opcenter integration layer).
-// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
-// The H1 leads with the product name plus "connector".
+// It appears in the URL, title, H1, the "Everything…" H2, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector" and says FlowFuse works alongside the keyword product.
+// The eyebrow says "Works alongside" because FlowFuse is not a partner of the vendor.
 // FlowFuse is not Opcenter Connect: the copy extends the customer's system past it and never claims to be it.
 //
 // The hero video is "Siemens Opcenter + FlowFuse" on FlowFuse's YouTube channel. Its title,
@@ -26,8 +27,8 @@ const page: ConnectorPageContent = {
 
     hero: {
         eyebrow: 'Works alongside Siemens Opcenter',
-        heading: 'The Opcenter connector for',
-        highlight: 'every machine on the line',
+        heading: 'The Opcenter connector that works alongside',
+        highlight: 'Opcenter Connect',
         intro: 'On a lot of lines running Opcenter, someone still types counts in by hand and the older machines were never connected. FlowFuse reads the PLCs on every machine and sends counts, states and alarms to Opcenter as they happen. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
@@ -71,8 +72,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the Opcenter connector',
-        highlight: 'reaches',
+        heading: 'Everything the Opcenter connector reaches beyond',
+        highlight: 'Opcenter Connect',
         intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and keeps Opcenter and your business systems in step.',
         groups: [
             {
@@ -156,7 +157,7 @@ const page: ConnectorPageContent = {
     agents: {
         heading: 'AI agents for Opcenter that',
         highlight: 'do the work',
-        tail: '.',
+        tail: '',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -225,7 +226,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get the full value of Opcenter.',
+        heading: 'Get the full value of Opcenter',
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems Opcenter isn\'t getting yet, and build the first connection with you.',
     },
 

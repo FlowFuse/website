@@ -5,8 +5,9 @@ import type { ConnectorPageContent } from '../../types/connector-page'
 //
 // SEO: target keyword "SAP Production Connector" (SAP's shop floor connector for Digital
 // Manufacturing).
-// It appears in the URL, title, the eyebrow above the H1, breadcrumb, the FAQ heading and the first FAQ.
-// The H1 leads with the product name plus "connector".
+// It appears in the URL, title, H1, the "Everything…" H2, breadcrumb, the FAQ heading and the first FAQ.
+// The H1 leads with the product name plus "connector" and says FlowFuse works alongside the keyword product.
+// The eyebrow says "Works alongside" because FlowFuse is not a partner of the vendor.
 // FlowFuse is not the SAP Production Connector: the copy extends the customer's system past it and never claims to be it.
 //
 // The hero video is "SAP Digital Manufacturing + FlowFuse" on FlowFuse's YouTube channel. Its
@@ -28,8 +29,8 @@ const page: ConnectorPageContent = {
 
     hero: {
         eyebrow: 'Works alongside SAP Digital Manufacturing',
-        heading: 'The SAP Digital Manufacturing connector for',
-        highlight: 'the\u00a0shop\u00a0floor',
+        heading: 'The SAP Digital Manufacturing connector that works alongside the',
+        highlight: 'SAP Production Connector',
         intro: 'SAP Digital Manufacturing knows your orders, but test stations and other systems outside SAP often keep their own numbers. FlowFuse sends that data to SAP through the APIs SAP already publishes. Our engineers build the first application with your team.',
         demoLinkLabel: 'See how it works',
     },
@@ -73,8 +74,8 @@ const page: ConnectorPageContent = {
     },
 
     connects: {
-        heading: 'Everything the SAP Digital Manufacturing connector',
-        highlight: 'reaches',
+        heading: 'Everything the SAP Digital Manufacturing connector reaches beyond the',
+        highlight: 'SAP Production Connector',
         intro: 'FlowFuse runs next to your machines all the time. It reads the line, cleans and labels the data, and sends it to SAP. The connection is outbound only, so nothing on the floor is exposed to the internet.',
         groups: [
             {
@@ -157,7 +158,7 @@ const page: ConnectorPageContent = {
     agents: {
         heading: 'AI agents for SAP that',
         highlight: 'do the work',
-        tail: '.',
+        tail: '',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -226,7 +227,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get the whole plant into SAP.',
+        heading: 'Get the whole plant into SAP',
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems SAP isn\'t getting yet, and build the first connection with you.',
     },
 

@@ -136,7 +136,7 @@ const page: ConnectorPageContent = {
     agents: {
         heading: 'Agents for Tulip that',
         highlight: 'do the work',
-        tail: ', with your approval.',
+        tail: ', with your approval',
         items: [
             {
                 icon: 'i-heroicons-sparkles',
@@ -221,7 +221,7 @@ const page: ConnectorPageContent = {
     ],
 
     closing: {
-        heading: 'Get the full value of Tulip.',
+        heading: 'Get the full value of Tulip',
         description: 'Book a demo and tell us about one line. One of our engineers will show you the data and systems your Tulip apps aren\'t getting yet, and build the first connection with you.',
     },
 }
